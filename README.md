@@ -75,6 +75,10 @@ cd llm
 | `llm/data2.tsv`, `llm/data_short.tsv` | Training data: Nova's notes, with question wordings. |
 | `llm/*_test.lua`, `llm/ti_stub.lua` | Tests, and stand-ins for the TI-Nspire Lua API so the script runs on a PC. |
 
+## License
+
+MIT, see [LICENSE](LICENSE). The exceptions are `lua2tns.ps1` and `luna-blobs.json`, which stay under Luna's license (below).
+
 ## Credits
 
 `lua2tns.ps1` and `luna-blobs.json` are a PowerShell port of the Lua converter in [Luna](https://github.com/ndless-nspire/Luna), which is under the Mozilla Public License 1.1.
