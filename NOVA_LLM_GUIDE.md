@@ -1,4 +1,4 @@
-# Nova LLM for the TI-Nspire CX II CAS
+# Nova LLM for the TI-Nspire
 
 Nova LLM is a small neural language model that runs on your calculator. It doesn't need Ndless or internet.
 Every chat answer is written one letter at a time by a neural network (a GRU) that was trained on a PC on Nova's study notes.
@@ -10,9 +10,25 @@ The answers aren't stored anywhere in the file; the network has to produce them 
 |---|---|---|
 | `nova_llm.tns` | **Standard pack:** Tiny, Small, Medium and Large brains. Start with this one. | ~0.6 MB |
 | `nova_llm_max.tns` | **Max pack:** all six brains, including XL and XXL. | ~2.1 MB |
+| `nova_llm_lite.tns` | **Lite pack:** the Tiny and Small brains, for older, slower models. | ~0.2 MB |
+| `jokes/*.tns` | **Joke versions:** eight Nova LLMs with personalities (see below). | ~0.15 MB each |
 | `nova.tns` | The older Nova chatbot: rule-based, instant, no neural network. | 37 KB |
 | `nova_ui_preview.png` | Pictures of Nova's screens, drawn by running the real script on a PC. | – |
 | `Nova on PC.cmd` | Opens Nova in a window on your PC, to try it before copying it to the calculator. | – |
+
+## Which file for my calculator
+
+| Calculator | File | Math |
+|---|---|---|
+| TI-Nspire CX II CAS, CX II-T CAS | `nova_llm.tns` or `nova_llm_max.tns` | The calculator's CAS |
+| TI-Nspire CX II, CX II-T (no CAS) | `nova_llm.tns` | Nova's built-in math engine |
+| TI-Nspire CX, CX CAS (the first color models) | `nova_llm_lite.tns` | The CAS if there is one, otherwise Nova's engine |
+| TI-Nspire with Touchpad or Clickpad (grayscale screens) | `nova_llm_lite.tns` | The CAS if there is one, otherwise Nova's engine |
+
+- **Every file runs on every model.** The older models are slower and have less memory, so the Lite pack suits them.
+- **Grayscale screens:** Nova notices one and switches to a black-and-white theme.
+- **OS version:** the calculator needs OS 3.2 or newer.
+- **Only the CX II CAS has been the target so far.** The other models haven't been tried on real hardware.
 
 ## Installing
 
@@ -29,9 +45,10 @@ It runs the same script as the `.tns` in a window the size of the calculator scr
 - **Keys:** type and press **Enter**. **Esc** stops Nova or clears the chat, the **up** and **down** arrows scroll, and **Tab** picks a suggestion.
   Clicking works like the touchpad, **Ctrl+V** pastes, and **Ctrl+C** copies Nova's last answer.
 - **Menus:** the menu bar holds the calculator's menu key options (Brain, Effort, Creativity, Chat).
-  **Window** switches between the Standard and Max packs.
+  **Window** switches between the packs and the joke versions.
+  **Grayscale screen** shows the black-and-white theme of the older models.
 - **Differences from the calculator:**
-  - **Math:** the PC has no TI CAS, so math questions get a note instead of an answer.
+  - **Math:** the PC has no TI CAS, so Nova uses its built-in math engine, as on a calculator without a CAS.
   - **Speed:** answers come much faster than on the calculator.
   - **Font:** text uses Arial, which is close to the calculator's font but not the same.
 - **Needs:** a Lua 5.1-compatible DLL named `lua_shared.dll`, like the LuaJIT build that comes with Garry's Mod.
@@ -69,7 +86,8 @@ Nova looks like a chat app. `nova_ui_preview.png` shows each of these.
 - **Follow-ups:** words like *it*, *they* or *that* refer back to the last topic, as in `when did it end?`.
 - **Things Nova doesn't know:** it says so, naming what you asked about (`Quokkas? That's outside what I learned…`).
 - **Math:** `solve x^2-5x+6=0`, `derivative of x^3*sin(x)`, `integral of x^2 from 0 to 3`, `15% of 80` and `convert 5 km to miles`.
-  These are computed exactly by the calculator's own CAS, which Nova uses as a tool.
+  On a CAS calculator, the calculator's own CAS computes these, and Nova uses it as a tool.
+  Without a CAS, Nova's built-in math engine does it (see below).
 - **Lookups:** capitals (`capital of japan`) and elements (`symbol for gold`).
 - **Fun:** jokes, `fun fact`, `quiz`, `riddle`, `poem about rain` and `story about a dragon`.
   Poems and stories come from templates, not from the network. Typing a command such as `help` during a quiz or riddle cancels it.
@@ -132,6 +150,50 @@ Two experiments showed where the limit is:
 
 The network's job is what it does well: writing its notes exactly, letter by letter.
 
+## Math without a CAS
+
+On calculators without a CAS, Nova does math with its own engine, written in Lua and built into every pack.
+At startup Nova checks whether the calculator's CAS can solve an equation. If it can, the CAS does all the math, as before.
+
+The built-in engine handles:
+
+- **Arithmetic:** exact where it can, like `1/3+1/6 = 1/2` and `√(8) = 2*√(2)`, plus the usual functions.
+- **Derivatives:** of polynomials, powers, roots, trig, exponentials and logarithms, with the product, quotient and chain rules.
+- **Integrals:** the standard table plus integration by parts for `x^n` times sin, cos or `e^x`.
+  Definite integrals come out exact when there's an antiderivative (`ln(2)`), and numeric otherwise.
+- **Limits:** numeric from both sides, shown as a fraction when the value is one.
+- **Equations:** exact for linear and quadratic equations (`x=(-1+√(5))/2`) and for rational roots of any polynomial.
+  Other equations are solved numerically.
+- **Algebra:** factoring polynomials over the rationals, expanding, and prime factors of numbers.
+
+It can't do everything a CAS can, like simplifying rational expressions.
+When it can't do a problem, Nova says so.
+
+## Joke versions
+
+The `jokes` folder has eight joke versions of Nova LLM. Each has its own name, colors, greeting and suggestions:
+
+| File | Who | What it's like |
+|---|---|---|
+| `nova_pirate.tns` | Captain Nova | A pirate: "Avast! A derivative measures how fast a function be changin'..." |
+| `nova_caveman.tns` | Oog | A caveman who talks in capitals and drops "a" and "the". |
+| `nova_brainrot.tns` | Brainrot Nova | Internet slang: "ngl", "fr fr", "no cap". |
+| `nova_olde.tns` | Ye Olde Nova | Shakespearean English: "Forsooth, a derivative measureth..." |
+| `nova_sarcastic.tns` | Sarcastic Nova | Deeply unimpressed: "\*sigh\* ... Groundbreaking, I know." |
+| `nova_cat.tns` | Meowva | A cat: puns, real cat facts, and naps. |
+| `nova_dramatic.tns` | Dramatic Nova | Overacts everything: "And lo, ... \*faints\*" |
+| `nova_wrong.tns` | Wrong Nova | Confidently wrong about everything, on purpose. |
+
+- **The voice comes from the network.** Each joke version's brain was trained on Nova's notes rewritten in its voice,
+  with its own jokes, greetings and "I don't know" answers.
+- **Fixed replies get the voice too:** math results, lookups, quizzes and poems.
+  Help, settings and the model card keep their plain wording.
+- **Brains:** each joke version has one Small brain (128 hidden units), trained on short answers.
+  It knows the same topics as Nova, and the math works the same way.
+- **Wrong Nova:** every school topic gets the answer to a different topic, and numbers in math results come out off by one.
+  Its greeting warns you. Advice and safety topics, like stress, sleep and online safety, stay correct.
+  Don't use it for homework.
+
 ## Troubleshooting
 
 - **Loading seems stuck:** look at the status line under the bar. If the spinner and seconds keep changing, it's still working.
@@ -146,3 +208,6 @@ The network's job is what it does well: writing its notes exactly, letter by let
   The calculator has no hardware for decimal math, so expect seconds per answer on Tiny and Small and longer on the big brains.
   The model card shows your real speed after an answer.
 - **The calculator's memory limit for scripts** isn't documented, so the biggest brains might still not fit. If one doesn't, Nova falls back to a smaller brain automatically.
+- **Other models:** the CX II without CAS, the first CX models and the grayscale models haven't been tried on real hardware.
+  The original CX has a processor about 2.5 times slower than the CX II, and the grayscale models are slower still, so expect slower answers there.
+- **The built-in math engine** was tested on a PC (73 test problems), not yet on a calculator without a CAS.
