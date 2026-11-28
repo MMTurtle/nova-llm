@@ -1,0 +1,13 @@
+# built by llm/build_tools.ps1
+*.exe
+# written while training, benchmarking and building
+*.done
+*.log
+!llm/train_tiny_s.log
+!llm/train_small_s.log
+!llm/train_medium.log
+!llm/train_large.log
+!llm/train_xl.log
+!llm/train_xxl.log
+llm/net8_*.lua
+llm/bench_*.json
