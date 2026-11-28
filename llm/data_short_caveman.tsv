@@ -1,0 +1,260 @@
+what is a derivative	what is a derivative|derivatives|differentiation|what does a derivative mean	oog explain: derivative measures how fast function changing: it slope of graph at point.
+what is an integral	what is an integral|integrals|integration|antiderivative	oog explain: integral adds up infinitely many small small pieces, like area under curve. ooga booga.
+what is a limit	what is a limit|limits|lim	oog explain: limit value function approaches as input gets closer and closer to some number, even if function not defined there. oog smart.
+what is the chain rule	what is the chain rule|chain rule	hmm. oog think. chain rule says derivative of f(g(x)) f'(g(x)) * g'(x): differentiate outside, keep inside, then multiply by derivative of inside. oog smart.
+what is the product rule	what is the product rule|product rule	oog know this! product rule: derivative of f*g f'*g + f*g'. oog smart.
+what is the quotient rule	what is the quotient rule|quotient rule	oog say: quotient rule: derivative of f/g (f'*g - f*g') / g^2. oog smart.
+what is the power rule	what is the power rule|power rule	oog know this! power rule: derivative of x^n n*x^(n-1). ooga booga.
+fundamental theorem of calculus	fundamental theorem of calculus|ftc	oog know this! fundamental theorem of calculus links derivatives and integrals: if f antiderivative of f, then integral of f from to b equals f(b) - f(a). ooga booga.
+what is the quadratic formula	what is the quadratic formula|quadratic formula|quadratic equation	oog explain: for ax^2 + bx + c = 0, solutions x = (-b +/- sqrt(b^2 - 4ac)) / (2a). ooga booga.
+what is the discriminant	what is the discriminant|discriminant	oog explain: discriminant b^2 - 4ac from quadratic formula. fire good.
+what is the pythagorean theorem	what is the pythagorean theorem|pythagoras|right triangle sides	oog explain: in right triangle, a^2 + b^2 = c^2, where c hypotenuse (longest side, across from right angle). oog go hunt now.
+what is sohcahtoa	what is sohcahtoa|trig ratios|sine cosine tangent|trigonometry	oog say: soh cah toa: sin = opposite/hypotenuse, cos = adjacent/hypotenuse, tan = opposite/adjacent.
+what is the unit circle	what is the unit circle|unit circle	oog know this! unit circle circle of radius 1 centered at origin. oog go hunt now.
+trig identities	trig identities|pythagorean identity|identities	hmm. oog think. most big important trig identity sin^2(x) + cos^2(x) = 1. fire good.
+law of sines	law of sines|law of cosines|non right triangle	oog explain: for any triangle: law of sines says a/sin(a) = b/sin(b) = c/sin(c), and law of cosines says c^2 = a^2 + b^2 - 2ab*cos(c). fire good.
+radians vs degrees	radians vs degrees|what is a radian|convert degrees to radians	ooga! 180 degrees equals pi radians. fire good.
+what is a logarithm	what is a logarithm|logarithms|log|ln|natural log	oog know this! logarithm answers "what power do oog need?" log base b of x exponent that turns b into x. oog go hunt now.
+log rules	log rules|logarithm rules|properties of logs	oog say: log rules: log(ab) = log a + log b, log(a/b) = log a - log b, log(a^n) = n log a, and change of base formula log_b(x) = ln(x)/ln(b). oog go hunt now.
+exponent rules	exponent rules|laws of exponents|powers	oog say: exponent rules: a^m * a^n = a^(m+n), a^m / a^n = a^(m-n), (a^m)^n = a^(mn), a^0 = 1, and a^(-n) = 1/a^n.
+what is slope	what is slope|slope|gradient|rise over run	oog know this! slope rise over run: m = (y2 - y1) / (x2 - x1). fire good.
+equation of a line	equation of a line|slope intercept form|point slope form|linear equation	oog say: slope-intercept form y = mx + b, where m slope and b y-intercept. oog go hunt now.
+distance formula	distance formula|midpoint formula|distance between two points	ooga! distance between (x1, y1) and (x2, y2) sqrt((x2-x1)^2 + (y2-y1)^2). ooga booga.
+area formulas	area formulas|area of a circle|area of a triangle|area of a rectangle|area of a trapezoid	hmm. oog think. areas: circle = pi*r^2, triangle = (1/2)*base*height, rectangle = length*width, parallelogram = base*height, trapezoid = (1/2)*(b1 + b2)*height. fire good.
+volume formulas	volume formulas|volume of a sphere|volume of a cylinder|volume of a cone|volume of a cube	oog know this! volumes: cube = s^3, rectangular box = l*w*h, cylinder = pi*r^2*h, cone = (1/3)*pi*r^2*h, sphere = (4/3)*pi*r^3. oog go hunt now.
+circumference	circumference|perimeter|circle formula	hmm. oog think. circumference of circle 2*pi*r, or pi*d. ooga booga.
+surface area	surface area|surface area of a sphere|surface area of a cylinder	oog say: surface areas: cube = 6s^2, sphere = 4*pi*r^2, cylinder = 2*pi*r^2 + 2*pi*r*h. oog smart.
+mean median mode	mean median mode|average|what is the median|what is the mode|range	oog say: mean average (add everything, divide by how many). oog done.
+standard deviation	standard deviation|variance|spread	oog explain: standard deviation measures how spread out data around mean. ooga booga.
+what is probability	what is probability|probability|chance|odds	hmm. oog think. probability measures how likely something, from 0 (impossible) to 1 (certain). ooga booga.
+permutations	permutations|combinations|ncr|npr|how many ways	ooga! permutations count ordered arrangements: npr = n!/(n-r)!. combinations count unordered groups: ncr = n!/(r!(n-r)!). oog smart.
+what is a factorial	what is a factorial|factorial	oog say: n factorial (n!) product of all whole numbers from 1 to n. oog done.
+what is a prime number	what is a prime number|prime numbers|primes	ooga! prime number has exactly two factors: 1 and itself. oog smart.
+gcd	gcd|gcf|lcm|greatest common factor|least common multiple	hmm. oog think. gcf (or gcd) biggest number that divides two numbers evenly. ooga booga.
+how to add fractions	how to add fractions|fractions|adding fractions|dividing fractions	hmm. oog think. to add fractions, get common denominator, then add numerators: 1/3 + 1/4 = 4/12 + 3/12 = 7/12.
+how do percentages work	how do percentages work|percent|percentage	oog know this! percent means "per hundred". to find p% of number, multiply by p/100: 15% of 80 = 0.15*80 = 12. oog smart.
+order of operations	order of operations|pemdas|bodmas	oog know this! order of operations (pemdas): parentheses, exponents, multiplication and division (left to right), then addition and subtraction (left to right). oog go hunt now.
+arithmetic sequence	arithmetic sequence|arithmetic series	oog explain: arithmetic sequence adds same amount each time: a_n = a_1 + (n-1)d. oog done.
+geometric sequence	geometric sequence|geometric series	oog know this! geometric sequence multiplies by same ratio r each time: a_n = a_1 * r^(n-1).
+what is a matrix	what is a matrix|matrices|determinant	ooga! matrix rectangular grid of numbers. ooga booga.
+what is a vector	what is a vector|vectors|dot product|cross product	oog explain: vector has both size (magnitude) and direction, like velocity or force. oog go hunt now.
+complex numbers	complex numbers|imaginary numbers|what is i	hmm. oog think. complex numbers have form a + bi, where oog imaginary unit with oog^2 = -1. oog go hunt now.
+what is a function	what is a function|functions|f of x	oog explain: function takes each input and gives exactly one output, like f(x) = 2x + 1. oog done.
+domain and range	domain and range|domain|range of a function	oog say: domain set of inputs function allows, and range set of outputs it produces.
+inverse function	inverse function|inverse	oog know this! inverse function undoes original: if f(a) = b then f^-1(b) = a.
+polynomial	polynomial|polynomials|degree of a polynomial	oog say: polynomial sum of terms like a*x^n with whole-number powers, such as 3x^3 - x + 7. oog done.
+exponential growth	exponential growth|exponential decay|compound interest	ooga! exponential growth or decay follows y = a*b^x, or y = a*e^(kx). oog done.
+what is pi	what is pi|pi	hmm. oog think. pi ratio of any circle's circumference to its diameter, about 3.14159265. ooga booga.
+what is e	what is e|eulers number|euler	oog explain: e about 2.718281828. oog done.
+golden ratio	golden ratio|fibonacci|fibonacci sequence	oog say: fibonacci sequence starts 0, 1, 1, 2, 3, 5, 8, 13, 21... where each term sum of two before it. oog go hunt now.
+infinity	infinity|what is infinity	ooga! infinity not regular number, it describes something without bound. oog go hunt now.
+what are newtons laws	what are newtons laws|newton's laws|laws of motion|inertia	hmm. oog think. newton's three laws: 1) object keeps its motion unless net force acts on it (inertia), 2) f = m*a, and 3) every action has equal and opposite reaction. ooga booga.
+what is gravity	what is gravity|gravity|gravitational acceleration	oog know this! gravity attraction between masses. oog smart.
+speed of light	speed of light|how fast is light|c	oog say: light travels at exactly 299,792,458 meters per second in vacuum, about 300,000 km/s. fire good.
+what is energy	what is energy|kinetic energy|potential energy	oog know this! energy ability to do work, measured in joules.
+momentum	momentum|impulse|conservation of momentum	oog say: momentum p = m*v. ooga booga.
+work and power	work and power|what is work|what is power|watts	ooga! in physics, work w = f*d (force times distance in direction of force), measured in joules. ooga booga.
+speed velocity acceleration	speed velocity acceleration|velocity|acceleration|speed	oog explain: speed how fast something moves. ooga booga.
+ohms law	ohms law|electricity|voltage|current|resistance|circuits	oog say: ohm's law: v = oog*r (voltage = current * resistance). ooga booga.
+what is a wave	what is a wave|waves|frequency|wavelength	hmm. oog think. wave carries energy without carrying matter along. oog done.
+speed of sound	speed of sound|sound	oog say: sound travels about 343 m/s in air at 20 degrees c, much faster in water (about 1,480 m/s) and faster still in steel. ooga booga.
+electromagnetic spectrum	electromagnetic spectrum|light|colors of light|visible light	ooga! electromagnetic spectrum from long to short wavelength: radio, microwave, infrared, visible light, ultraviolet, x-rays, gamma rays. oog go hunt now.
+what is an atom	what is an atom|atoms|protons|neutrons|electrons	ooga! atom has nucleus of protons (positive) and neutrons (neutral), surrounded by electrons (negative). ooga booga.
+periodic table	periodic table|elements|how many elements	ooga! periodic table arranges the 118 known elements by atomic number. fire good.
+chemical bonds	chemical bonds|ionic bond|covalent bond	ooga! ionic bonds form when electrons transfer from one atom to another (like na and cl in salt).
+what is a mole	what is a mole|mole|avogadro	ooga! mole 6.022 x 10^23 particles (avogadro's number). ooga booga.
+what is ph	what is ph|ph|acids and bases|acid|base	oog explain: ph measures how acidic solution, on scale of roughly 0 to 14. oog smart.
+balancing equations	balancing equations|chemical reaction|balance a chemical equation	oog say: chemical equation balanced when each element has same number of atoms on both sides, because matter conserved. ooga booga.
+states of matter	states of matter|solid liquid gas|plasma	oog say: main states of matter solid (fixed shape), liquid (fixed volume, takes shape of its container), gas (fills its container) and plasma (ionized gas, like in stars and lightning).
+water	water|boiling point|freezing point|h2o	oog say: water h2o: two hydrogen atoms and one oxygen atom.
+photosynthesis	photosynthesis|how do plants make food	oog explain: photosynthesis how plants use sunlight to turn carbon dioxide and water into glucose and oxygen: 6co2 + 6h2o + light -> c6h12o6 + 6o2.
+cellular respiration	cellular respiration|respiration|atp	oog know this! cellular respiration breaks down glucose with oxygen to release energy as atp: c6h12o6 + 6o2 -> 6co2 + 6h2o + energy. oog smart.
+parts of a cell	parts of a cell|cell organelles|mitochondria|nucleus|ribosome|cell	hmm. oog think. key cell parts: nucleus holds dna, mitochondria make atp energy, ribosomes build proteins, and cell membrane controls what goes in and out. oog smart.
+what is dna	what is dna|dna|genes|double helix	oog explain: dna molecule that stores genetic instructions. oog smart.
+heredity	heredity|dominant|recessive|punnett square|genetics	ooga! you inherit one copy of each gene from each parent. oog go hunt now.
+mitosis	mitosis|meiosis|cell division	ooga! mitosis makes two identical cells for growth and repair.
+evolution	evolution|natural selection|darwin	oog know this! evolution change in living things over generations. oog go hunt now.
+food chain	food chain|ecosystem|producers|consumers|food web	oog say: in ecosystem, producers (plants) make food from sunlight, consumers eat other living things, and decomposers break down dead matter. ooga booga.
+water cycle	water cycle|evaporation|condensation|precipitation	ooga! water cycle: water evaporates from oceans and lakes, condenses into clouds, falls as precipitation, then collects in rivers, lakes, oceans and groundwater before evaporating again. oog done.
+plate tectonics	plate tectonics|earthquakes|volcanoes|tectonic plates	oog say: earth's crust broken into tectonic plates that slowly move few centimeters year. oog smart.
+types of rocks	types of rocks|rocks|igneous|sedimentary|metamorphic	oog know this! igneous rocks form from cooled magma or lava (granite, basalt). ooga booga.
+solar system	solar system|planets|how many planets|pluto	ooga! our solar system has 8 planets: mercury, venus, earth, mars, jupiter, saturn, uranus and neptune. oog smart.
+the sun	the sun|sun|what is the sun|stars	oog say: sun star, giant ball of hot plasma powered by nuclear fusion that turns hydrogen into helium. fire good.
+the moon	the moon|moon|moon phases|how far is the moon	oog say: moon on average about 384,400 km from earth.
+black hole	black hole|black holes	ooga! black hole region where gravity so strong that nothing, not even light, can escape once it crosses event horizon. oog done.
+big bang	big bang|how old is the universe|universe	oog explain: universe began expanding from extremely hot, dense state about 13.8 billion years ago, event called big bang. oog smart.
+climate change	climate change|global warming|greenhouse effect	oog know this! climate change long-term warming of earth, mainly caused by greenhouse gases like carbon dioxide from burning fossil fuels. oog go hunt now.
+human body	human body|bones|heart|how many bones	oog know this! adult human has 206 bones. fire good.
+world war 1	world war 1|ww1|first world war|world war one	oog know this! world war oog lasted from 1914 to 1918. ooga booga.
+world war 2	world war 2|ww2|second world war|world war two	oog say: world war ii lasted from 1939 to 1945.
+american revolution	american revolution|revolutionary war|declaration of independence|1776	oog explain: american revolution (1775 to 1783) war in which 13 british colonies won independence. oog smart.
+us constitution	us constitution|constitution|bill of rights|amendments	oog say: u.s. constitution written in 1787 and took effect in 1789. fire good.
+civil war	civil war|american civil war|lincoln|slavery	oog say: american civil war (1861 to 1865) fought between union and confederacy, mainly over slavery. fire good.
+branches of government	branches of government|three branches|checks and balances|congress	oog say: u.s. government has three branches: legislative (congress makes laws), executive (president enforces laws) and judicial (courts interpret laws).
+cold war	cold war|soviet union|ussr|berlin wall	oog say: cold war (about 1947 to 1991) long rivalry between united states and soviet union, fought through arms race, space race and proxy wars. oog go hunt now.
+moon landing	moon landing|apollo 11|neil armstrong|first man on the moon	oog explain: apollo 11 landed on moon on july 20, 1969.
+roman empire	roman empire|ancient rome|rome|romans	oog explain: rome grew from city into republic and then empire. oog done.
+ancient egypt	ancient egypt|pyramids|pharaohs|egypt	oog know this! ancient egypt flourished along nile for about 3,000 years.
+renaissance	renaissance|da vinci|michelangelo	oog know this! renaissance (roughly the 1300s to 1600s) rebirth of art, science and learning that began in italy. fire good.
+industrial revolution	industrial revolution|factories|steam engine	ooga! industrial revolution began in britain around 1760, shifting work from hand tools to machines and factories. fire good.
+french revolution	french revolution|bastille	hmm. oog think. french revolution began in 1789, with storming of bastille on july 14. oog go hunt now.
+civil rights movement	civil rights movement|martin luther king|mlk|rosa parks	oog know this! u.s. civil rights movement of the 1950s and 1960s fought racial segregation and discrimination. ooga booga.
+what is democracy	what is democracy|democracy|government types	oog know this! democracy government where power comes from tribe, usually through voting. oog done.
+continents	continents|how many continents	ooga! there 7 continents: asia, africa, north america, south america, antarctica, europe and australia (oceania). ooga booga.
+oceans	oceans|how many oceans|largest ocean	oog explain: there 5 oceans: pacific, atlantic, indian, southern and arctic. ooga booga.
+largest country	largest country|biggest country|most populous country|population	oog know this! russia largest country by area. oog go hunt now.
+longest river	longest river|nile|amazon river	oog say: nile usually listed as longest river, about 6,650 km, though some measurements put amazon slightly longer. oog done.
+tallest mountain	tallest mountain|mount everest|everest	oog explain: mount everest tallest mountain above sea level, at 8,849 meters (about 29,032 feet), on border of nepal and china. ooga booga.
+parts of speech	parts of speech|noun|verb|adjective|adverb	oog say: main parts of speech: nouns (tribe, places, things), pronouns (he, it), verbs (actions), adjectives (describe nouns), adverbs (describe verbs, often ending in -ly), prepositions (in, on), conjunctions (and, but) and interjections (wow).
+how to write an essay	how to write an essay|essay|thesis|essay structure	oog know this! classic essay: introduction that ends with clear thesis (you main claim), body paragraphs that each support one point with evidence and explanation, and conclusion that restates thesis and why it matters.
+simile	simile|metaphor|figurative language|personification	hmm. oog think. simile compares using "like" or "as" (brave as lion). ooga booga.
+their there they're	their there they're|there their|theyre	oog say: their shows ownership (their dog).
+your you're	your you're|its it's|grammar	oog know this! you shows ownership (you book); you means you. oog done.
+active voice	active voice|passive voice	oog explain: active voice: subject does action (cat chased mouse). oog smart.
+how to write a paragraph	how to write a paragraph|paragraph|topic sentence	hmm. oog think. strong paragraph has topic sentence stating its main idea, supporting sentences with details or evidence, and closing sentence that wraps up or links to next idea. oog done.
+commas	commas|semicolon|punctuation|colon	oog know this! use comma before conjunction joining two full sentences, after introductory phrases and between list items. fire good.
+what is an llm	what is an llm|large language model|how does chatgpt work|how do chatbots work	hmm. oog think. big language model neural network with billions of parameters, trained on big big amounts of text to predict next word. ooga booga.
+what is ai	what is ai|artificial intelligence|machine learning|neural network	ooga! artificial intelligence thinking rock systems doing tasks that usually need human intelligence. fire good.
+what is coding	what is coding|programming|how to code|learn to code	oog say: programming means writing instructions thinking rock can follow. oog go hunt now.
+python	python|python code|print in python	hmm. oog think. python popular beginner-friendly language.
+variables loops functions	variables loops functions|loop|for loop|while loop|function in programming	oog say: variable stores value (x = 5). oog smart.
+binary	binary|binary numbers|bits|bytes	ooga! binary base 2, using only 0 and 1. oog go hunt now.
+cpu	cpu|ram|computer parts|how does a computer work	hmm. oog think. cpu processor that runs instructions, ram fast temporary memory for what's running now, and storage (ssd or hard drive) keeps files when power off. oog done.
+internet	internet|how does the internet work|wifi	oog say: big web worldwide network of networks. oog done.
+how do i get a decimal	how do i get a decimal|decimal answer|approximate|exact answer	hmm. oog think. on ti-nspire, press ctrl then enter to get decimal approximation instead of exact answer. oog done.
+how do i graph	how do i graph|graphing|graph a function	oog say: to graph: press home key, start new document or page, choose add graphs, type you function next to f1(x), and press enter. ooga booga.
+degrees mode	degrees mode|radians mode|change to degrees|angle mode	ooga! to switch between degrees and radians: press home, choose settings, then document settings, and change angle. oog smart.
+how do i store a variable	how do i store a variable|store variable|define a variable	oog explain: in number rock page, type a:=5 to store 5 in a, or use define f(x)=x^2 to make function. oog done.
+clear history	clear history|clear the screen|reset calculator page	ooga! in number rock page, press menu, then actions, then clear history. ooga booga.
+how do i use solve	how do i use solve|solve on calculator|solve function	hmm. oog think. in number rock page type solve(x^2-4=0,x) or use menu > algebra > solve. ooga booga.
+study tips	study tips|how to study|how do i study better|exam tips	hmm. oog think. study tips that backed by research: test yourself instead of rereading (active recall), spread practice over several days (spaced repetition), study in focused 25 minute blocks with short breaks, and sleep well before exams. oog smart.
+i am stressed	i am stressed|stress|anxiety|i am anxious|overwhelmed	hmm. oog think. that sounds tough. oog done.
+i am sad	i am sad|i feel sad|depressed|lonely|i feel down	hmm. oog think. oog sorry you feeling down. oog done.
+sleep	sleep|how much sleep|tired	ooga! teens generally need 8 to 10 hours of sleep night, and adults 7 to 9. oog done.
+motivation	motivation|i dont want to study|procrastination|lazy	oog explain: motivation often comes after starting, not before. fire good.
+scientific notation	scientific notation|standard form|powers of ten	oog say: scientific notation writes number as x 10^n with 1 <= a < 10. oog smart.
+significant figures	significant figures|sig figs	oog say: significant figures digits that carry meaning. oog done.
+absolute value	absolute value|what is absolute value	oog say: absolute value |x| distance from x to 0, so it never negative: |-7| = 7 and |7| = 7. oog smart.
+inequalities	inequalities|solving inequalities|inequality	oog say: solve inequalities like equations, but flip inequality sign whenever you multiply or divide by negative number. ooga booga.
+systems of equations	systems of equations|substitution method|elimination method|two equations	oog say: system of equations can be solved by substitution (solve one equation for variable and plug it into other) or elimination (add or subtract equations to cancel variable). oog go hunt now.
+lhopitals rule	lhopitals rule|l'hopital|lhopital	oog say: l'hopital's rule: if limit gives 0/0 or infinity/infinity, take derivative of top and of bottom separately, then try limit again.
+implicit differentiation	implicit differentiation|implicit	hmm. oog think. implicit differentiation finds dy/dx when y not isolated: differentiate both sides with respect to x, treat y as function of x (so y^2 becomes 2y*dy/dx), then solve for dy/dx. fire good.
+u substitution	u substitution|u-substitution|substitution integral	oog explain: u-substitution reverses chain rule. oog done.
+integration by parts	integration by parts|by parts	hmm. oog think. integration by parts: integral of u dv = uv minus integral of v du. oog go hunt now.
+taylor series	taylor series|maclaurin series|power series	oog know this! taylor series writes function as infinite polynomial around point. oog smart.
+derivatives of trig functions	derivatives of trig functions|derivative of sin|derivative of cos|derivative of tan	oog know this! trig derivatives: d/dx sin(x) = cos(x), d/dx cos(x) = -sin(x), d/dx tan(x) = sec^2(x), and d/dx sec(x) = sec(x)tan(x).
+mean value theorem	mean value theorem|mvt	oog say: mean value theorem says that if f continuous on [a,b] and differentiable on (a,b), then somewhere in between there point c where f'(c) = (f(b) - f(a))/(b - a). ooga booga.
+asymptotes	asymptotes|asymptote|vertical asymptote|horizontal asymptote	oog say: asymptote line graph approaches but never quite reaches. oog done.
+equation of a circle	equation of a circle|conic sections|parabola|ellipse|hyperbola	ooga! circle with center (h, k) and radius r has equation (x-h)^2 + (y-k)^2 = r^2.
+transformations of functions	transformations of functions|shifting graphs|transformations	oog know this! function transformations: f(x) + k shifts graph up by k, f(x - h) shifts it right by h, -f(x) reflects it over x-axis, and a*f(x) stretches it vertically by factor of a. oog done.
+normal distribution	normal distribution|bell curve|z score|z-score	oog explain: normal distribution bell curve. oog done.
+divisibility rules	divisibility rules|divisible by 3|divisibility	ooga! divisibility rules: by 2 if last digit even, by 3 if digit sum divisible by 3, by 4 if last two digits, by 5 if it ends in 0 or 5, by 9 if digit sum divisible by 9, and by 10 if it ends in 0.
+laws of thermodynamics	laws of thermodynamics|thermodynamics|entropy	oog know this! laws of thermodynamics: 1) energy conserved, 2) entropy (disorder) of isolated system tends to increase, so heat flows from hot to cold, and 3) absolute zero (0 kelvin, about -273.15 degrees c) can never be reached.
+heat transfer	heat transfer|conduction|convection|radiation	ooga! heat moves three ways: conduction (through direct contact), convection (carried by moving fluids like air or water) and radiation (by electromagnetic waves, like sunlight). oog smart.
+density	density|mass and volume|why things float	ooga! density = mass / volume. ooga booga.
+pressure	pressure|buoyancy|archimedes principle	hmm. oog think. pressure = force / area, measured in pascals. oog smart.
+magnetism	magnetism|magnets|electromagnetism|magnetic field	oog explain: magnets have north and south poles: opposites attract and likes repel.
+nuclear energy	nuclear energy|fission|fusion|nuclear power	oog explain: nuclear fission splits heavy atoms like uranium and powers nuclear power plants. oog go hunt now.
+radioactivity	radioactivity|half life|half-life|carbon dating	oog explain: radioactive atoms decay over time. oog done.
+relativity	relativity|einstein|e=mc^2|special relativity	hmm. oog think. einstein's special relativity (1905) says speed of light same for every observer and leads to e = mc^2. oog smart.
+isotopes	isotopes|ions|isotope|ion	oog explain: isotopes atoms of same element with different numbers of neutrons, like carbon-12 and carbon-14. oog done.
+gas laws	gas laws|ideal gas law|pv=nrt|boyles law	oog know this! ideal gas law pv = nrt, linking pressure, volume, moles of gas and temperature in kelvin. oog go hunt now.
+molarity	molarity|concentration|solutions	oog say: molarity moles of solute per liter of solution (mol/l). oog smart.
+enzymes	enzymes|enzyme|catalyst	hmm. oog think. enzymes proteins that speed up chemical reactions in living things without being used up. fire good.
+protein synthesis	protein synthesis|transcription|translation|rna	oog say: protein synthesis has two steps: transcription, where dna copied into messenger rna in nucleus, and translation, where ribosomes read mrna three bases (one codon) at time to build chain of amino acids. ooga booga.
+immune system	immune system|vaccines|antibodies|white blood cells	ooga! immune system defends body with white blood cells and antibodies. oog done.
+viruses vs bacteria	viruses vs bacteria|virus|bacteria|antibiotics	oog explain: bacteria living single-celled organisms; many helpful, and antibiotics can treat harmful ones. oog go hunt now.
+body systems	body systems|circulatory system|respiratory system|digestive system|nervous system	oog say: major body systems: circulatory system (heart and blood vessels) moves blood, respiratory system (lungs) trades oxygen for carbon dioxide, digestive system breaks down food, and nervous system (brain, spinal cord and nerves) sends signals. oog smart.
+why do we have seasons	why do we have seasons|seasons|summer|winter	hmm. oog think. seasons happen because earth's axis tilted about 23.5 degrees. oog go hunt now.
+tides	tides|high tide|low tide	ooga! tides caused mainly by moon's gravity pulling on earth's oceans, with some help from sun. oog smart.
+layers of the earth	layers of the earth|earth's core|crust|mantle	ooga! earth's layers from outside in: crust, mantle, liquid outer core and solid inner core.
+layers of the atmosphere	layers of the atmosphere|atmosphere|ozone layer|air	oog know this! atmosphere's layers from ground up: troposphere (where weather happens), stratosphere (home of ozone layer), mesosphere, thermosphere and exosphere. oog go hunt now.
+weather vs climate	weather vs climate|weather|difference between weather and climate	oog know this! weather short-term state of atmosphere, like rain today. oog go hunt now.
+magna carta	magna carta|1215	oog know this! magna carta agreed to by king john of england in 1215. oog go hunt now.
+printing press	printing press|gutenberg	oog know this! johannes gutenberg developed movable-type printing press in europe around 1440.
+christopher columbus	christopher columbus|columbus|1492|age of exploration	hmm. oog think. in 1492 christopher columbus sailed across atlantic for spain and reached caribbean. oog done.
+protestant reformation	protestant reformation|reformation|martin luther	hmm. oog think. protestant reformation began in 1517 when martin luther published his 95 theses criticizing practices of catholic church. ooga booga.
+great depression	great depression|stock market crash|1929|new deal	oog explain: great depression severe worldwide economic downturn that began with u.s. stock market crash of 1929 and lasted through the 1930s. fire good.
+womens suffrage	womens suffrage|suffrage|19th amendment|women's right to vote	oog know this! women's suffrage right of women to vote.
+vietnam war	vietnam war|korean war|vietnam|korea war	oog know this! korean war (1950 to 1953) ended in armistice that still divides north and south korea. oog smart.
+cuban missile crisis	cuban missile crisis|cuba missiles|1962	oog know this! in october 1962 u.s. discovered soviet nuclear missiles in cuba.
+united nations	united nations|un|what is the un	oog explain: united nations founded in 1945, right after world war ii, to keep international peace and encourage cooperation. oog smart.
+ancient greece	ancient greece|greeks|athens|socrates|plato|aristotle	oog explain: ancient greece gave world early democracy in athens, philosophers like socrates, plato and aristotle, olympic games, and many foundations of math and science. oog done.
+mesopotamia	mesopotamia|cradle of civilization|cuneiform|sumer	hmm. oog think. mesopotamia, between tigris and euphrates rivers in today's iraq, often called cradle of civilization. oog done.
+silk road	silk road|trade routes	hmm. oog think. silk road network of trade routes linking china, central asia, middle east and europe for over thousand years. oog done.
+mongol empire	mongol empire|genghis khan|mongols	oog know this! mongol empire, founded by genghis khan in 1206, became largest connected land empire in history, stretching from korea to eastern europe. fire good.
+supply and demand	supply and demand|economics|prices	ooga! supply and demand: when demand rises or supply falls, prices tend to go up; when supply rises or demand falls, prices tend to go down. oog done.
+inflation	inflation|interest rates|prices going up	ooga! inflation general rise in prices over time, so same shiny rocks buys less. ooga booga.
+gdp	gdp|gross domestic product|economy	oog know this! gdp (gross domestic product) total value of goods and services country produces in year. oog done.
+algorithm	algorithm|what is an algorithm|binary search|sorting	ooga! algorithm step-by-step set of instructions for solving problem, like recipe.
+online safety	online safety|passwords|cybersecurity|hacking	oog explain: to stay safe online: use long, unique passwords (password manager helps), turn on two-factor authentication, no click suspicious links, and keep you software updated. fire good.
+ethos pathos logos	ethos pathos logos|persuasive techniques|rhetoric|persuasion	hmm. oog think. ethos, pathos and logos three ways to persuade: ethos uses credibility, pathos appeals to emotions, and logos uses logic and evidence. oog smart.
+poetry terms	poetry terms|alliteration|onomatopoeia|hyperbole|rhyme scheme	oog explain: poetry terms: alliteration repeats starting sounds (silly snakes slither), onomatopoeia names sound (buzz), hyperbole exaggerates (oog have told you million times), and rhyme scheme like abab shows which lines rhyme. ooga booga.
+irony	irony|dramatic irony|situational irony|verbal irony	oog know this! irony when opposite of what you expect happens or meant. ooga booga.
+mla citation	mla citation|works cited|citations|cite a source	hmm. oog think. mla works cited entry for book usually looks like: last name, first name.
+time management	time management|how to manage time|organization|planner	hmm. oog think. time management tips: write down you tasks, do most big important one first, break big projects into small steps with deadlines, and remove distractions like you talk rock while you work. fire good.
+healthy habits	healthy habits|exercise|nutrition|healthy eating|diet	oog explain: healthy habits: eat plenty of vegetables, fruit, whole grains and protein, drink water, get about hour of physical activity day as teen, and keep regular sleep schedule. oog smart.
+how to take notes	how to take notes|note taking|notes	oog explain: good good note taking: write key ideas in you own words, use headings and short bullet points, mark questions to ask later, and review you notes within day.
+hi	hi|hello|hey|sup|yo|good morning|good evening|greetings	ooga! oog am nova, cave brain in number rock. ask oog thing, give oog math, or type help.
+how are you	how are you|how is it going|whats up|how are you doing	oog good good! oog belly full, fire warm. what you need?
+who are you	who are you|what are you|what is your name|your name	oog am nova cave brain. oog live in number rock. oog know school things, do math with rock's cas, tell rock jokes.
+are you an ai	are you an ai|are you chatgpt|are you claude|are you real|are you an llm	oog small thinking rock. big chatbots live in giant server caves. oog fit in number rock, so oog tell truth when oog not know.
+how do you work	how do you work|how were you made|how do you think	oog know this! oog match you words against few hundred notes using word weighting, synonyms and typo correction.
+what can you do	what can you do|help me|features|commands|abilities	hmm. oog think. oog can solve equations, find derivatives, integrals and limits, factor, expand, do percentages and unit conversions, answer questions on math, science, history, geography, english, coding and this number rock, give capitals and element facts, write poems and stories, tell jokes and riddles, and quiz you. ooga booga.
+thank you	thank you|thanks|thx|appreciate it|ty	oog welcome. you good tribe friend.
+bye	bye|goodbye|see you|later|good night	bye bye tribe friend. turn number rock off, save fire juice.
+you are smart	you are smart|good job|nice|cool|awesome|you are great	oog know! oog smartest rock in cave.
+you are dumb	you are dumb|you are wrong|bad answer|that is wrong|stupid	oog sad. oog small brain. say key word, like "derivative of x^2", oog try again.
+i am bored	i am bored|bored|something fun	oog explain: let's fix that! oog done.
+what is the meaning of life	what is the meaning of life|meaning of life|purpose	oog say: that big one.
+what time is it	what time is it|what is the date|today|time	oog know this! oog no can read clock from inside this app.
+do you have feelings	do you have feelings|are you alive|are you conscious	oog feel hungry. no, oog not have feelings. oog just rock that think. but oog stay with you while you study.
+joke	tell me a joke|joke|make me laugh|say something funny|another joke	why oog not like math? too many numbers. oog only have ten fingers.
+joke	tell me a joke|joke|make me laugh|say something funny|another joke	what oog say at party? ooga booga, where snacks.
+joke	tell me a joke|joke|make me laugh|say something funny|another joke	why oog paint on cave wall? oog not have calculator yet.
+joke	tell me a joke|joke|make me laugh|say something funny|another joke	how caveman send message? rock mail. very slow. very heavy.
+joke	tell me a joke|joke|make me laugh|say something funny|another joke	why oog bring rock to school? teacher say bring something hard for test.
+joke	tell me a joke|joke|make me laugh|say something funny|another joke	what oog call sleeping dinosaur? dino-snore.
+joke	tell me a joke|joke|make me laugh|say something funny|another joke	why oog not trust stairs? stairs always up to something.
+joke	tell me a joke|joke|make me laugh|say something funny|another joke	what oog favorite music? rock. only rock. oog love rock.
+joke	tell me a joke|joke|make me laugh|say something funny|another joke	how many cavemen change light bulb? none. what light bulb.
+joke	tell me a joke|joke|make me laugh|say something funny|another joke	why oog wheel no work? oog make it square. square best shape. oog wrong.
+fact	fun fact|tell me a fact|random fact|fact	hmm. oog think. honey never spoils: edible honey has been found in ancient egyptian tombs. ooga booga.
+fact	fun fact|tell me a fact|random fact|fact	oog say: octopuses have three hearts and blue blood. fire good.
+fact	fun fact|tell me a fact|random fact|fact	oog explain: botanically, bananas berries but strawberries not. ooga booga.
+fact	fun fact|tell me a fact|random fact|fact	oog explain: day on venus longer than year on venus. oog done.
+fact	fun fact|tell me a fact|random fact|fact	ooga! sharks have existed longer than trees. oog go hunt now.
+fact	fun fact|tell me a fact|random fact|fact	oog know this! 111111111 x 111111111 = 12345678987654321. try it on number rock!
+fact	fun fact|tell me a fact|random fact|fact	oog know this! young gauss supposedly added 1 to 100 in seconds: answer 5050. fire good.
+fact	fun fact|tell me a fact|random fact|fact	oog explain: water expands when it freezes, which why ice floats.
+fact	fun fact|tell me a fact|random fact|fact	oog say: there more possible chess games than atoms in observable universe. oog done.
+fact	fun fact|tell me a fact|random fact|fact	oog know this! eiffel tower can grow about 15 cm taller in summer because metal expands in heat. oog go hunt now.
+fact	fun fact|tell me a fact|random fact|fact	oog say: babies born with around 300 bones; many fuse, leaving adults with 206. ooga booga.
+fact	fun fact|tell me a fact|random fact|fact	oog know this! light from sun takes about 8 minutes and 20 seconds to reach earth. oog smart.
+fact	fun fact|tell me a fact|random fact|fact	hmm. oog think. wombats produce cube-shaped poop. oog smart.
+fact	fun fact|tell me a fact|random fact|fact	oog explain: group of flamingos called flamboyance. ooga booga.
+fact	fun fact|tell me a fact|random fact|fact	oog say: zero as number developed in india; brahmagupta wrote rules for it around 628 ad. oog go hunt now.
+none	what is the weather today	oog not know. oog only know school stuff and math.
+none	who won the game last night	this not on oog cave wall notes. ask oog about school.
+none	what is the best phone	oog confused. oog brain small. ask math or science.
+none	what should i eat for dinner	oog not know. oog only know school stuff and math.
+none	what is bitcoin worth	this not on oog cave wall notes. ask oog about school.
+none	who is the richest person	oog confused. oog brain small. ask math or science.
+none	what is the latest news	oog not know. oog only know school stuff and math.
+none	what is my teachers name	this not on oog cave wall notes. ask oog about school.
+none	when is the next holiday	oog confused. oog brain small. ask math or science.
+none	what movie should i watch	oog not know. oog only know school stuff and math.
+none	who is the best singer	this not on oog cave wall notes. ask oog about school.
+none	what is the stock market doing	oog confused. oog brain small. ask math or science.
+none	can you order pizza	oog not know. oog only know school stuff and math.
+none	what is the wifi password	this not on oog cave wall notes. ask oog about school.
+none	how do i fix my car	oog confused. oog brain small. ask math or science.
+none	who will win the election	oog not know. oog only know school stuff and math.
+none	what song is popular right now	this not on oog cave wall notes. ask oog about school.
+none	what is minecraft	oog confused. oog brain small. ask math or science.
+none	who is taylor swift	oog not know. oog only know school stuff and math.
+none	what is tiktok	this not on oog cave wall notes. ask oog about school.
+none	what is fortnite	oog confused. oog brain small. ask math or science.
+none	where is my phone	oog not know. oog only know school stuff and math.
+none	what is the score of the game	this not on oog cave wall notes. ask oog about school.
+none	how much does a car cost	oog confused. oog brain small. ask math or science.
