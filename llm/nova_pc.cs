@@ -82,6 +82,8 @@ class NovaWindow : Form {
         // lua_shared.dll may depend on DLLs in the game's main bin folder
         Environment.SetEnvironmentVariable("PATH", dll + ";" + Path.GetFullPath(Path.Combine(dll, @"..\..\..\bin\win64")) + ";" + Environment.GetEnvironmentVariable("PATH"));
         SetDllDirectory(dll);
+        // --selftest <pack> <outdir> [--gray]: drives the window through a fixed script and saves screenshots
+        if (args.Length >= 4 && args[3] == "--gray") Grayscale = true;
         if (args.Length >= 3 && args[0] == "--selftest") return SelfTest(args[1], args[2]);
         string pack = args.Length > 0 ? Path.GetFullPath(args[0]) : Path.Combine(Root, "nova_llm.lua");
         Application.Run(new NovaWindow(pack, ChooseZoom()));
@@ -178,6 +180,10 @@ class NovaWindow : Form {
     static void CloseLua(IntPtr L) { if (L != IntPtr.Zero) Lua.lua_close(L); }
 
     // load ti_stub.lua, the pack and nova_sim.lua into a fresh Lua state
+    // the Window menu's "Grayscale screen" option: the pack sees a grayscale calculator (like the
+    // TI-Nspire Touchpad and Clickpad models) and switches to its black-and-white theme
+    public static bool Grayscale = false;
+
     static IntPtr LoadNova(string packPath, out string err) {
         err = null;
         IntPtr L = Lua.luaL_newstate();
@@ -191,6 +197,7 @@ class NovaWindow : Form {
             byte[] src;
             try { src = File.ReadAllBytes(file); } catch (Exception e) { err = "Couldn't read " + file + ": " + e.Message; CloseLua(L); return IntPtr.Zero; }
             if (file == packPath) src = Encoding.UTF8.GetBytes(Encoding.UTF8.GetString(src) + "\n__SIM_HISTORY = function() return history end\n");
+            else if (Grayscale && file.EndsWith("ti_stub.lua")) src = Encoding.UTF8.GetBytes(Encoding.UTF8.GetString(src) + "\nplatform.isColorDisplay = function() return false end\n");
             int st = Lua.luaL_loadbuffer(L, src, (UIntPtr)src.Length, "@" + Path.GetFileName(file));
             if (st == 0) st = Lua.lua_pcall(L, 0, 0, 0);
             if (st != 0) { err = "Lua error in " + Path.GetFileName(file) + ": " + Lua.Str(L, -1); CloseLua(L); return IntPtr.Zero; }
@@ -224,7 +231,7 @@ class NovaWindow : Form {
         L = LoadNova(packPath, out err);
         if (L == IntPtr.Zero) { Fail(err); return; }
         BuildMenu();
-        Text = "Nova LLM on PC: " + (Path.GetFileNameWithoutExtension(packPath).EndsWith("_max") ? "Max pack (6 brains)" : "Standard pack (4 brains)");
+        Text = "Nova LLM on PC: " + PackTitle(packPath) + (Grayscale ? " (grayscale screen)" : "");
         Send("start");
         timer.Start();
     }
@@ -265,9 +272,41 @@ class NovaWindow : Form {
         var win = new ToolStripMenuItem("Window");
         win.DropDownItems.Add("Standard pack (Tiny to Large)", null, (s, e) => Start(Path.Combine(Root, "nova_llm.lua")));
         win.DropDownItems.Add("Max pack (Tiny to XXL)", null, (s, e) => Start(Path.Combine(Root, "nova_llm_max.lua")));
+        if (File.Exists(Path.Combine(Root, "nova_llm_lite.lua")))
+            win.DropDownItems.Add("Lite pack (Tiny and Small)", null, (s, e) => Start(Path.Combine(Root, "nova_llm_lite.lua")));
+        string jokeDir = Path.Combine(Root, "jokes");
+        if (Directory.Exists(jokeDir)) {
+            var jokes = new ToolStripMenuItem("Joke versions");
+            foreach (var file in Directory.GetFiles(jokeDir, "nova_*.lua")) {
+                string p = file;
+                jokes.DropDownItems.Add(PackTitle(p), null, (s, e) => Start(p));
+            }
+            if (jokes.DropDownItems.Count > 0) win.DropDownItems.Add(jokes);
+        }
+        var gray = new ToolStripMenuItem("Grayscale screen (older models)") { Checked = Grayscale };
+        gray.Click += (s, e) => { Grayscale = !Grayscale; Start(pack); };
+        win.DropDownItems.Add(gray);
         win.DropDownItems.Add("Restart", null, (s, e) => Start(pack));
         win.DropDownItems.Add("Copy Nova's last answer  (Ctrl+C)", null, (s, e) => CopyLast());
         menu.Items.Add(win);
+    }
+
+    // "Standard pack (4 brains)", or a joke version's name from its persona block
+    static string PackTitle(string packPath) {
+        string name = Path.GetFileNameWithoutExtension(packPath);
+        try {
+            using (var r = new StreamReader(packPath)) {
+                for (int i = 0; i < 400; i++) {
+                    string line = r.ReadLine();
+                    if (line == null) break;
+                    var m = System.Text.RegularExpressions.Regex.Match(line, "^\\s*id = \"\\w+\", name = \"([^\"]+)\"");
+                    if (m.Success) return m.Groups[1].Value;
+                }
+            }
+        } catch (IOException) { }
+        if (name.EndsWith("_max")) return "Max pack (6 brains)";
+        if (name.EndsWith("_lite")) return "Lite pack (2 brains)";
+        return "Standard pack (4 brains)";
     }
 
     void CopyLast() {
@@ -379,14 +418,18 @@ class NovaWindow : Form {
         type("solve x^2-5x+6=0");
         key(Keys.Enter);
         idle();
-        report.Add("math (no CAS on PC) -> " + last());
+        report.Add("math (Nova's own engine on PC) -> " + last());
         // menu: Effort > 3, then Brain > Small, through the real menu items
         ((ToolStripMenuItem)w.menu.Items[1]).DropDownItems[2].PerformClick();
         idle();
         report.Add("menu Effort item 3 -> " + last());
-        ((ToolStripMenuItem)w.menu.Items[0]).DropDownItems[1].PerformClick();
-        idle();
-        report.Add("menu Brain item 2 -> " + last());
+        // (joke versions have just one brain)
+        var brainItems = ((ToolStripMenuItem)w.menu.Items[0]).DropDownItems;
+        if (brainItems.Count > 1) {
+            brainItems[1].PerformClick();
+            idle();
+            report.Add("menu Brain item 2 -> " + last());
+        }
         type("write an essay about ww2");
         key(Keys.Enter);
         idle();

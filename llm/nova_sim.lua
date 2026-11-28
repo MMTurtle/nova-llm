@@ -1,7 +1,7 @@
 -- Runs Nova inside nova_pc.exe's window. Loaded after ti_stub.lua and the pack.
 -- Drawing calls are recorded as text lines (C r g b | F style size | R/D x y w h | L x1 y1 x2 y2 |
 -- P x1 y1 ... | S x y text) that nova_pc.exe draws; text is measured with the same PC font.
-math.evalStr = nil   -- the PC has no TI CAS, so Nova's math tools can't run here
+math.evalStr = nil   -- the PC has no TI CAS, so Nova's math tools use Nova's own math engine here
 
 local LOG, FONT = {}, { "r", 9 }
 local function add(s) LOG[#LOG + 1] = s end
@@ -18,9 +18,10 @@ local G = {
   setPen = function() end,
 }
 
--- Without a CAS, Nova's math tools answer "I couldn't compute that. Check the expression...",
--- which would blame the user here; say why instead (only in this PC window)
-local PC_NO_CAS = "Math is done by the calculator's own CAS, which this PC window doesn't have. On the calculator I'd work this out exactly."
+-- Without a CAS, Nova uses its own math engine. When that can't do a problem either, Nova says
+-- "I couldn't compute that. Check the expression...", which would blame the user here; say why
+-- instead (only in this PC window)
+local PC_NO_CAS = "That one is beyond my own math engine, and this PC window has no TI CAS to hand it to. On a CAS calculator I'd ask the CAS."
 local function pcNotes()
   local h = __SIM_HISTORY and __SIM_HISTORY()
   local e = h and h[#h]

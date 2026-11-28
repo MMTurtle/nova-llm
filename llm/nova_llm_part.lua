@@ -294,17 +294,26 @@ end
 
 -- the network writes in lowercase; restore capitals for display
 local IWORDS = {}
-for w in ("am can can't don't do know match use try think hand fill fit was will have learned only might love find hope"):gmatch("%S+") do
+for w in ("am can can't don't do know match use try think hand fill fit was will have learned only might love find hope double weep beg guess cannot did said"):gmatch("%S+") do
   IWORDS[w] = true
+end
+-- "I", "Nova" and a joke persona's name ("brainrot nova" -> "Brainrot Nova") in lowercase text
+local function capsI(s)
+  if PERSONA and PERSONA.name then
+    s = s:gsub("%f[%w]" .. PERSONA.name:lower():gsub("%p", "%%%0") .. "%f[^%w]", PERSONA.name)
+  end
+  s = s:gsub("%f[%w]nova%f[%W]", "Nova")
+  s = s:gsub("%f[%w]i('%a+)", "I%1")
+  s = s:gsub("%f[%w]i (%a[%a']*)", function(w) if IWORDS[w] then return "I " .. w end end)
+  return s
 end
 local function prettify(s)
   s = s:gsub("u%.s%.", "U.S.")
   -- the dots in short abbreviations (U.S., e.g., i.e., a.m.) don't end a sentence: hide them
   -- while capitalizing so "the U.S. discovered" doesn't become "the U.S. Discovered"
   s = s:gsub("%f[%a](%a)%.(%a)%.", "%1\1%2\1")
+  s = capsI(s)
   s = s:gsub("%a[%w'%-]*", function(w) return CAPS[w] end)
-  s = s:gsub("%f[%w]i('%a+)", "I%1")
-  s = s:gsub("%f[%w]i (%a[%a']*)", function(w) if IWORDS[w] then return "I " .. w end end)
   s = s:gsub("^(%s*)(%l)", function(a, b) return a .. b:upper() end)
   s = s:gsub("([%.%?!:]%s+)(%l)", function(a, b) return a .. b:upper() end)
   s = s:gsub("\1", ".")
@@ -345,14 +354,35 @@ local HELP = "I'm a neural language model: every answer is written letter by let
   .. "- poem about rain, story about a dragon, quiz, riddle\n"
   .. "Settings (or press menu): brain tiny/small/medium/large/xl/xxl, effort 1/2/3, temp 0.5, brains, about, clear"
 
-local function add(who, text)
-  history[#history + 1] = { who = who, text = text }
+-- A joke persona (llm/personas, built in with -Persona) changes Nova's name, colors and voice.
+-- In the normal packs PERSONA is nil and P is empty.
+local P = PERSONA or {}
+if VL then VL.isName = function(w) return CAPS[w] ~= nil end end
+
+-- the persona's voice for Nova's fixed replies (math results, lookups, poems); the network's
+-- own answers are already in that voice, because it was trained on them
+local function voiced(text)
+  local f = P.tool or P.voice
+  if not f then return text end
+  local ok, s = pcall(f, text)
+  if not ok or type(s) ~= "string" then return text end
+  s = capsI(s)   -- the persona's words are lowercase, like its training data
+  s = s:gsub("^(%l)", string.upper)
+  s = s:gsub("([%.!%?] )(%l)", function(a, b) return a .. b:upper() end)
+  return s
+end
+local function W_(s) return P.words and P.words(s) or s end
+
+-- sys: settings and help, which keep their plain wording in every persona
+local function add(who, text, sys)
+  history[#history + 1] = { who = who, text = text, sys = sys }
   if #history > 40 then table.remove(history, 1) end
 end
 
-local function reply(text)
+local function reply(text, sys)
   text = text:gsub("{name}", userName or "there")
-  typing = { who = "bot", text = text, shown = 0 }
+  if not sys then text = voiced(text) end
+  typing = { who = "bot", text = text, shown = 0, sys = sys }
   history[#history + 1] = typing
   if #history > 40 then table.remove(history, 1) end
   timer.start(0.03)
@@ -371,7 +401,8 @@ local function modelCard()
   local b = brain
   local s = "Model card for the " .. b.name .. " brain: a character-level GRU neural network with " .. b.h
     .. " hidden units and " .. nparams(b) .. " parameters stored as 8-bit weights (one byte each in memory), using a " .. V
-    .. "-character vocabulary. It was trained on a PC for " .. b.epochs .. " epochs on Nova's study notes ("
+    .. "-character vocabulary. It was trained on a PC for " .. b.epochs .. " epochs on "
+    .. (P.name and ("Nova's study notes rewritten in " .. P.name .. "'s voice") or "Nova's study notes") .. " ("
     .. #kb .. " topics" .. (b.short and ", first sentence of each answer only" or ", full answers plus details") .. "), then runs here in Lua.\n"
     .. "Benchmark on its training questions (answers exactly right): effort 1 " .. pct(b.acc[1]) .. ", effort 1 with self-check "
     .. pct(b.acc[7]) .. ", effort 2 " .. pct(b.acc[3]) .. ", effort 3 " .. pct(b.acc[5]) .. ".\n"
@@ -383,18 +414,18 @@ local function modelCard()
     .. " topics (with typo fixing and synonyms) and work out the style you asked for (essay, list, one sentence or detail); the network writes the answer in that style. "
     .. "For a subject I don't know, I repeat your subject and the network explains that it isn't in my notes. "
     .. "Follow-ups like 'make it shorter', 'as a list' or 'turn it into an essay' redo the last topic."
-    .. "\nTools: the calculator's CAS engine for math, plus lookup tables for capitals and elements."
+    .. "\nTools: the calculator's CAS engine for math (or my own math engine on calculators without a CAS), plus lookup tables for capitals and elements."
 end
 
 local function setEffort(e)
   EFFORT = math.max(1, math.min(3, e))
   reply("Effort set to " .. EFFORT .. " (" .. EFFORT_NAMES[EFFORT] .. "). "
-    .. (EFFORT == 1 and "One pass, fastest." or ("Beam search over " .. WIDTHS[EFFORT] .. " candidate answers: more accurate, about " .. WIDTHS[EFFORT] .. "x slower.")))
+    .. (EFFORT == 1 and "One pass, fastest." or ("Beam search over " .. WIDTHS[EFFORT] .. " candidate answers: more accurate, about " .. WIDTHS[EFFORT] .. "x slower.")), true)
 end
 
 local function setBrain(i)
   if gen then return end
-  if i == brainIndex and netReady then reply("Already using the " .. brain.name .. " brain.") return end
+  if i == brainIndex and netReady then reply("Already using the " .. brain.name .. " brain.", true) return end
   loadMsg = "Switched to the " .. BRAINS[i].name .. " brain. " .. brainLine(i)
   loadBrain(i)
 end
@@ -821,21 +852,24 @@ local function planFor(k, style)
   local more = HASMORE[k] and not brain.short
   local name, isQ = topicName(k)
   local title = isQ and (k .. "?") or name
+  -- a persona's short answer is already one sentence plus its flourish ("arr, ... savvy?"), and
+  -- cutting it at the first "!" would leave just the "arr!"
+  if style == "one" and P.voice and brain.short then style = nil end
   if style == "one" then return { { k = k, q = k, one = true } } end
   local p = {}
   if style == "list" then
-    p[#p + 1] = { lit = title .. " - key points:#- " }
+    p[#p + 1] = { lit = title .. " - " .. W_("key points") .. ":#- " }
     p[#p + 1] = { k = k, q = k, list = true }
     if more then p[#p + 1] = { lit = "#- " } p[#p + 1] = { k = k .. " +", q = "tell me more", list = true } end
     return p
   end
-  if style == "essay" then p[#p + 1] = { lit = title .. "#" .. INTROS[math.random(#INTROS)] .. " " } end
+  if style == "essay" then p[#p + 1] = { lit = title .. "#" .. W_(INTROS[math.random(#INTROS)]) .. " " } end
   p[#p + 1] = { k = k, q = k }
   if more and (style == "essay" or style == "detail") then
     p[#p + 1] = { lit = style == "essay" and "#" or " " }
     p[#p + 1] = { k = k .. " +", q = "tell me more" }
   end
-  if style == "essay" then p[#p + 1] = { lit = "#" .. OUTROS[math.random(#OUTROS)] } end
+  if style == "essay" then p[#p + 1] = { lit = "#" .. W_(OUTROS[math.random(#OUTROS)]) } end
   return p
 end
 
@@ -872,7 +906,7 @@ local function unknownPlan(msg, style)
   local s = subjectOf(msg)
   local p = { { lit = s .. "? " }, { k = "none", q = pick(IDK_Q) } }
   if style == "essay" and kIndex["how to write an essay"] then
-    p[3] = { lit = "#if you're writing one yourself, here's a structure that works: " }
+    p[3] = { lit = "#" .. W_("if you're writing one yourself, here's a structure that works: ") }
     p[4] = { k = "how to write an essay", q = "how to write an essay" }
   end
   return p
@@ -902,7 +936,7 @@ local function submit()
         return
       end
     end
-    reply("Not quite. The answer is " .. q.a[1] .. ". Score: " .. quizRight .. "/" .. quizTotal .. ".")
+    reply("Not quite. The answer is " .. (q.show or q.a[1]) .. ". Score: " .. quizRight .. "/" .. quizTotal .. ".")
     return
   end
   if riddle then
@@ -920,18 +954,18 @@ local function submit()
 
   -- settings
   if msg == "clear" then history = {} typing = nil return end
-  if msg == "help" or msg == "?" or msg == "commands" then reply(HELP) return end
-  if msg == "about" or msg == "model card" or msg == "model info" or msg == "about you" then reply(modelCard()) return end
+  if msg == "help" or msg == "?" or msg == "commands" then reply(HELP, true) return end
+  if msg == "about" or msg == "model card" or msg == "model info" or msg == "about you" then reply(modelCard(), true) return end
   if msg == "brains" or msg == "list brains" then
     local lines = {}
     for i = 1, #BRAINS do lines[#lines + 1] = (i == brainIndex and "> " or "- ") .. brainLine(i) end
-    reply("Available brains (switch with brain <name> or the menu key):\n" .. table.concat(lines, "\n"))
+    reply("Available brains (switch with brain <name> or the menu key):\n" .. table.concat(lines, "\n"), true)
     return
   end
   local bn_ = msg:match("^brain%s+(%a+)$") or msg:match("^use%s+(%a+)%s+brain$")
   if bn_ then
     local i = findBrain(bn_)
-    if i then setBrain(i) else reply("I don't have a brain called " .. bn_ .. ". Type brains to see the list.") end
+    if i then setBrain(i) else reply("I don't have a brain called " .. bn_ .. ". Type brains to see the list.", true) end
     return
   end
   local ef = msg:match("^effort%s+(%d)$")
@@ -939,7 +973,7 @@ local function submit()
   local t = msg:match("^temp%s+([%d%.]+)$") or msg:match("^temperature%s+([%d%.]+)$")
   if t then
     TEMP = math.max(0, math.min(1.5, tonumber(t) or TEMP))
-    reply("Temperature set to " .. TEMP .. ". Lower is more accurate, higher is more creative (used at effort 1).")
+    reply("Temperature set to " .. TEMP .. ". Lower is more accurate, higher is more creative (used at effort 1).", true)
     return
   end
 
@@ -977,7 +1011,10 @@ local function submit()
   if msg == "more" or msg == "tell me more" or msg == "go on" or msg == "more details" or msg == "elaborate"
       or msg == "explain more" or msg == "continue" then
     if brain.short and lastK then
-      reply("The " .. brain.name .. " brain only learned short answers. Switch to Medium or bigger (menu > Brain) for more detail.")
+      local long = nil
+      for _, b in ipairs(BRAINS) do if not b.short and not long then long = b.name end end
+      reply("The " .. brain.name .. " brain only learned short answers."
+        .. (long and (" Switch to " .. long .. " or bigger (menu > Brain) for more detail.") or ""), true)
     elseif lastK and HASMORE[lastK] then startGen(lastK .. " +", "tell me more")
     elseif lastK then reply("I don't have extra details on that topic. Try asking something more specific.")
     else reply("More about what? Ask me a question first.") end
@@ -1027,16 +1064,16 @@ do
   end
   local tempMenu = { "Creativity" }
   for _, tv in ipairs({ { "Precise (0)", 0 }, { "Focused (0.2)", 0.2 }, { "Balanced (0.5)", 0.5 }, { "Creative (0.8)", 0.8 }, { "Wild (1.2)", 1.2 } }) do
-    menuActions[tv[1]] = function() TEMP = tv[2] reply("Temperature set to " .. TEMP .. ".") end
+    menuActions[tv[1]] = function() TEMP = tv[2] reply("Temperature set to " .. TEMP .. ".", true) end
     tempMenu[#tempMenu + 1] = { tv[1], menuCb }
   end
-  menuActions["Model card"] = function() reply(modelCard()) end
+  menuActions["Model card"] = function() reply(modelCard(), true) end
   menuActions["Compare brains"] = function()
     local lines = {}
     for i = 1, #BRAINS do lines[#lines + 1] = (i == brainIndex and "> " or "- ") .. brainLine(i) end
-    reply(table.concat(lines, "\n"))
+    reply(table.concat(lines, "\n"), true)
   end
-  menuActions["Help"] = function() reply(HELP) end
+  menuActions["Help"] = function() reply(HELP, true) end
   menuActions["Clear chat"] = function() if not gen then history = {} typing = nil end end
   local chatMenu = { "Chat", { "Model card", menuCb }, { "Compare brains", menuCb }, { "Help", menuCb }, { "Clear chat", menuCb } }
   pcall(function() toolpalette.register({ brainMenu, effortMenu, tempMenu, chatMenu }) end)
@@ -1095,11 +1132,11 @@ local function timerBody()
       loader = nil
       collectgarbage("collect")
       if loadMsg then
-        add("bot", loadMsg)
+        add("bot", loadMsg, true)
         loadMsg = nil
       elseif #history == 0 then
-        add("bot", "Hi! I'm Nova, a neural language model running on your calculator (" .. brain.name
-          .. " brain). Ask me anything, press menu to change my brain or effort, or type help.")
+        add("bot", P.greeting and (P.greeting:gsub("{brain}", brain.name)) or ("Hi! I'm Nova, a neural language model running on your calculator (" .. brain.name
+          .. " brain). Ask me anything, press menu to change my brain or effort, or type help."))
       end
     end
   elseif gen then
@@ -1193,12 +1230,26 @@ local paintBody, uiClick, uiTab = (function()
     muted = { 112, 118, 134 }, white = { 255, 255, 255 }, green = { 52, 211, 153 },
     amber = { 251, 191, 36 }, red = { 190, 30, 45 }, track = { 214, 217, 230 },
   }
+  -- Grayscale screens (the TI-Nspire Touchpad and Clickpad models) turn colors into grays, and the
+  -- pale purples would all look alike, so they get a high-contrast black-and-white theme instead.
+  -- Color screens get the persona's colors, if there is one.
+  local mono = false
+  pcall(function() mono = platform.isColorDisplay ~= nil and not platform.isColorDisplay() end)
+  if mono then
+    C = { head = { 0, 0, 0 }, pill = { 70, 70, 70 }, logoText = { 200, 200, 200 }, accent = { 0, 0, 0 },
+      soft = { 150, 150, 150 }, bg = { 255, 255, 255 }, card = { 255, 255, 255 }, line = { 90, 90, 90 },
+      text = { 0, 0, 0 }, muted = { 70, 70, 70 }, white = { 255, 255, 255 }, green = { 255, 255, 255 },
+      amber = { 170, 170, 170 }, red = { 0, 0, 0 }, track = { 150, 150, 150 } }
+  else
+    for k, v in pairs(P.theme or {}) do C[k] = v end
+  end
+  local NAME, TAG = P.name or "Nova", P.tag or "LLM"
   local HEAD, INH = 22, 26     -- header and input bar heights
   local PX, PY, GAP = 6, 4, 7  -- bubble padding, space between messages
   local AV = 14                -- size of Nova's avatar
   local LH = 13                -- line height, measured from the real font when possible
   local SPIN = { "|", "/", "-", "\\" }
-  local SUGGEST = { "write an essay about ww2", "gravity in one sentence", "tell me a joke",
+  local SUGGEST = P.chips or { "write an essay about ww2", "gravity in one sentence", "tell me a joke",
     "the water cycle as a list", "solve x^2-5x+6=0" }
   local chips, sendBtn = {}, nil   -- on-screen positions, for clicks with the touchpad
 
@@ -1308,6 +1359,7 @@ local paintBody, uiClick, uiTab = (function()
   -- essays and lists. Paragraphs that haven't changed are not wrapped again while Nova writes.
   local function layout(gc, m, W)
     local text = m.shown and m.text:sub(1, m.shown) or m.text
+    if P.upper and m.who == "bot" and not m.sys then text = text:upper() end
     local live = isLive(m)
     if m.lay and m.lW == W and m.lText == text and m.lThink == m.think and m.lLH == LH and m.lLive == live then return m.lay end
     local you = m.who == "you"
@@ -1467,11 +1519,11 @@ local paintBody, uiClick, uiTab = (function()
     logo(gc, 5, 4, 14, C.accent, C.white)
     gc:setFont("sansserif", "b", 11)
     col(gc, C.white)
-    gc:drawString("Nova", 24, 3, "top")
-    local nw = gc:getStringWidth("Nova")
+    gc:drawString(NAME, 24, 3, "top")
+    local nw = gc:getStringWidth(NAME)
     gc:setFont("sansserif", "r", 7)
     col(gc, C.logoText)
-    gc:drawString("LLM", 24 + nw + 4, 7, "top")
+    gc:drawString(TAG, 24 + nw + 4, 7, "top")
     local name = brain and brain.name or "Nova"
     local tag, dot
     if not netReady then
@@ -1515,7 +1567,7 @@ local paintBody, uiClick, uiTab = (function()
       col(gc, C.accent)
       gc:fillRect(tx, ty + 1, 1, LH - 2)
       col(gc, C.muted)
-      gc:drawString("Ask Nova anything...", tx + 3, ty, "top")
+      gc:drawString(P.placeholder or "Ask Nova anything...", tx + 3, ty, "top")
     else
       local shown = input
       while gc:getStringWidth(shown) > fw - 22 and #shown > 1 do
@@ -1552,7 +1604,7 @@ local paintBody, uiClick, uiTab = (function()
     logo(gc, floor(W / 2) - 15, cy + 10, 30, C.accent, C.white)
     gc:setFont("sansserif", "b", 12)
     col(gc, C.text)
-    center(gc, W, "Nova LLM", cy + 46)
+    center(gc, W, P.title or "Nova LLM", cy + 46)
     gc:setFont("sansserif", "r", 9)
     col(gc, C.muted)
     center(gc, W, "Loading the " .. (brain and brain.name or "default") .. " brain", cy + 64)

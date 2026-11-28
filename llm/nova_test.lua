@@ -195,8 +195,13 @@ N.loadBrain(i)
 idle("failing load")
 N.BRAINS[i].w = keep
 print("failed-load test: now on " .. N.brain().name .. "; message: " .. last():sub(1, 120))
-check(N.brain() == N.BRAINS[i - 1], "did not fall back to the next smaller brain")
-check(N.ready(), "not ready after fallback")
+if i > 1 then
+  check(N.brain() == N.BRAINS[i - 1], "did not fall back to the next smaller brain")
+  check(N.ready(), "not ready after fallback")
+else
+  -- the smallest brain has nothing to fall back to (the Lite pack's default): it says what failed
+  check(last():find("^Error loading the network") ~= nil, "no error message when the smallest brain fails")
+end
 
 -- 5. a drawing error must show on screen instead of killing the app
 local realW = GC.getStringWidth
