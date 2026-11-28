@@ -134,21 +134,21 @@ local quizItems = {
   { q = "How many sides does a hexagon have?", a = { "6", "six" } },
   { q = "What is 0! (zero factorial)?", a = { "1", "one" } },
   { q = "What is the only even prime number?", a = { "2", "two" } },
-  { q = "What is the chemical symbol for gold?", a = { "au" } },
+  { q = "What is the chemical symbol for gold?", a = { "au" }, show = "Au" },
   { q = "What gas do plants take in for photosynthesis?", a = { "carbon dioxide", "co2" } },
-  { q = "Which organelle is called the powerhouse of the cell?", a = { "mitochondri" } },
-  { q = "What planet is the largest in our solar system?", a = { "jupiter" } },
+  { q = "Which organelle is called the powerhouse of the cell?", a = { "mitochondri" }, show = "the mitochondria" },
+  { q = "What planet is the largest in our solar system?", a = { "jupiter" }, show = "Jupiter" },
   { q = "What is the pH of pure water?", a = { "7", "seven" } },
   { q = "How many bones does an adult human have?", a = { "206" } },
   { q = "What force keeps planets in orbit around the Sun?", a = { "gravity" } },
-  { q = "What does F equal in Newton's second law?", a = { "ma", "m*a", "mass times acceleration" } },
+  { q = "What does F equal in Newton's second law?", a = { "ma", "m*a", "mass times acceleration" }, show = "ma (mass times acceleration)" },
   { q = "In what year did World War II end?", a = { "1945" } },
-  { q = "Who was the first person to walk on the Moon?", a = { "armstrong" } },
+  { q = "Who was the first person to walk on the Moon?", a = { "armstrong" }, show = "Neil Armstrong" },
   { q = "In what year was the Declaration of Independence adopted?", a = { "1776" } },
-  { q = "What is the capital of Japan?", a = { "tokyo" } },
-  { q = "What is the largest ocean?", a = { "pacific" } },
+  { q = "What is the capital of Japan?", a = { "tokyo" }, show = "Tokyo" },
+  { q = "What is the largest ocean?", a = { "pacific" }, show = "the Pacific Ocean" },
   { q = "How many continents are there?", a = { "7", "seven" } },
-  { q = "What is the tallest mountain above sea level?", a = { "everest" } },
+  { q = "What is the tallest mountain above sea level?", a = { "everest" }, show = "Mount Everest" },
   { q = "What part of speech describes a noun?", a = { "adjective" } },
   { q = "What is 1011 in binary as a regular number?", a = { "11", "eleven" } },
   { q = "What is the boiling point of water in degrees C at sea level?", a = { "100" } },
@@ -595,6 +595,11 @@ local POEM_LINES = {
 local function fill(tpl, topic)
   local safe = topic:gsub("%%", "%%%%")
   local s = tpl:gsub("{T}", capFirst(safe)):gsub("{t}", safe)
+  -- "a {a}" and "a {n}": "an" before a vowel ("an ancient", "an echo")
+  s = s:gsub("%f[%a]a {([an])}", function(k)
+    local w = pick(k == "a" and ADJ or NOUN)
+    return (w:find("^[aeiou]") and "an " or "a ") .. w
+  end)
   s = s:gsub("{a}", function() return pick(ADJ) end)
   s = s:gsub("{n}", function() return pick(NOUN) end)
   s = s:gsub("{v}", function() return pick(VERB) end)
@@ -830,7 +835,7 @@ local function submit()
         return
       end
     end
-    reply("Not quite. The answer is " .. q.a[1] .. ". Score: " .. quizRight .. "/" .. quizTotal .. ".")
+    reply("Not quite. The answer is " .. (q.show or q.a[1]) .. ". Score: " .. quizRight .. "/" .. quizTotal .. ".")
     return
   end
   if riddle then
