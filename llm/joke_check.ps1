@@ -1,7 +1,7 @@
 # Measures how often each brain's jokes and fun facts come out intact.
 # Usage: .\joke_check.ps1 [-Pack nova_llm] [-N 40] [-Brains 1,2,3,4] [-Verbose]
 param([string]$Pack = 'nova_llm', [int]$N = 40, [int[]]$Brains = @(1, 2, 3, 4), [switch]$Verbose,
-      [string]$LuaDir = 'C:\Program Files (x86)\Steam\steamapps\common\GarrysMod\garrysmod\bin\win64')
+      [string]$LuaDir = $(if ($env:NOVA_LUA_DLL_DIR) { $env:NOVA_LUA_DLL_DIR } else { 'C:\Program Files (x86)\Steam\steamapps\common\GarrysMod\garrysmod\bin\win64' }))
 $ErrorActionPreference = 'Stop'
 $here = $PSScriptRoot; $root = Split-Path $here -Parent
 $tmp = Join-Path $env:TEMP 'nova_joke_check'; New-Item -ItemType Directory -Force $tmp | Out-Null
