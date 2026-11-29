@@ -33,13 +33,15 @@ The answers aren't stored anywhere in the file; the network has to produce them 
 ## Installing
 
 1. Connect the calculator with its USB cable.
-2. Drag the `.tns` file onto it with TI-Nspire CX Student Software or Computer Link. Replace any older copy.
+2. Send the `.tns` file to it: with [TI-Nspire CX II Connect](https://nspireconnect.ti.com) on a CX II, with TI-Nspire Computer Link on the older models, or with TI's Student or Teacher Software on any of them. Replace any older copy.
+   The README's [Installing on the calculator](README.md#installing-on-the-calculator) has each step and what to do if something goes wrong.
 3. On the calculator, open it from **My Documents**.
 4. A loading card appears while the network's weights are unpacked. Under its progress bar, a status line shows a spinner, the percentage, the seconds elapsed and the memory in use.
 
 ## Trying it on your computer
 
 **Nova's PC window:** install LuaJIT (`winget install DEVCOM.LuaJIT`) and build the tools once with `llm\build_tools.ps1`, then double-click `Nova on PC.cmd`.
+The README's [Installing on a computer](README.md#installing-on-a-computer) has each step.
 It runs the same script as the `.tns` in a window the size of the calculator screen, enlarged.
 
 - **Keys:** type and press **Enter**. **Esc** stops Nova or clears the chat, the **up** and **down** arrows scroll, and **Tab** picks a suggestion.

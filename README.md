@@ -65,40 +65,195 @@ Nova's fixed replies get the same voice, like math results, lookups and poems.
   Its greeting says so. Advice and safety topics (stress, sleep, online safety) stay correct.
   Don't use it for homework.
 
-## Installing
+## Installing on the calculator
 
-1. Connect the calculator with its USB cable.
-2. Drag a `.tns` file onto it with TI-Nspire CX Student Software or Computer Link.
-3. On the calculator, open it from **My Documents**.
+You need the calculator, its USB cable and a computer.
+The calculator needs nothing else: Lua is built into its OS, so there is no Ndless and nothing to install first.
 
-The calculator needs nothing else: Lua is built into its OS.
+### 1. Download a file
 
-## Trying Nova LLM on a PC
+- **Pick a file** from [Which file for my calculator?](#which-file-for-my-calculator). On a CX II, start with `nova_llm.tns`.
+- **One file:** on GitHub, click the file's name, then the **Download raw file** button (the arrow at the top right of the file).
+- **Everything:** click **Code**, then **Download ZIP**, and unzip it.
+- **Keep the `.tns` ending.** You can rename the file, as long as its name still ends in `.tns`.
+  It's a calculator document: on a computer, only TI's software opens it.
+
+### 2. Check the calculator's OS
+
+Nova needs OS 3.2 or newer, from 2012, so almost every calculator has it.
+
+- **To see the version:** press **home** (on the CX II, the **on** key), then choose **Settings**, then **Status**.
+  The Handheld Status screen shows the OS version and the free storage.
+  On the CX II, **on**, **5**, **4** opens it too.
+- **If it's older:** TI's software below can update the OS. The OS files are free on [education.ti.com](https://education.ti.com).
+
+### 3. Send the file to the calculator
+
+Turn the calculator on and connect it to the computer with its USB cable. Then use one of these:
+
+| Calculator | Free | Also works |
+|---|---|---|
+| CX II, CX II CAS, CX II-T, CX II-T CAS | [TI-Nspire CX II Connect](https://nspireconnect.ti.com), a web page for Chrome or Edge | TI-Nspire CX Student or Teacher Software |
+| CX, CX CAS, Touchpad and Clickpad models | [TI-Nspire Computer Link](https://education.ti.com/en/software/details/en/82035809F7E6474099944056CCB01C20/ti-nspire_computerlink), a download for Windows or Mac | TI-Nspire Student or Teacher Software |
+
+- **With TI-Nspire CX II Connect:**
+  1. Open [nspireconnect.ti.com](https://nspireconnect.ti.com) in Chrome or Edge.
+  2. Click **Connect to calculator**, pick the calculator in the pop-up and click **Connect**.
+  3. Click **Transfer file**, then **To calculator**, and pick the `.tns` file.
+- **With TI's desktop software:** find the calculator in the software's list of connected handhelds, and drag the `.tns` file onto it.
+- **Computer Link and the CX II:** Computer Link doesn't work with the CX II, so use CX II Connect there.
+- **An older copy of Nova:** replace it, or delete it first.
+- **Where it lands:** in My Documents on the calculator, or in the folder you picked there.
+
+### 4. Open Nova
+
+1. On the calculator, press **home** and choose **My Documents**.
+2. Select the file and press **enter**.
+   A loading card with a progress bar appears while the network's weights are unpacked. Wait for it; it takes longer on the older models.
+3. Type a question and press **enter**.
+   The **menu** key holds the options: Brain, Effort, Creativity and Chat. [NOVA_LLM_GUIDE.md](NOVA_LLM_GUIDE.md) explains the rest.
+
+### If something goes wrong
+
+- **The file isn't in My Documents:** look in the folder you sent it to, and check that its name still ends in `.tns`.
+- **No documents at all:** the calculator may be in Press-to-Test mode, which hides every document.
+  Leave Press-to-Test first. TI-Nspire CX II Connect has a button for it.
+- **The document won't open, or says the OS is too old:** update the OS (step 2).
+- **Out of memory, or very slow:** use a smaller file. The Lite pack and the joke versions are the smallest.
+  The Max pack (2 MB) is for the CX II.
+- **Memory is full:** delete old documents in My Documents, or keep fewer packs on the calculator at once.
+
+## Installing on a computer
+
+This part is only for running Nova on a PC, running the tests, or building the files yourself.
+To use Nova on the calculator, you don't need it.
 
 The `.lua` files are calculator scripts. They call the TI-Nspire's own API, so running one in plain Lua (`luajit nova_llm.lua`) stops with an error.
 On a PC they run in Nova's PC window, which stands in for the calculator's screen, keyboard and touchpad.
 
-1. **Install the Lua engine:** LuaJIT 2.1, which runs Lua 5.1 like the calculator. In PowerShell:
-   ```powershell
-   winget install DEVCOM.LuaJIT
-   ```
-2. **Build the tools** with `llm\build_tools.ps1` (see [Building from source](#building-from-source)).
-3. **Open Nova:** double-click `Nova on PC.cmd`. It opens the Standard pack in a window the size of the calculator screen, running the same script.
+### What you need
 
-- **Lua engine:** the PC window and the tests find LuaJIT by themselves.
-  - **Garry's Mod:** if it is installed, its `lua_shared.dll` works too.
-  - **Another engine:** set `NOVA_LUA_DLL_DIR` to the folder with its 64-bit `lua51.dll` or `lua_shared.dll`.
-  - **Matching the calculator:** the tools take out LuaJIT's `io` library and its other file and program functions, which the calculator doesn't have.
-- **Math:** the window has no TI CAS, so math uses Nova's built-in engine, as on a calculator without a CAS.
+| What | Why | Where from |
+|---|---|---|
+| Windows 10 or 11, with PowerShell | Runs the scripts | Comes with Windows |
+| .NET Framework 4 | Its C# compiler builds the PC tools | Comes with Windows 10 and 11 |
+| LuaJIT 2.1 | Runs Nova's Lua script; it runs Lua 5.1, like the calculator | `winget install DEVCOM.LuaJIT` (step 2) |
+| This repository | Nova's files | `git clone` or **Download ZIP** (step 1) |
+
+The PC tools are Windows only. On a Mac, TI's own software can still run the `.tns` files (see the end of this section).
+
+### 1. Get the files
+
+With Git:
+```powershell
+git clone https://github.com/MMTurtle/nova-llm.git
+cd nova-llm
+```
+Or click **Code**, then **Download ZIP**. Right-click the ZIP, choose **Extract All**, and work in the extracted folder, not inside the ZIP.
+
+### 2. Install LuaJIT
+
+Open PowerShell (press Start and type PowerShell), then run:
+```powershell
+winget install DEVCOM.LuaJIT
+```
+- **What it installs:** LuaJIT 2.1 for your Windows account, in `%LOCALAPPDATA%\Programs\LuaJIT`, and it adds `luajit` to your PATH.
+  It also brings LuaRocks, Lua's package manager, which Nova doesn't use.
+- **Check it:** close PowerShell, open a new window (the old one doesn't see the new PATH), and run `luajit -v`.
+  It should print `LuaJIT 2.1` and a version number.
+- **If `winget` isn't found:** install **App Installer** from the Microsoft Store, which provides it, then try again.
+
+### 3. Let PowerShell run the scripts
+
+Windows blocks PowerShell scripts until you allow them, with the error "running scripts is disabled on this system".
+Pick one way:
+
+- **Just for one script:** run it with `powershell -ExecutionPolicy Bypass -File`, for example
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File .\llm\build_tools.ps1
+  ```
+- **For your account, from now on:** allow scripts on your PC, and signed ones from the internet:
+  ```powershell
+  Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+  ```
+  If you downloaded the ZIP, its scripts count as from the internet. Unblock them once, from the extracted folder:
+  ```powershell
+  Get-ChildItem -Recurse | Unblock-File
+  ```
+
+The commands below assume the second way.
+
+### 4. Build the tools
+
+```powershell
+cd llm
+.\build_tools.ps1
+```
+It prints `built gru.exe, luarun.exe and nova_pc.exe`. Building takes a few seconds and needs no internet.
+
+### 5. Open Nova
+
+Double-click `Nova on PC.cmd` in the main folder.
+It opens the Standard pack in a window the size of the calculator screen, running the same script as the `.tns`.
+
 - **Window menu:** switches between the packs and the joke versions.
   **Grayscale screen** shows the theme the older models get.
-- **TI's own software:** TI-Nspire CX CAS Student Software runs the `.tns` files with TI's own Lua and CAS.
+- **Keys and menus:** see [NOVA_LLM_GUIDE.md](NOVA_LLM_GUIDE.md#trying-it-on-your-computer).
+- **Math:** the window has no TI CAS, so math uses Nova's built-in engine, as on a calculator without a CAS.
+
+### 6. Run the tests (optional)
+
+From the `llm` folder:
+```powershell
+.\run_lua_tests.ps1 -Pack nova_llm
+.\lcas_test.ps1
+```
+The first takes a minute or two and ends with `ALL TESTS PASSED`. The second prints `lcas: 73 passed, 0 failed`.
+
+### The Lua engine
+
+- **Finding it:** the PC window and the tests look for the engine in this order:
+  1. the folder in `NOVA_LUA_DLL_DIR`, if it is set (and then only there);
+  2. LuaJIT, where winget puts it (for your account or for all users);
+  3. Garry's Mod, whose `lua_shared.dll` works too;
+  4. any folder on your PATH with a 64-bit `lua51.dll` or `lua_shared.dll`.
+- **Another engine:** set `NOVA_LUA_DLL_DIR` to the folder with its 64-bit `lua51.dll` or `lua_shared.dll`. For example:
+  ```powershell
+  [Environment]::SetEnvironmentVariable('NOVA_LUA_DLL_DIR', 'D:\lua', 'User')
+  ```
+  Open a new PowerShell window afterwards. A 32-bit DLL won't load, because the tools run as 64-bit programs.
+- **A copy:** the tools load the engine under the name `lua_shared.dll`.
+  So they copy LuaJIT's `lua51.dll` to `%LOCALAPPDATA%\NovaLLM\lua\lua_shared.dll`, and copy it again when LuaJIT changes.
+- **Matching the calculator:** the tools take out LuaJIT's `io` library and its other file and program functions, which the calculator doesn't have.
+
+### If something goes wrong
+
+- **"running scripts is disabled on this system":** see step 3.
+- **"Nova's PC window needs a Lua 5.1 engine", or "No Lua 5.1 engine found":** install LuaJIT (step 2), or set `NOVA_LUA_DLL_DIR`.
+- **`luajit` isn't recognized right after installing:** open a new PowerShell window.
+- **"C# compiler not found":** install .NET Framework 4.8 from Microsoft. Windows 10 and 11 normally have it already.
+- **The PC window doesn't open:** build the tools first (step 4). `Nova on PC.cmd` runs `llm\nova_pc.exe`.
+- **Windows warns about `Nova on PC.cmd`:** it came from the internet in the ZIP.
+  Choose **Run** (or **More info**, then **Run anyway**), or unblock the files as in step 3.
+
+### Uninstalling
+
+```powershell
+winget uninstall DEVCOM.LuaJIT
+Remove-Item -Recurse "$env:LOCALAPPDATA\NovaLLM"
+```
+Then delete the `nova-llm` folder.
+The second line removes the engine copy that the tools made.
+
+### TI's own software
+
+TI-Nspire CX CAS Student Software runs the `.tns` files with TI's own Lua and CAS, on Windows or Mac.
+It's on [education.ti.com](https://education.ti.com), with a free trial. Open `nova_llm.tns` in it and switch to the handheld view.
 
 ## Building from source
 
-You need Windows and PowerShell.
-The C# compiler comes with Windows (.NET Framework 4).
-The tests and the PC window also need LuaJIT, as described above (`winget install DEVCOM.LuaJIT`).
+Set up the computer first, as in [Installing on a computer](#installing-on-a-computer): Windows, LuaJIT, and PowerShell allowed to run the scripts.
+Then, from the main folder:
 
 ```powershell
 cd llm
