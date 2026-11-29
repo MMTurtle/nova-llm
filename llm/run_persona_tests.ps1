@@ -1,7 +1,7 @@
 # Runs a built joke version (jokes\nova_<id>.lua) in LuaJIT with stand-ins for the TI-Nspire API.
 # Usage: .\run_persona_tests.ps1 -Persona pirate [-Stride 3]
 param([Parameter(Mandatory)][string]$Persona, [int]$Stride = 3,
-      [string]$LuaDir = $(if ($env:NOVA_LUA_DLL_DIR) { $env:NOVA_LUA_DLL_DIR } else { 'C:\Program Files (x86)\Steam\steamapps\common\GarrysMod\garrysmod\bin\win64' }))
+      [string]$LuaDir = 'auto')
 $ErrorActionPreference = 'Stop'
 $here = $PSScriptRoot; $root = Split-Path $here -Parent
 $tmp = Join-Path $env:TEMP 'nova_persona_test'; New-Item -ItemType Directory -Force $tmp | Out-Null

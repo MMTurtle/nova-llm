@@ -1,6 +1,7 @@
-// Runs Lua files in one Lua state using an installed LuaJIT (Lua 5.1 compatible) DLL.
+// Runs Lua files in one Lua state using a Lua 5.1-compatible DLL: LuaJIT, or the one in Garry's Mod (see luaengine.cs).
 // Used only to test Nova's script on the PC with stand-ins for the TI-Nspire API.
-// Build: csc /out:luarun.exe luarun.cs      Usage: luarun <dll folder> file1.lua file2.lua ...
+// Build: csc /r:System.Drawing.dll /out:luarun.exe luarun.cs luaengine.cs
+// Usage: luarun <dll folder, or auto> file1.lua file2.lua ...
 using System;
 using System.IO;
 using System.Runtime.InteropServices;
@@ -18,7 +19,6 @@ static class LuaRun {
     [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] static extern void lua_pushcclosure(IntPtr L, LuaCFn fn, int n);
     [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] static extern void lua_setfield(IntPtr L, int idx, string k);
     [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)] static extern void lua_pushlstring(IntPtr L, byte[] s, UIntPtr len);
-    [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] static extern bool SetDllDirectory(string path);
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)] delegate int LuaCFn(IntPtr L);
     const int LUA_GLOBALSINDEX = -10002;
 
@@ -30,7 +30,7 @@ static class LuaRun {
     }
     static string Top(IntPtr L) { return Str(L, -1); }
 
-    // this Lua build has no io library, so the test scripts get these two instead
+    // the calculator has no io library (see LuaEngine.TRIM), so the test scripts get these two instead
     static int Print(IntPtr L) { Console.WriteLine(Str(L, 1)); Console.Out.Flush(); return 0; }
     static int ReadFile(IntPtr L) { var b = File.ReadAllBytes(Str(L, 1)); lua_pushlstring(L, b, (UIntPtr)b.Length); return 1; }
 
@@ -122,12 +122,15 @@ static class LuaRun {
     static LuaCFn printFn = Print, readFn = ReadFile, measureFn = Measure, heightFn = FontHeight, renderFn = Render;   // kept alive for the native side
 
     static int Main(string[] a) {
-        string dir = a[0];
-        // lua_shared.dll may depend on DLLs in the game's main bin folder
-        Environment.SetEnvironmentVariable("PATH", dir + ";" + Path.GetFullPath(Path.Combine(dir, @"..\..\..\bin\win64")) + ";" + Environment.GetEnvironmentVariable("PATH"));
-        SetDllDirectory(dir);
+        if (LuaEngine.Load(a[0]) == null) {
+            Console.Error.WriteLine("No Lua 5.1 engine found" + (a[0] == "auto" ? "" : " in " + a[0]) + ". " + LuaEngine.HOWTO);
+            return 1;
+        }
         IntPtr L = luaL_newstate();
         luaL_openlibs(L);
+        byte[] trim = Encoding.ASCII.GetBytes(LuaEngine.TRIM);
+        if (luaL_loadbuffer(L, trim, (UIntPtr)trim.Length, "=trim") == 0) lua_pcall(L, 0, 0, 0);
+        lua_settop(L, 0);
         lua_pushcclosure(L, printFn, 0); lua_setfield(L, LUA_GLOBALSINDEX, "__print");
         lua_pushcclosure(L, readFn, 0); lua_setfield(L, LUA_GLOBALSINDEX, "__readfile");
         lua_pushcclosure(L, measureFn, 0); lua_setfield(L, LUA_GLOBALSINDEX, "__measure");

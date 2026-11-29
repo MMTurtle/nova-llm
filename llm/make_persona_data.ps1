@@ -1,7 +1,7 @@
 # Writes each joke persona's training data (data_short_<id>.tsv) from Nova's notes.
-# Usage: .\make_persona_data.ps1 [-Personas pirate,cat] [-LuaDir <folder with lua_shared.dll>]
+# Usage: .\make_persona_data.ps1 [-Personas pirate,cat] [-LuaDir <folder with lua51.dll or lua_shared.dll>]
 param([string[]]$Personas,
-      [string]$LuaDir = $(if ($env:NOVA_LUA_DLL_DIR) { $env:NOVA_LUA_DLL_DIR } else { 'C:\Program Files (x86)\Steam\steamapps\common\GarrysMod\garrysmod\bin\win64' }))
+      [string]$LuaDir = 'auto')
 $ErrorActionPreference = 'Stop'
 $here = $PSScriptRoot; $root = Split-Path $here -Parent
 if (-not $Personas) { $Personas = Get-ChildItem "$here\personas\*.lua" | Where-Object { $_.Name -ne '_lib.lua' } | ForEach-Object { $_.BaseName } }
