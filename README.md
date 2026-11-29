@@ -14,7 +14,6 @@ From oldest to newest:
 |---|---|---|
 | TinyLM | `tinylm.tns` (6 KB) | A character n-gram language model that trains on the calculator when it starts. Each reply is steered toward the training lines that share words with your question. |
 | Nova | `nova.tns` (36 KB) | A rule-based assistant. It matches your question to a knowledge base and does exact math with the calculator's CAS. It also converts units, looks up capitals and elements, and tells jokes, quizzes and riddles. No neural network. |
-| Joe Biden LLM | `joebidenllm.tns` (10 KB) | An unofficial fan chatbot built the TinyLM way: an n-gram model plus a knowledge base. Not affiliated with Joe Biden. |
 | Nova LLM, Standard pack | `nova_llm.tns` (0.6 MB) | Nova with GRU language models: the Tiny, Small, Medium and Large brains. It has a chat-app screen and writes essays and lists. It handles follow-ups and does math. **Start here.** |
 | Nova LLM, Max pack | `nova_llm_max.tns` (2 MB) | The Standard pack plus the XL and XXL brains. |
 | Nova LLM, Lite pack | `nova_llm_lite.tns` (0.2 MB) | Just the Tiny and Small brains, for the older and slower TI-Nspire models. |
