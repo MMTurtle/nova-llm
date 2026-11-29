@@ -71,13 +71,24 @@ Nova's fixed replies get the same voice, like math results, lookups and poems.
 2. Drag a `.tns` file onto it with TI-Nspire CX Student Software or Computer Link.
 3. On the calculator, open it from **My Documents**.
 
+The calculator needs nothing else: Lua is built into its OS.
+
 ## Trying Nova LLM on a PC
 
-`Nova on PC.cmd` opens Nova in a window the size of the calculator screen, running the same script.
-First build the tools (see below).
-The window needs a Lua 5.1-compatible DLL named `lua_shared.dll`, like the LuaJIT build that comes with Garry's Mod.
-By default it looks in Garry's Mod's Steam folder. To use another folder, set `NOVA_LUA_DLL_DIR` to the folder that holds the DLL.
+The `.lua` files are calculator scripts. They call the TI-Nspire's own API, so running one in plain Lua (`luajit nova_llm.lua`) stops with an error.
+On a PC they run in Nova's PC window, which stands in for the calculator's screen, keyboard and touchpad.
 
+1. **Install the Lua engine:** LuaJIT 2.1, which runs Lua 5.1 like the calculator. In PowerShell:
+   ```powershell
+   winget install DEVCOM.LuaJIT
+   ```
+2. **Build the tools** with `llm\build_tools.ps1` (see [Building from source](#building-from-source)).
+3. **Open Nova:** double-click `Nova on PC.cmd`. It opens the Standard pack in a window the size of the calculator screen, running the same script.
+
+- **Lua engine:** the PC window and the tests find LuaJIT by themselves.
+  - **Garry's Mod:** if it is installed, its `lua_shared.dll` works too.
+  - **Another engine:** set `NOVA_LUA_DLL_DIR` to the folder with its 64-bit `lua51.dll` or `lua_shared.dll`.
+  - **Matching the calculator:** the tools take out LuaJIT's `io` library and its other file and program functions, which the calculator doesn't have.
 - **Math:** the window has no TI CAS, so math uses Nova's built-in engine, as on a calculator without a CAS.
 - **Window menu:** switches between the packs and the joke versions.
   **Grayscale screen** shows the theme the older models get.
@@ -87,7 +98,7 @@ By default it looks in Garry's Mod's Steam folder. To use another folder, set `N
 
 You need Windows and PowerShell.
 The C# compiler comes with Windows (.NET Framework 4).
-The tests and the PC window also need `lua_shared.dll`, as described above.
+The tests and the PC window also need LuaJIT, as described above (`winget install DEVCOM.LuaJIT`).
 
 ```powershell
 cd llm
@@ -135,6 +146,7 @@ cd llm
 | `llm/lcas.lua` | The built-in math engine for calculators without a CAS. |
 | `llm/personas/` | The joke personalities: voice rules, jokes, greetings and colors. |
 | `llm/gru.cs` | Trains, benchmarks and exports the GRU networks. |
+| `llm/luaengine.cs` | Finds the Lua engine (LuaJIT, or Garry's Mod's) for the PC window and the tests. |
 | `llm/brain_*.bin` | The trained brains in the packs, with their scores (`bench8_*.json`) and training logs (`train_*.log`). |
 | `WORDBANK.md` | The word bank: every topic Nova was trained on, with its question wordings, answers and follow-ups, plus the synonym and stop-word lists. |
 | `llm/data2.tsv`, `llm/data_short.tsv` | Training data: Nova's notes, with question wordings. `data_short_<name>.tsv` is a joke version's. Readable copy: `WORDBANK.md`. |
@@ -148,4 +160,4 @@ MIT, see [LICENSE](LICENSE). The exceptions are `lua2tns.ps1` and `luna-blobs.js
 
 `lua2tns.ps1` and `luna-blobs.json` are a PowerShell port of the Lua converter in [Luna](https://github.com/ndless-nspire/Luna), which is under the Mozilla Public License 1.1.
 
-Last updated: 2026-11-29
+Last updated: 2026-11-30
