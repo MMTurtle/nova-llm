@@ -33,6 +33,7 @@ Each `.tns` has its Lua source next to it, with the same name.
 
 - **Every file works on every model.** The table only suggests a size:
   the older models have slower processors and less memory, so the Lite pack suits them.
+- **Joke versions:** they are a bit smaller than the Lite pack and work on every model too, with math the same as in the table.
 - **Grayscale screens:** Nova notices one and switches to a black-and-white theme.
 - **OS version:** Nova uses Lua API level 2.0, so the calculator needs OS 3.2 or newer.
 - **Math without a CAS:** Nova brings its own engine, written in Lua. It handles derivatives, integrals (exact or numeric), limits, equations, factoring, expanding and arithmetic, exactly where it can (`x=(-1+√(5))/2`, `ln(2)`, `1/2`).
