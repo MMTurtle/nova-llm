@@ -135,7 +135,8 @@ cd llm
 | `llm/personas/` | The joke personalities: voice rules, jokes, greetings and colors. |
 | `llm/gru.cs` | Trains, benchmarks and exports the GRU networks. |
 | `llm/brain_*.bin` | The trained brains in the packs, with their scores (`bench8_*.json`) and training logs (`train_*.log`). |
-| `llm/data2.tsv`, `llm/data_short.tsv` | Training data: Nova's notes, with question wordings. `data_short_<name>.tsv` is a joke version's. |
+| `WORDBANK.md` | The word bank: every topic Nova was trained on, with its question wordings, answers and follow-ups, plus the synonym and stop-word lists. |
+| `llm/data2.tsv`, `llm/data_short.tsv` | Training data: Nova's notes, with question wordings. `data_short_<name>.tsv` is a joke version's. Readable copy: `WORDBANK.md`. |
 | `llm/*_test.lua`, `llm/ti_stub.lua` | Tests, and stand-ins for the TI-Nspire Lua API so the script runs on a PC. |
 
 ## License
