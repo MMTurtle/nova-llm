@@ -39,7 +39,7 @@ The answers aren't stored anywhere in the file; the network has to produce them 
 
 ## Trying it on your computer
 
-**Nova's PC window:** build the tools once with `llm\build_tools.ps1`, then double-click `Nova on PC.cmd`.
+**Nova's PC window:** install LuaJIT (`winget install DEVCOM.LuaJIT`) and build the tools once with `llm\build_tools.ps1`, then double-click `Nova on PC.cmd`.
 It runs the same script as the `.tns` in a window the size of the calculator screen, enlarged.
 
 - **Keys:** type and press **Enter**. **Esc** stops Nova or clears the chat, the **up** and **down** arrows scroll, and **Tab** picks a suggestion.
@@ -51,8 +51,9 @@ It runs the same script as the `.tns` in a window the size of the calculator scr
   - **Math:** the PC has no TI CAS, so Nova uses its built-in math engine, as on a calculator without a CAS.
   - **Speed:** answers come much faster than on the calculator.
   - **Font:** text uses Arial, which is close to the calculator's font but not the same.
-- **Needs:** a Lua 5.1-compatible DLL named `lua_shared.dll`, like the LuaJIT build that comes with Garry's Mod.
-  The window looks in Garry's Mod's Steam folder, or in the folder named by `NOVA_LUA_DLL_DIR`.
+- **Needs:** LuaJIT 2.1, which runs Lua 5.1 like the calculator. The window finds it by itself.
+  It also works with the `lua_shared.dll` that comes with Garry's Mod, or with the engine in the folder named by `NOVA_LUA_DLL_DIR`.
+- **Plain Lua:** the `.lua` files call the calculator's API, so they only run in this window, not with `luajit nova_llm.lua`.
 
 **TI's own software:** TI-Nspire CX CAS Student Software runs `.tns` files with TI's real Lua and CAS, so math works there too.
 It's on education.ti.com, with a free trial. Open `nova_llm.tns` in it and switch to the handheld view.
