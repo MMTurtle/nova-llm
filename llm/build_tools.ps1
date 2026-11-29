@@ -11,9 +11,9 @@ Push-Location $here
 try {
   & $csc /nologo /optimize+ /unsafe /out:gru.exe gru.cs
   if ($LASTEXITCODE) { throw 'gru.cs failed to compile' }
-  & $csc /nologo /r:System.Drawing.dll /out:luarun.exe luarun.cs
+  & $csc /nologo /r:System.Drawing.dll /out:luarun.exe luarun.cs luaengine.cs
   if ($LASTEXITCODE) { throw 'luarun.cs failed to compile' }
-  & $csc /nologo /target:winexe /r:System.Drawing.dll /r:System.Windows.Forms.dll /out:nova_pc.exe nova_pc.cs
+  & $csc /nologo /target:winexe /r:System.Drawing.dll /r:System.Windows.Forms.dll /out:nova_pc.exe nova_pc.cs luaengine.cs
   if ($LASTEXITCODE) { throw 'nova_pc.cs failed to compile' }
   'built gru.exe, luarun.exe and nova_pc.exe'
 } finally { Pop-Location }

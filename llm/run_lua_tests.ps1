@@ -1,7 +1,7 @@
 # Runs a built Nova pack in LuaJIT (Lua 5.1 compatible) with stand-ins for the TI-Nspire API.
 # Usage: .\run_lua_tests.ps1 -Pack nova_llm [-Stride 4] [-Verbose] [-NoJit]
 param([string]$Pack = 'nova_llm', [int]$Stride = 4, [switch]$Verbose, [switch]$NoJit, [switch]$Lm,
-      [string]$LuaDir = $(if ($env:NOVA_LUA_DLL_DIR) { $env:NOVA_LUA_DLL_DIR } else { 'C:\Program Files (x86)\Steam\steamapps\common\GarrysMod\garrysmod\bin\win64' }),
+      [string]$LuaDir = 'auto',
       [string]$TmpDir = (Join-Path $env:TEMP 'nova_lua_test'))
 $ErrorActionPreference = 'Stop'
 $here = $PSScriptRoot; $root = Split-Path $here -Parent

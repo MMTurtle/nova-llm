@@ -2,8 +2,8 @@
 // TI-Nspire's screen, keyboard, touchpad, menu key and timer (ti_stub.lua and nova_sim.lua).
 // The screen is drawn at the calculator's 318x212 pixels, then enlarged. Text uses Arial, which is
 // close to the calculator's font but not the same. Speed is the PC's, far faster than the calculator.
-// Uses the Lua 5.1-compatible LuaJIT DLL that comes with Garry's Mod.
-// Build: csc /nologo /target:winexe /r:System.Drawing.dll /r:System.Windows.Forms.dll /out:nova_pc.exe nova_pc.cs
+// Uses a Lua 5.1-compatible DLL: LuaJIT, or the one in Garry's Mod (see luaengine.cs).
+// Build: csc /nologo /target:winexe /r:System.Drawing.dll /r:System.Windows.Forms.dll /out:nova_pc.exe nova_pc.cs luaengine.cs
 // Usage: nova_pc.exe [pack.lua]                      (default: nova_llm.lua in the folder above)
 //        nova_pc.exe --selftest <pack.lua> <out folder>   (scripted run that saves screenshots)
 using System;
@@ -63,8 +63,6 @@ class CalcScreen : Control {
 
 class NovaWindow : Form {
     [DllImport("user32.dll")] static extern bool SetProcessDPIAware();
-    [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] static extern bool SetDllDirectory(string path);
-    const string GMOD = @"C:\Program Files (x86)\Steam\steamapps\common\GarrysMod\garrysmod\bin\win64";
     static readonly string Here = AppDomain.CurrentDomain.BaseDirectory;
     static readonly string Root = Path.GetFullPath(Path.Combine(Here, ".."));
 
@@ -72,16 +70,11 @@ class NovaWindow : Form {
     static int Main(string[] args) {
         try { SetProcessDPIAware(); } catch { }
         Application.EnableVisualStyles();
-        string dll = Environment.GetEnvironmentVariable("NOVA_LUA_DLL_DIR") ?? GMOD;
-        if (!File.Exists(Path.Combine(dll, "lua_shared.dll"))) {
-            MessageBox.Show("Nova's PC window needs a Lua 5.1 engine. It looks for the one that comes with Garry's Mod in:\n\n" + dll +
-                "\n\nIt isn't there. If Garry's Mod is installed somewhere else, set NOVA_LUA_DLL_DIR to the folder with lua_shared.dll.",
+        if (LuaEngine.Load("auto") == null) {
+            MessageBox.Show("Nova's PC window needs a Lua 5.1 engine: LuaJIT, or the one that comes with Garry's Mod. It found neither.\n\n" + LuaEngine.HOWTO,
                 "Nova LLM on PC", MessageBoxButtons.OK, MessageBoxIcon.Error);
             return 1;
         }
-        // lua_shared.dll may depend on DLLs in the game's main bin folder
-        Environment.SetEnvironmentVariable("PATH", dll + ";" + Path.GetFullPath(Path.Combine(dll, @"..\..\..\bin\win64")) + ";" + Environment.GetEnvironmentVariable("PATH"));
-        SetDllDirectory(dll);
         // --selftest <pack> <outdir> [--gray]: drives the window through a fixed script and saves screenshots
         if (args.Length >= 4 && args[3] == "--gray") Grayscale = true;
         if (args.Length >= 3 && args[0] == "--selftest") return SelfTest(args[1], args[2]);
@@ -188,6 +181,9 @@ class NovaWindow : Form {
         err = null;
         IntPtr L = Lua.luaL_newstate();
         Lua.luaL_openlibs(L);
+        byte[] trim = Encoding.ASCII.GetBytes(LuaEngine.TRIM);
+        if (Lua.luaL_loadbuffer(L, trim, (UIntPtr)trim.Length, "=trim") == 0) Lua.lua_pcall(L, 0, 0, 0);
+        Lua.lua_settop(L, 0);
         Lua.lua_pushcclosure(L, printFn, 0); Lua.lua_setfield(L, Lua.GLOBALS, "__print");
         Lua.lua_pushcclosure(L, readFn, 0); Lua.lua_setfield(L, Lua.GLOBALS, "__readfile");
         Lua.lua_pushcclosure(L, measureFn, 0); Lua.lua_setfield(L, Lua.GLOBALS, "__measure");

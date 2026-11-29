@@ -2,7 +2,7 @@
 # Usage: .\preview.ps1 [-Pack nova_llm] [-Out folder] [-Sheet path.png] [-Width 318 -Height 212]
 param([string]$Pack = 'nova_llm', [string]$Out = (Join-Path $env:TEMP 'nova_preview'), [string]$Sheet,
       [int]$Width = 318, [int]$Height = 212,
-      [string]$LuaDir = $(if ($env:NOVA_LUA_DLL_DIR) { $env:NOVA_LUA_DLL_DIR } else { 'C:\Program Files (x86)\Steam\steamapps\common\GarrysMod\garrysmod\bin\win64' }))
+      [string]$LuaDir = 'auto')
 $ErrorActionPreference = 'Stop'
 $here = $PSScriptRoot; $root = Split-Path $here -Parent
 New-Item -ItemType Directory -Force $Out | Out-Null
