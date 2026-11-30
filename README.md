@@ -296,6 +296,7 @@ cd llm
 | `*.tns`, `*.lua` | The calculator versions and their source. Nova's source is split into `nova_kb.lua` (knowledge base) and `nova_main.lua` (everything else). The Nova LLM build reuses both. |
 | `jokes/` | The joke versions. |
 | `lua2tns.ps1`, `luna-blobs.json` | Converts a Lua script to a `.tns` document. |
+| `lua2tns.py` | Python port of `lua2tns.ps1` (same blobs, Luna's license). `python3 lua2tns.py in.lua out.tns`; `--check` verifies every shipped `.lua` rebuilds its `.tns` byte for byte. Needs `pip install pycryptodome`. |
 | `Nova on PC.cmd` | Opens Nova LLM in a window on a PC. |
 | `llm/nova_llm_part.lua` | Nova LLM's network code, chat logic and screen drawing. |
 | `llm/lcas.lua` | The built-in math engine for calculators without a CAS. |
