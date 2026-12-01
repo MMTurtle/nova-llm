@@ -297,7 +297,8 @@ cd llm
   - `retrieval_eval.ps1` scores the question matcher.
 - **A new version:** write what changed under `## Unreleased` in `CHANGELOG.md`, then run `python3 release.py patch` (fixes), `minor` (new features) or `major` (big changes).
   It sets the number in `VERSION` and every app, rebuilds every `.tns`, and dates the changelog.
-  Commit, then push a tag like `v1.0.1`: GitHub publishes the release with the `.tns` files.
+  Commit and push, then on GitHub open **Releases**, click **Draft a new release**, type the tag (like `v1.0.1`), pick **Create new tag on publish** and click **Publish release**.
+  GitHub then fills in the notes from the changelog and attaches the `.tns` files. Pushing the tag with git does the same.
 
 ## Repository layout
 
