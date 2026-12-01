@@ -8,9 +8,9 @@ The answers aren't stored anywhere in the file; the network has to produce them 
 
 | File | What it is | Size |
 |---|---|---|
-| `nova_llm.tns` | **Standard pack:** Tiny, Small, Medium and Large brains. Start with this one. | ~0.6 MB |
-| `nova_llm_max.tns` | **Max pack:** all six brains, including XL and XXL. | ~2.1 MB |
-| `nova_llm_lite.tns` | **Lite pack:** the Tiny and Small brains, for older, slower models. | ~0.2 MB |
+| `nova_llm.tns` | **Standard pack:** the Nova 2 Tiny, Small, Medium and Large brains. Start with this one. | ~0.6 MB |
+| `nova_llm_max.tns` | **Max pack:** both model versions: all six Nova 1 brains (Tiny to XXL) and the four Nova 2 brains. | ~2.7 MB |
+| `nova_llm_lite.tns` | **Lite pack:** the Nova 2 Tiny and Small brains, for older, slower models. | ~0.2 MB |
 | `jokes/*.tns` | **Joke versions:** eight Nova LLMs with personalities (see below). | ~0.15 MB each |
 | `nova.tns` | The older Nova chatbot: rule-based, instant, no neural network. | 37 KB |
 | `nova_ui_preview.png` | Pictures of Nova's screens, drawn by running the real script on a PC. | – |
@@ -46,7 +46,7 @@ It runs the same script as the `.tns` in a window the size of the calculator scr
 
 - **Keys:** type and press **Enter**. **Esc** stops Nova or clears the chat, the **up** and **down** arrows scroll, and **Tab** picks a suggestion.
   Clicking works like the touchpad, **Ctrl+V** pastes, and **Ctrl+C** copies Nova's last answer.
-- **Menus:** the menu bar holds the calculator's menu key options (Brain, Effort, Creativity, Chat).
+- **Menus:** the menu bar holds the calculator's menu key options (Model, Effort, Creativity, Chat).
   **Window** switches between the packs and the joke versions.
   **Grayscale screen** shows the black-and-white theme of the older models.
 - **Differences from the calculator:**
@@ -94,18 +94,30 @@ Nova looks like a chat app. `nova_ui_preview.png` shows each of these.
 - **Lookups:** capitals (`capital of japan`) and elements (`symbol for gold`).
 - **Fun:** jokes, `fun fact`, `quiz`, `riddle`, `poem about rain` and `story about a dragon`.
   Poems and stories come from templates, not from the network. Typing a command such as `help` during a quiz or riddle cancels it.
-- **Info:** `about` shows the model card (including memory in use), `brains` compares the brains, `help` lists commands, and `version` shows the version number.
+- **Info:** `about` shows the model card (including memory in use), `brains` compares the brains, `model nova 1 medium` switches brains (`model medium` picks the newest Medium), `help` lists commands, and `version` shows the version number.
 
 ### The menu key
 
 | Menu | Options |
 |---|---|
-| **Brain** | Tiny, Small, Medium, Large, XL, XXL. Bigger brains are more accurate but slower. |
+| **Model** | Every brain in the pack, with its version: Nova 2 Tiny, Small, Medium and Large, and in the Max pack also Nova 1 Tiny to XXL. Bigger brains are more accurate but slower. |
 | **Effort** | **1 fast** writes in one pass and double-checks itself. **2 balanced** and **3 thorough** use beam search: they keep 2 or 4 answers going at once and pick the most likely. Higher effort is 2–4× slower. |
 | **Creativity** | Temperature, from Precise (0) to Wild (1.2). Higher values make the writing more random. Jokes and facts always get some variety. |
 | **Chat** | Model card, Compare brains, Help, Clear chat. |
 
 If you save the document, your choices are kept.
+
+## Model versions
+
+Nova's brains come in versions, like ChatGPT's models:
+
+- **Nova 1** (Tiny, Small, Medium, Large, XL, XXL) learned 213 topics.
+- **Nova 2** (Tiny, Small, Medium, Large) learned the same topics plus 34 new ones: 19 school topics, like friction, the heart, earthquakes, Napoleon and metaphors, and 15 kinds of small talk, like "how old are you", "I failed a test" and "can we be friends".
+  [WORDBANK.md](WORDBANK.md) marks the new topics.
+- **Which pack has which:** Standard and Lite have Nova 2. Max has both, so you can compare them: ask Nova 1 Medium "who was napoleon" and it says it doesn't know, while Nova 2 Medium answers.
+- **Switching:** pick a brain in the **Model** menu, or type `model nova 1 medium`. `model medium` picks the newest Medium.
+  A brain only answers the topics its version learned.
+- The joke versions are built on Nova 1.
 
 ## The brains
 
@@ -115,19 +127,26 @@ It includes a chat of a few dozen messages, so it varies by a few hundred KB wit
 
 | Brain | Hidden units | Parameters | Memory (Standard / Max pack) | Effort 1 (with self-check) | Effort 3 |
 |---|---|---|---|---|---|
-| Tiny | 96 | 51k | 1.8 / 3.7 MB | 99.5% (short answers) | 100% |
-| Small | 128 | 81k | 2.0 / 4.0 MB | 100% (short answers) | 100% |
-| Medium | 192 | 158k | 2.2 / 4.2 MB | 100% | 98.8% |
-| Large | 256 | 260k | 2.4 / 4.4 MB | 100% | 99.6% |
-| XL | 384 | 537k | – / 4.3 MB | 100% | 100% |
-| XXL | 512 | 913k | – / 4.8 MB | 100% | 100% |
+| Nova 2 Tiny | 96 | 51k | 2.2 / 5.5 MB | 99.6% (short answers) | 99.3% |
+| Nova 2 Small | 128 | 81k | 2.4 / 5.5 MB | 100% (short answers) | 100% |
+| Nova 2 Medium | 192 | 158k | 2.5 / 5.6 MB | 100% | 100% |
+| Nova 2 Large | 256 | 260k | 2.7 / 5.0 MB | 100% | 99.3% |
+| Nova 1 Tiny | 96 | 51k | – / 5.0 MB | 99.5% (short answers) | 100% |
+| Nova 1 Small | 128 | 81k | – / 5.1 MB | 100% (short answers) | 100% |
+| Nova 1 Medium | 192 | 158k | – / 5.3 MB | 100% | 98.8% |
+| Nova 1 Large | 256 | 260k | – / 5.5 MB | 100% | 99.6% |
+| Nova 1 XL | 384 | 537k | – / 5.8 MB | 100% | 100% |
+| Nova 1 XXL | 512 | 913k | – / 6.3 MB | 100% | 100% |
+
+Nova 2 is scored on its 247 topics, and Nova 1 on its 213.
+The Max pack needs more memory than before because it holds both versions' brains.
 
 Tiny and Small were trained on the first sentence of each answer, so they give short answers.
 That's because they're too small to memorize the full notes.
 
 ## How it works
 
-1. **Understanding your question:** Nova matches your words to one of 211 topics, and works out which style you asked for.
+1. **Understanding your question:** Nova matches your words to one of the topics its version learned (213 for Nova 1, 247 for Nova 2), and works out which style you asked for.
    It uses word weighting, synonyms, typo fixing and follow-up context.
    On 92 test questions worded in ways it never saw, it picked the right topic and answered exactly right 84 times (91%).
    If nothing matches, Nova repeats your subject and the network writes that it doesn't know.
@@ -203,7 +222,8 @@ The `jokes` folder has eight joke versions of Nova LLM. Each has its own name, c
   If they've stopped, close the document without saving and write down the last memory number.
 - **A brain doesn't fit:** Nova frees the memory and switches to the next smaller brain, and tells you so in the chat.
 - **An error message on screen:** Nova shows errors instead of freezing. Note the message; it says exactly what failed.
-- **The Max pack won't open or runs out of memory:** use the Standard pack. It carries much less data.
+- **The Max pack won't open or runs out of memory:** use the Standard pack. It has the same Nova 2 brains with much less data.
+  The Max pack grew from 2.1 MB to 2.7 MB when Nova 2 was added, and it has only been tested on a PC so far.
 
 ## What's not verified yet
 
