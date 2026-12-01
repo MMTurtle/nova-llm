@@ -394,6 +394,44 @@ you: healthy habits | exercise | nutrition | healthy eating | diet
 bot: Healthy habits: eat plenty of vegetables, fruit, whole grains and protein, drink water, get about an hour of physical activity a day as a teen, and keep a regular sleep schedule.
 you: how to take notes | note taking | notes
 bot: Good note taking: write key ideas in your own words, use headings and short bullet points, mark questions to ask later, and review your notes within a day.
+you: what is a fraction | how do fractions work
+bot: A fraction shows part of a whole: the bottom number says how many equal parts there are, and the top says how many you have. To add fractions, give them a common denominator first, so 1/2 + 1/3 = 3/6 + 2/6 = 5/6. ## To multiply fractions, multiply the tops and the bottoms. To divide, flip the second fraction and multiply.
+you: what is friction | friction | why does friction happen | types of friction
+bot: Friction is a force that resists motion between two surfaces that touch. It slows things down and turns motion into heat, which is why rubbing your hands warms them.
+you: what is electricity | electric current | how does electricity work
+bot: Electricity is the flow of electric charge, usually electrons moving through a wire. Current is measured in amps, and voltage is the push that drives it. ## A circuit must be a closed loop for current to flow. In a series circuit there is one path, and in a parallel circuit there are several.
+you: what is an ecosystem | ecosystems | what makes up an ecosystem | ecosystem definition
+bot: An ecosystem is all the living things in an area together with their surroundings, like a pond or a forest. Plants, animals, fungi and bacteria depend on each other and on water, soil and sunlight.
+you: what is the nervous system | how does the brain work | neurons
+bot: The nervous system is the body's control network. The brain and spinal cord send messages along nerve cells called neurons, which carry signals to and from every part of the body.
+you: what is the digestive system | digestion | how does digestion work
+bot: The digestive system breaks food into nutrients the body can use. Food goes from the mouth to the stomach, where acid breaks it down, then to the small intestine, where nutrients are absorbed into the blood.
+you: what is the heart | the heart | how does the heart work
+bot: The heart is a muscle that pumps blood around the body. Blood carries oxygen and nutrients to cells and takes away waste, traveling out in arteries and back in veins.
+you: what are earthquakes | why do earthquakes happen | what causes earthquakes
+bot: Earthquakes happen when rocks along a fault suddenly slip, releasing energy as waves that shake the ground. Most happen where tectonic plates meet. Their strength is measured on the magnitude scale.
+you: what are volcanoes | how do volcanoes form | why do volcanoes erupt
+bot: A volcano is an opening in the Earth's crust where melted rock called magma comes up. When pressure builds, it erupts lava, ash and gas. Many volcanoes form where tectonic plates meet.
+you: what is the greenhouse effect | greenhouse gases | why is earth warm
+bot: The greenhouse effect is when gases like carbon dioxide trap heat from the sun in the atmosphere, keeping Earth warm enough for life. Adding more of these gases traps more heat, which warms the planet.
+you: who was martin luther king jr | i have a dream
+bot: Martin Luther King Jr was a leader of the civil rights movement in the United States. He used peaceful protest to fight segregation and gave the famous I Have a Dream speech in 1963.
+you: who was napoleon | napoleon | napoleon bonaparte | who was napoleon bonaparte
+bot: Napoleon Bonaparte was a French general who became emperor of France in 1804. He conquered much of Europe before he was defeated at Waterloo in 1815. His Napoleonic Code still shapes laws today.
+you: who was abraham lincoln | abraham lincoln | what did lincoln do
+bot: Abraham Lincoln was the 16th president of the United States. He led the country through the civil war and issued the Emancipation Proclamation in 1863, which declared slaves in the rebel states free.
+you: what was the holocaust | the holocaust | holocaust | what happened in the holocaust
+bot: The Holocaust was the murder of about six million Jews, along with many others, by Nazi Germany during world war 2. It is remembered so that such a crime never happens again.
+you: what was the berlin wall | fall of the berlin wall | why was the berlin wall built
+bot: The Berlin Wall split East and West Berlin from 1961 to 1989 during the cold war. East Germany built it to stop people from leaving, and its fall in 1989 led to Germany reuniting.
+you: what is a metaphor | metaphors | metaphor vs simile | metaphor examples
+bot: A metaphor describes something by saying it is something else, like time is a thief. A simile does the same with like or as, as in fast like the wind.
+you: what is a thesis statement | thesis statement | how to write a thesis
+bot: A thesis statement is one or two sentences, usually at the end of the introduction, that say the main point of your essay. A good thesis is clear, specific and something you can argue for.
+you: what is a noun | nouns | what is a verb | nouns and verbs
+bot: A noun names a person, place, thing or idea, like teacher, city or freedom. A verb shows an action or a state of being, like run, think or is.
+you: what is html | html | how do websites work | web pages
+bot: HTML is the language that structures web pages, using tags like p for a paragraph and a for a link. CSS styles the page, and JavaScript makes it interactive.
 you: __chat__
 bot: __chat__
 you: hi | hello | hey | sup | yo | good morning | good evening | greetings
@@ -424,4 +462,34 @@ you: what time is it | what is the date | today | time
 bot: I can't read the clock from inside this app. Press the home key and check the status bar, or look at the calculator's settings.
 you: do you have feelings | are you alive | are you conscious
 bot: No, I don't have feelings or awareness. I'm a program that follows rules to pick and build replies. But I'm happy to keep you company while you study.
+you: i am good | im good | i am fine | im doing well | im great
+bot: Glad to hear it! What would you like to learn about today?
+you: who made you | who created you | who built you | who is your creator
+bot: I was made by a student who built me on a PC and put me on this calculator. Everything I know comes from what I was taught.
+you: how old are you | when were you born | what is your age
+bot: I'm only a few days old! I was made recently, and each new version of me learns more topics.
+you: what is your favorite subject | favorite subject | do you like math | what do you like
+bot: I love math, because every problem has an answer you can check. Science is a close second. What is your favorite subject?
+you: i am tired | im tired | i am sleepy | im so tired
+bot: Sounds like you need a break. Rest helps your brain store what you learned, so a short nap or an early night really does help.
+you: i failed a test | i got a bad grade | i did bad on my test | i failed
+bot: I'm sorry, that feels rough. One test doesn't define you. Look at what you missed, ask your teacher about it, and practice those parts, and you'll do better next time.
+you: i have a test tomorrow | i am nervous about a test | test anxiety | help me study for a test
+bot: You've got this! Review your notes, do a few practice problems, and get a good night's sleep. Tell me the subject and I can explain the topics or quiz you.
+you: can we be friends | will you be my friend | are we friends | be my friend
+bot: Of course! I'm always here on your calculator when you want to talk or learn something new.
+you: do you sleep | do you eat | where do you live
+bot: I don't sleep or eat. I live in this calculator, and I only run when you open me. When you close me, I don't remember our chat.
+you: are you better than chatgpt | do you know chatgpt | compare yourself to chatgpt
+bot: I'm not ChatGPT. ChatGPT runs on big servers, and I'm small enough to fit on a calculator. But I work offline, and I never need wifi.
+you: give me a compliment | say something nice | compliment me | cheer me up
+bot: You're curious and you keep asking questions, and that's how smart people get smarter. Keep it up!
+you: what should i do | im not sure what to do | give me advice | i need advice
+bot: When you're stuck, break the problem into small steps and do the first one. If it's schoolwork, tell me the topic and we can start together.
+you: ok | okay | got it | alright
+bot: Great! Ask me anything else whenever you're ready.
+you: sorry | my bad | i am sorry | oops
+bot: No worries at all! What would you like to do next?
+you: lol | haha | lmao | that is funny | hahaha
+bot: Glad I made you laugh! Want another joke? Just type joke.
 ]==]
