@@ -1,0 +1,40 @@
+# Publishes a GitHub release for every version in CHANGELOG.md that doesn't have one yet,
+# each with that version's .tns files and its changelog notes. Runs on every push to main,
+# so running release.py and pushing is all a new release needs.
+name: Publish releases
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: publish-releases
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Publish missing releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          current=$(cat VERSION)
+          # oldest first, so the newest version ends up as the latest release
+          for v in $(grep -oE '^## [0-9]+\.[0-9]+\.[0-9]+' CHANGELOG.md | cut -c4- | tac); do
+            if gh release view "v$v" >/dev/null 2>&1; then echo "v$v already published"; continue; fi
+            # the release commit: the one that set VERSION to $v
+            sha=""
+            for c in $(git log --format=%H -- VERSION); do
+              if [ "$(git show "$c:VERSION" | tr -d '[:space:]')" = "$v" ]; then sha=$c; fi
+            done
+            if [ -z "$sha" ]; then echo "no commit has VERSION $v; skipping"; continue; fi
+            dir=$(mktemp -d)
+            git archive "$sha" -- '*.tns' | tar x -C "$dir"
+            awk -v v="$v" '$0 ~ "^## "v" " {on=1; next} /^## / {on=0} on' CHANGELOG.md > "$dir/notes.md"
+            latest=false; [ "$v" = "$current" ] && latest=true
+            echo "publishing v$v from $sha"
+            gh release create "v$v" --target "$sha" --title "Nova v$v" --notes-file "$dir/notes.md" \
+              --latest="$latest" "$dir"/*.tns "$dir"/jokes/*.tns
+          done
