@@ -6,7 +6,7 @@ The network is stored inside the `.tns` file as 8-bit weights.
 
 ![Nova LLM's screens](nova_ui_preview.png)
 
-## Versions
+## The apps
 
 From oldest to newest:
 
@@ -38,6 +38,12 @@ Each `.tns` has its Lua source next to it, with the same name.
 - **OS version:** Nova uses Lua API level 2.0, so the calculator needs OS 3.2 or newer.
 - **Math without a CAS:** Nova brings its own engine, written in Lua. It handles derivatives, integrals (exact or numeric), limits, equations, factoring, expanding and arithmetic, exactly where it can (`x=(-1+√(5))/2`, `ln(2)`, `1/2`).
 - **Only the CX II CAS has been the target so far.** The other models are untested on real hardware.
+
+## Version numbers
+
+Nova has one version number for all the apps, like `1.0.0`.
+Type `version` in any app to see which one you have.
+[`CHANGELOG.md`](CHANGELOG.md) lists what changed in each version, and the [Releases](https://github.com/MMTurtle/nova-llm/releases) page has every version's `.tns` files.
 
 ## Joke versions
 
@@ -73,6 +79,7 @@ The calculator needs nothing else: Lua is built into its OS, so there is no Ndle
 ### 1. Download a file
 
 - **Pick a file** from [Which file for my calculator?](#which-file-for-my-calculator). On a CX II, start with `nova_llm.tns`.
+- **Easiest:** open the [latest release](https://github.com/MMTurtle/nova-llm/releases/latest) and click the `.tns` file you want under **Assets**.
 - **One file:** on GitHub, click the file's name, then the **Download raw file** button (the arrow at the top right of the file).
 - **Everything:** click **Code**, then **Download ZIP**, and unzip it.
 - **Keep the `.tns` ending.** You can rename the file, as long as its name still ends in `.tns`.
@@ -288,6 +295,9 @@ cd llm
   - `preview.ps1` draws the screen to PNG files.
   - `joke_check.ps1` checks that jokes and facts come out intact.
   - `retrieval_eval.ps1` scores the question matcher.
+- **A new version:** write what changed under `## Unreleased` in `CHANGELOG.md`, then run `python3 release.py patch` (fixes), `minor` (new features) or `major` (big changes).
+  It sets the number in `VERSION` and every app, rebuilds every `.tns`, and dates the changelog.
+  Commit, then push a tag like `v1.0.1`: GitHub publishes the release with the `.tns` files.
 
 ## Repository layout
 
@@ -297,6 +307,9 @@ cd llm
 | `jokes/` | The joke versions. |
 | `lua2tns.ps1`, `luna-blobs.json` | Converts a Lua script to a `.tns` document. |
 | `lua2tns.py` | Python port of `lua2tns.ps1` (same blobs, Luna's license). `python3 lua2tns.py in.lua out.tns`; `--check` verifies every shipped `.lua` rebuilds its `.tns` byte for byte. Needs `pip install pycryptodome`. |
+| `VERSION`, `CHANGELOG.md` | The current version number, and what changed in each version. |
+| `release.py` | Sets a new version number everywhere and rebuilds every `.tns`. |
+| `.github/workflows/release.yml` | Publishes a GitHub release with the `.tns` files when a version tag is pushed. |
 | `Nova on PC.cmd` | Opens Nova LLM in a window on a PC. |
 | `llm/nova_llm_part.lua` | Nova LLM's network code, chat logic and screen drawing. |
 | `llm/lcas.lua` | The built-in math engine for calculators without a CAS. |
@@ -316,4 +329,4 @@ MIT, see [LICENSE](LICENSE). The exceptions are `lua2tns.ps1` and `luna-blobs.js
 
 `lua2tns.ps1` and `luna-blobs.json` are a PowerShell port of the Lua converter in [Luna](https://github.com/ndless-nspire/Luna), which is under the Mozilla Public License 1.1.
 
-Last updated: 2026-11-30
+Last updated: 2026-12-01

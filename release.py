@@ -1,0 +1,94 @@
+"""release.py - Nova's version number.
+
+Usage: python3 release.py                 shows the current version
+       python3 release.py patch|minor|major|X.Y.Z
+           sets the new version everywhere, rebuilds every .tns and dates the
+           changelog's "Unreleased" notes. Needs: pip install pycryptodome
+
+Version numbers are MAJOR.MINOR.PATCH:
+  patch  fixes, nothing new for users           1.0.0 -> 1.0.1
+  minor  new features, topics or commands       1.0.0 -> 1.1.0
+  major  a big change, like a new kind of brain 1.0.0 -> 2.0.0
+The number lives in VERSION and in each app as NOVA_VERSION, which the
+"version" command shows on the calculator. llm/build_nova_llm.ps1 reads VERSION.
+Pushing a tag vX.Y.Z makes GitHub publish a release with the .tns files.
+"""
+import datetime, glob, os, re, subprocess, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SEMVER = re.compile(r'^(\d+)\.(\d+)\.(\d+)$')
+LINE = re.compile(r'^local NOVA_VERSION = "[^"]*"$', re.M)
+
+
+def current():
+    with open(os.path.join(HERE, 'VERSION')) as f:
+        return f.read().strip()
+
+
+def apps():
+    """Every shipped app: a .lua with a .tns next to it."""
+    found = []
+    for lua in sorted(glob.glob(os.path.join(HERE, '**', '*.lua'), recursive=True)):
+        if os.path.exists(lua[:-4] + '.tns'):
+            found.append(lua)
+    return found
+
+
+def next_version(old, arg):
+    m = SEMVER.match(old)
+    if not m:
+        sys.exit('VERSION is not X.Y.Z: ' + old)
+    a, b, c = map(int, m.groups())
+    if arg == 'patch':
+        return '%d.%d.%d' % (a, b, c + 1)
+    if arg == 'minor':
+        return '%d.%d.0' % (a, b + 1)
+    if arg == 'major':
+        return '%d.0.0' % (a + 1)
+    n = SEMVER.match(arg)
+    if not n:
+        sys.exit('expected patch, minor, major or X.Y.Z, got ' + arg)
+    if tuple(map(int, n.groups())) <= (a, b, c):
+        sys.exit('%s is not newer than %s' % (arg, old))
+    return arg
+
+
+def main(argv):
+    old = current()
+    if len(argv) < 2:
+        print(old)
+        return
+    new = next_version(old, argv[1])
+
+    # the changelog needs notes to release
+    path = os.path.join(HERE, 'CHANGELOG.md')
+    with open(path, encoding='utf-8') as f:
+        log = f.read()
+    m = re.search(r'^## Unreleased\n(.*?)(?=^## )', log, re.M | re.S)
+    if not m or not m.group(1).strip():
+        sys.exit('CHANGELOG.md has no notes under "## Unreleased"; write what changed first')
+
+    lua_files = apps()
+    for lua in lua_files:
+        with open(lua, encoding='utf-8', newline='') as f:
+            src = f.read()
+        if len(LINE.findall(src)) != 1:
+            sys.exit('no single NOVA_VERSION line in ' + os.path.relpath(lua, HERE))
+        with open(lua, 'w', encoding='utf-8', newline='') as f:
+            f.write(LINE.sub('local NOVA_VERSION = "%s"' % new, src))
+    with open(os.path.join(HERE, 'VERSION'), 'w') as f:
+        f.write(new + '\n')
+
+    today = datetime.date.today().isoformat()
+    log = log.replace('## Unreleased\n', '## Unreleased\n\n## %s - %s\n' % (new, today), 1)
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(log)
+
+    for lua in lua_files:
+        subprocess.run([sys.executable, os.path.join(HERE, 'lua2tns.py'), lua, lua[:-4] + '.tns'], check=True)
+    print('%s -> %s: %d apps rebuilt' % (old, new, len(lua_files)))
+    print('next: git commit -am "Release %s" && git tag v%s && git push origin main v%s' % (new, new, new))
+
+
+if __name__ == '__main__':
+    main(sys.argv)

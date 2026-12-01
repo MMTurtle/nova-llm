@@ -8,6 +8,7 @@
 -- Commands: "temp 0.5" sets randomness (0.2 - 1.5), "clear" resets.
 
 platform.apiLevel = "2.0"
+local NOVA_VERSION = "1.0.0"
 
 local MAXCTX = 6      -- longest context the model looks at (chars)
 local TEMP = 0.7      -- sampling temperature
@@ -264,6 +265,7 @@ local function submit()
   scroll = 0
   if msg == "" then return end
   if msg == "clear" then history = {} return end
+  if msg == "version" then say("sys", "tinylm version " .. NOVA_VERSION) return end
   local t = msg:match("^temp%s+([%d%.]+)$")
   if t then
     TEMP = math.max(0.2, math.min(1.5, tonumber(t) or TEMP))

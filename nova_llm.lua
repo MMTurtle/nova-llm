@@ -4,6 +4,7 @@
 -- The answers themselves are not stored in this file. Effort 2/3 use beam search.
 -- Tools: the calculator's CAS for math (or Nova's own math engine without one), lookup tables, templates for poems/stories.
 platform.apiLevel = "2.0"
+local NOVA_VERSION = "1.0.0"
 local DEFAULT_BRAIN = 3
 local BRAINS = {
   { name = "Tiny", h = 96, epochs = 800, short = true, sizes = {17568,27648,288,5856,61}, acc = {99.5,99.9,100.0,100.0,100.0,100.0,99.5,99.9},
@@ -3733,7 +3734,7 @@ local function submit()
   add("you", msg)
 
   -- a command typed during a quiz or riddle cancels it instead of counting as the answer
-  local command = msg == "help" or msg == "?" or msg == "commands" or msg == "about" or msg == "brains"
+  local command = msg == "help" or msg == "?" or msg == "commands" or msg == "about" or msg == "version" or msg == "brains"
     or msg == "clear" or msg == "model card" or msg == "score" or msg == "quiz" or msg:find("riddle")
     or msg:find("^brain%s") or msg:find("^effort%s") or msg:find("^temp")
   if command then quiz, riddle = nil, nil end
@@ -3768,6 +3769,7 @@ local function submit()
   -- settings
   if msg == "clear" then history = {} typing = nil return end
   if msg == "help" or msg == "?" or msg == "commands" then reply(HELP, true) return end
+  if msg == "version" then reply((P.name or "Nova LLM") .. " version " .. NOVA_VERSION .. ".", true) return end
   if msg == "about" or msg == "model card" or msg == "model info" or msg == "about you" then reply(modelCard(), true) return end
   if msg == "brains" or msg == "list brains" then
     local lines = {}
