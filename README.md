@@ -222,6 +222,7 @@ From the `llm` folder:
 .\lcas_test.ps1
 ```
 The first takes a minute or two and ends with `ALL TESTS PASSED`. The second prints `lcas: 73 passed, 0 failed`.
+On Linux or macOS, run `sh llm/lcas_test.sh` from the main folder for the second (needs `luajit`).
 
 ### The Lua engine
 
@@ -310,6 +311,7 @@ cd llm
   python3 llm/build_nova_llm.py -b tiny_s_v2,small_s_v2,medium_v2,large_v2 -n nova_llm -d medium_v2
   python3 llm/build_nova.py          # rule-based Nova
   sh llm/run_lua_tests.sh nova_llm
+  sh llm/lcas_test.sh                # tests the built-in math engine
   ```
   New Nova 2 topics go in `llm/nova2_topics.tsv`. `python3 llm/make_wordbank.py` updates `WORDBANK.md`.
 - **A new version:** write what changed under `## Unreleased` in `CHANGELOG.md`, then run `python3 release.py patch` (fixes), `minor` (new features) or `major` (big changes).

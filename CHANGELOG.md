@@ -6,6 +6,8 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+- Added `llm/lcas_test.sh`, to run the math engine tests on Linux and macOS.
+
 ## 1.1.0 - 2026-12-01
 
 - **Nova 2 models.** New Tiny, Small, Medium and Large brains that know 34 more topics than Nova 1:
