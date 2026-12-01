@@ -11,8 +11,8 @@ Version numbers are MAJOR.MINOR.PATCH:
   major  a big change, like a new kind of brain 1.0.0 -> 2.0.0
 The number lives in VERSION and in each app as NOVA_VERSION, which the
 "version" command shows on the calculator. llm/build_nova_llm.ps1 reads VERSION.
-Publishing a release for tag vX.Y.Z on GitHub (or pushing the tag) attaches
-the .tns files and the changelog notes; see .github/workflows/release.yml.
+After a push to main, GitHub publishes release vX.Y.Z with the .tns files and the
+changelog notes (.github/workflows/publish.yml).
 """
 import datetime, glob, os, re, subprocess, sys
 
@@ -88,7 +88,7 @@ def main(argv):
     for lua in lua_files:
         subprocess.run([sys.executable, os.path.join(HERE, 'lua2tns.py'), lua, lua[:-4] + '.tns'], check=True)
     print('%s -> %s: %d apps rebuilt' % (old, new, len(lua_files)))
-    print('next: git commit -am "Release %s" && git push, then publish release v%s on GitHub' % (new, new))
+    print('next: git commit -am "Release %s" && git push   (GitHub then publishes release v%s)' % (new, new))
 
 
 if __name__ == '__main__':

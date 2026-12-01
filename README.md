@@ -314,8 +314,7 @@ cd llm
   New Nova 2 topics go in `llm/nova2_topics.tsv`. `python3 llm/make_wordbank.py` updates `WORDBANK.md`.
 - **A new version:** write what changed under `## Unreleased` in `CHANGELOG.md`, then run `python3 release.py patch` (fixes), `minor` (new features) or `major` (big changes).
   It sets the number in `VERSION` and every app, rebuilds every `.tns`, and dates the changelog.
-  Commit and push, then on GitHub open **Releases**, click **Draft a new release**, type the tag (like `v1.0.1`), pick **Create new tag on publish** and click **Publish release**.
-  GitHub then fills in the notes from the changelog and attaches the `.tns` files. Pushing the tag with git does the same.
+  Commit and push to `main`: GitHub then publishes the release (like `v1.0.1`) with the changelog notes and every `.tns` file attached (`.github/workflows/publish.yml`).
 
 ## Repository layout
 
@@ -327,7 +326,8 @@ cd llm
 | `lua2tns.py` | Python port of `lua2tns.ps1` (same blobs, Luna's license). `python3 lua2tns.py in.lua out.tns`; `--check` verifies every shipped `.lua` rebuilds its `.tns` byte for byte. Needs `pip install pycryptodome`. |
 | `VERSION`, `CHANGELOG.md` | The current version number, and what changed in each version. |
 | `release.py` | Sets a new version number everywhere and rebuilds every `.tns`. |
-| `.github/workflows/release.yml` | Publishes a GitHub release with the `.tns` files when a version tag is pushed. |
+| `.github/workflows/publish.yml` | Publishes a GitHub release, with the `.tns` files, for each version in the changelog that doesn't have one yet. |
+| `.github/workflows/release.yml` | Attaches the `.tns` files and notes to a release made by hand on GitHub. |
 | `Nova on PC.cmd` | Opens Nova LLM in a window on a PC. |
 | `llm/nova_llm_part.lua` | Nova LLM's network code, chat logic and screen drawing. |
 | `llm/lcas.lua` | The built-in math engine for calculators without a CAS. |
