@@ -295,6 +295,17 @@ cd llm
   - `preview.ps1` draws the screen to PNG files.
   - `joke_check.ps1` checks that jokes and facts come out intact.
   - `retrieval_eval.ps1` scores the question matcher.
+- **On Linux or macOS (or Windows with Python):** Python versions of the main tools need Python 3, `pip install pycryptodome`, Mono (`mcs` and `mono`) for the trainer and LuaJIT for the tests.
+  From the main folder:
+  ```sh
+  mcs -optimize+ -unsafe -out:llm/gru.exe llm/gru.cs
+  python3 llm/make_data3.py          # Nova 2's data: data3.tsv, data3_short.tsv, and the new topics in nova_kb.lua
+  sh llm/train_v2.sh                 # trains the Nova 2 brains, starting from the Nova 1 brains
+  python3 llm/build_nova_llm.py -b tiny_s_v2,small_s_v2,medium_v2,large_v2 -n nova_llm -d medium_v2
+  python3 llm/build_nova.py          # rule-based Nova
+  sh llm/run_lua_tests.sh nova_llm
+  ```
+  New Nova 2 topics go in `llm/nova2_topics.tsv`. `python3 llm/make_wordbank.py` updates `WORDBANK.md`.
 - **A new version:** write what changed under `## Unreleased` in `CHANGELOG.md`, then run `python3 release.py patch` (fixes), `minor` (new features) or `major` (big changes).
   It sets the number in `VERSION` and every app, rebuilds every `.tns`, and dates the changelog.
   Commit and push, then on GitHub open **Releases**, click **Draft a new release**, type the tag (like `v1.0.1`), pick **Create new tag on publish** and click **Publish release**.

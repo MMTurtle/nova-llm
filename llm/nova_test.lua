@@ -81,7 +81,9 @@ for i, b in ipairs(N.BRAINS) do
   local loadTime = os.clock() - t
   collectgarbage("collect")
   local loadedKB = collectgarbage("count")   -- total Lua memory in use with this brain loaded
-  local list = rows(b.short and CFG.short or CFG.full)
+  -- a Nova 2 brain (gen 2) learned data3: Nova 1's notes plus the new topics
+  local g2 = (b.gen or 1) >= 2 and CFG.full2
+  local list = rows(b.short and (g2 and CFG.short2 or CFG.short) or (g2 and CFG.full2 or CFG.full))
   local exact, n, chars = 0, 0, 0
   local t2 = os.clock()
   for r = 1, #list, CFG.stride do
@@ -185,6 +187,30 @@ if CFG.lm then
   expect("tell me about quokkas", "quokkas", "unknown subject is repeated back")
   expect("what is a blorptastic zingdorf?", "blorptastic zingdorf", "made-up subject is repeated back exactly")
   say2("write an essay about minecraft")
+end
+
+-- 3d. model generations: only Nova 2 brains know Nova 2's topics
+local g1, g2
+for i, b in ipairs(N.BRAINS) do
+  if (b.gen or 1) == 1 and not g1 then g1 = i end
+  if (b.gen or 1) == 2 then g2 = i end
+end
+if g2 then
+  print("generation tests:")
+  for _, step in ipairs({ { g2, "who was napoleon", "napoleon" }, { g2, "how old are you", "few days old" }, { g1, "who was napoleon", nil } }) do
+    if step[1] then
+      N.loadBrain(step[1])
+      idle("loading " .. N.BRAINS[step[1]].name)
+      TYPE(step[2])
+      idle(step[2])
+      local got = last():lower()
+      print(string.format("  %-14s you> %-18s nova> %s", N.BRAINS[step[1]].name, step[2], got:sub(1, 70)))
+      if step[3] then check(got:find(step[3], 1, true) ~= nil, N.BRAINS[step[1]].name .. " did not answer " .. step[2])
+      else check(not got:find("napoleon bonaparte was", 1, true), N.BRAINS[step[1]].name .. " answered a Nova 2 topic") end
+    end
+  end
+  N.loadBrain(N.BRAINS[CFG.default] and CFG.default or 1)
+  idle("reloading the default brain")
 end
 
 -- 4. a brain that fails to load must fall back to a smaller one (simulates running out of memory)

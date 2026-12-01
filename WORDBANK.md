@@ -1,10 +1,10 @@
 # Nova word bank
 
-This is everything Nova LLM was trained on, written out so you can read it. It is generated from `llm/data2.tsv`, the file the brains are trained on (`data_short.tsv` holds just the first sentence of each answer, for the Tiny and Small brains). The synonym and stop-word lists come from `nova_main.lua`, which Nova uses to match your question to a topic.
+This is everything Nova LLM was trained on, written out so you can read it. It is generated from `llm/data3.tsv`, the file the Nova 2 brains are trained on, by `llm/make_wordbank.py`. Nova 1 learned the same topics except the ones marked **(Nova 2)**, from `llm/data2.tsv`. The Tiny and Small brains learn just the first sentence of each answer (`data_short.tsv` and `data3_short.tsv`). The synonym and stop-word lists come from `nova_main.lua`, which Nova uses to match your question to a topic.
 
-- **Topics:** 213
-- **Question wordings:** 756
-- **Training rows:** 293
+- **Topics:** 247 (34 of them new in Nova 2)
+- **Question wordings:** 877
+- **Training rows:** 329
 
 ## Synonyms
 
@@ -1426,6 +1426,214 @@ the, a, an, and, or, of, to, in, on, at, is, was, were, are, be, been, being, di
 **Answer:** a group of flamingos is called a flamboyance.
 
 **Answer:** zero as a number was developed in india; brahmagupta wrote rules for it around 628 ad.
+
+### 214. what is a fraction (Nova 2)
+
+**Ways to ask:** what is a fraction; how do fractions work
+
+**Answer:** a fraction shows part of a whole: the bottom number says how many equal parts there are, and the top says how many you have. to add fractions, give them a common denominator first, so 1/2 + 1/3 = 3/6 + 2/6 = 5/6.
+
+**More (`more`):** to multiply fractions, multiply the tops and the bottoms. to divide, flip the second fraction and multiply.
+
+### 215. what is friction (Nova 2)
+
+**Ways to ask:** what is friction; friction; why does friction happen; types of friction
+
+**Answer:** friction is a force that resists motion between two surfaces that touch. it slows things down and turns motion into heat, which is why rubbing your hands warms them.
+
+### 216. what is electricity (Nova 2)
+
+**Ways to ask:** what is electricity; electric current; how does electricity work
+
+**Answer:** electricity is the flow of electric charge, usually electrons moving through a wire. current is measured in amps, and voltage is the push that drives it.
+
+**More (`more`):** a circuit must be a closed loop for current to flow. in a series circuit there is one path, and in a parallel circuit there are several.
+
+### 217. what is an ecosystem (Nova 2)
+
+**Ways to ask:** what is an ecosystem; ecosystems; what makes up an ecosystem; ecosystem definition
+
+**Answer:** an ecosystem is all the living things in an area together with their surroundings, like a pond or a forest. plants, animals, fungi and bacteria depend on each other and on water, soil and sunlight.
+
+### 218. what is the nervous system (Nova 2)
+
+**Ways to ask:** what is the nervous system; how does the brain work; neurons
+
+**Answer:** the nervous system is the body's control network. the brain and spinal cord send messages along nerve cells called neurons, which carry signals to and from every part of the body.
+
+### 219. what is the digestive system (Nova 2)
+
+**Ways to ask:** what is the digestive system; digestion; how does digestion work
+
+**Answer:** the digestive system breaks food into nutrients the body can use. food goes from the mouth to the stomach, where acid breaks it down, then to the small intestine, where nutrients are absorbed into the blood.
+
+### 220. what is the heart (Nova 2)
+
+**Ways to ask:** what is the heart; the heart; how does the heart work
+
+**Answer:** the heart is a muscle that pumps blood around the body. blood carries oxygen and nutrients to cells and takes away waste, traveling out in arteries and back in veins.
+
+### 221. what are earthquakes (Nova 2)
+
+**Ways to ask:** what are earthquakes; why do earthquakes happen; what causes earthquakes
+
+**Answer:** earthquakes happen when rocks along a fault suddenly slip, releasing energy as waves that shake the ground. most happen where tectonic plates meet. their strength is measured on the magnitude scale.
+
+### 222. what are volcanoes (Nova 2)
+
+**Ways to ask:** what are volcanoes; how do volcanoes form; why do volcanoes erupt
+
+**Answer:** a volcano is an opening in the earth's crust where melted rock called magma comes up. when pressure builds, it erupts lava, ash and gas. many volcanoes form where tectonic plates meet.
+
+### 223. what is the greenhouse effect (Nova 2)
+
+**Ways to ask:** what is the greenhouse effect; greenhouse gases; why is earth warm
+
+**Answer:** the greenhouse effect is when gases like carbon dioxide trap heat from the sun in the atmosphere, keeping earth warm enough for life. adding more of these gases traps more heat, which warms the planet.
+
+### 224. who was martin luther king jr (Nova 2)
+
+**Ways to ask:** who was martin luther king jr; i have a dream
+
+**Answer:** martin luther king jr was a leader of the civil rights movement in the united states. he used peaceful protest to fight segregation and gave the famous i have a dream speech in 1963.
+
+### 225. who was napoleon (Nova 2)
+
+**Ways to ask:** who was napoleon; napoleon; napoleon bonaparte; who was napoleon bonaparte
+
+**Answer:** napoleon bonaparte was a french general who became emperor of france in 1804. he conquered much of europe before he was defeated at waterloo in 1815. his napoleonic code still shapes laws today.
+
+### 226. who was abraham lincoln (Nova 2)
+
+**Ways to ask:** who was abraham lincoln; abraham lincoln; what did lincoln do
+
+**Answer:** abraham lincoln was the 16th president of the united states. he led the country through the civil war and issued the emancipation proclamation in 1863, which declared slaves in the rebel states free.
+
+### 227. what was the holocaust (Nova 2)
+
+**Ways to ask:** what was the holocaust; the holocaust; holocaust; what happened in the holocaust
+
+**Answer:** the holocaust was the murder of about six million jews, along with many others, by nazi germany during world war 2. it is remembered so that such a crime never happens again.
+
+### 228. what was the berlin wall (Nova 2)
+
+**Ways to ask:** what was the berlin wall; fall of the berlin wall; why was the berlin wall built
+
+**Answer:** the berlin wall split east and west berlin from 1961 to 1989 during the cold war. east germany built it to stop people from leaving, and its fall in 1989 led to germany reuniting.
+
+### 229. what is a metaphor (Nova 2)
+
+**Ways to ask:** what is a metaphor; metaphors; metaphor vs simile; metaphor examples
+
+**Answer:** a metaphor describes something by saying it is something else, like time is a thief. a simile does the same with like or as, as in fast like the wind.
+
+### 230. what is a thesis statement (Nova 2)
+
+**Ways to ask:** what is a thesis statement; thesis statement; how to write a thesis
+
+**Answer:** a thesis statement is one or two sentences, usually at the end of the introduction, that say the main point of your essay. a good thesis is clear, specific and something you can argue for.
+
+### 231. what is a noun (Nova 2)
+
+**Ways to ask:** what is a noun; nouns; what is a verb; nouns and verbs
+
+**Answer:** a noun names a person, place, thing or idea, like teacher, city or freedom. a verb shows an action or a state of being, like run, think or is.
+
+### 232. what is html (Nova 2)
+
+**Ways to ask:** what is html; html; how do websites work; web pages
+
+**Answer:** html is the language that structures web pages, using tags like p for a paragraph and a for a link. css styles the page, and javascript makes it interactive.
+
+### 233. i am good (Nova 2)
+
+**Ways to ask:** i am good; im good; i am fine; im doing well; im great
+
+**Answer:** glad to hear it! what would you like to learn about today?
+
+### 234. who made you (Nova 2)
+
+**Ways to ask:** who made you; who created you; who built you; who is your creator
+
+**Answer:** i was made by a student who built me on a pc and put me on this calculator. everything i know comes from what i was taught.
+
+### 235. how old are you (Nova 2)
+
+**Ways to ask:** how old are you; when were you born; what is your age
+
+**Answer:** i'm only a few days old! i was made recently, and each new version of me learns more topics.
+
+### 236. what is your favorite subject (Nova 2)
+
+**Ways to ask:** what is your favorite subject; favorite subject; do you like math; what do you like
+
+**Answer:** i love math, because every problem has an answer you can check. science is a close second. what is your favorite subject?
+
+### 237. i am tired (Nova 2)
+
+**Ways to ask:** i am tired; im tired; i am sleepy; im so tired
+
+**Answer:** sounds like you need a break. rest helps your brain store what you learned, so a short nap or an early night really does help.
+
+### 238. i failed a test (Nova 2)
+
+**Ways to ask:** i failed a test; i got a bad grade; i did bad on my test; i failed
+
+**Answer:** i'm sorry, that feels rough. one test doesn't define you. look at what you missed, ask your teacher about it, and practice those parts, and you'll do better next time.
+
+### 239. i have a test tomorrow (Nova 2)
+
+**Ways to ask:** i have a test tomorrow; i am nervous about a test; test anxiety; help me study for a test
+
+**Answer:** you've got this! review your notes, do a few practice problems, and get a good night's sleep. tell me the subject and i can explain the topics or quiz you.
+
+### 240. can we be friends (Nova 2)
+
+**Ways to ask:** can we be friends; will you be my friend; are we friends; be my friend
+
+**Answer:** of course! i'm always here on your calculator when you want to talk or learn something new.
+
+### 241. do you sleep (Nova 2)
+
+**Ways to ask:** do you sleep; do you eat; where do you live
+
+**Answer:** i don't sleep or eat. i live in this calculator, and i only run when you open me. when you close me, i don't remember our chat.
+
+### 242. are you better than chatgpt (Nova 2)
+
+**Ways to ask:** are you better than chatgpt; do you know chatgpt; compare yourself to chatgpt
+
+**Answer:** i'm not chatgpt. chatgpt runs on big servers, and i'm small enough to fit on a calculator. but i work offline, and i never need wifi.
+
+### 243. give me a compliment (Nova 2)
+
+**Ways to ask:** give me a compliment; say something nice; compliment me; cheer me up
+
+**Answer:** you're curious and you keep asking questions, and that's how smart people get smarter. keep it up!
+
+### 244. what should i do (Nova 2)
+
+**Ways to ask:** what should i do; im not sure what to do; give me advice; i need advice
+
+**Answer:** when you're stuck, break the problem into small steps and do the first one. if it's schoolwork, tell me the topic and we can start together.
+
+### 245. ok (Nova 2)
+
+**Ways to ask:** ok; okay; got it; alright
+
+**Answer:** great! ask me anything else whenever you're ready.
+
+### 246. sorry (Nova 2)
+
+**Ways to ask:** sorry; my bad; i am sorry; oops
+
+**Answer:** no worries at all! what would you like to do next?
+
+### 247. lol (Nova 2)
+
+**Ways to ask:** lol; haha; lmao; that is funny; hahaha
+
+**Answer:** glad i made you laugh! want another joke? just type joke.
 
 ## Questions Nova can't answer
 
