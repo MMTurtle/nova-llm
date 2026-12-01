@@ -4,6 +4,7 @@
 -- looks up capitals and elements, writes template poems and stories, tells jokes and runs quizzes.
 -- Keys: type, [enter] send (or skip typing), [del] erase, up/down scroll, [esc] clear.
 platform.apiLevel = "2.0"
+local NOVA_VERSION = "1.0.0"
 -- knowledge base (format: "you: question | variant" then "bot: answer ## extra detail for 'more'")
 local kbText = [==[
 you: what is a derivative | derivatives | differentiation | what does a derivative mean
@@ -1287,6 +1288,7 @@ local function submit()
   -- commands
   if msg == "clear" then history = {} typing = nil return end
   if msg == "help" or msg == "?" or msg == "commands" then reply(HELP) return end
+  if msg == "version" then reply("Nova version " .. NOVA_VERSION .. ".") return end
   if msg == "quiz" or msg:find("quiz me") then
     quiz = pick(quizItems)
     reply("Quiz time: " .. quiz.q)

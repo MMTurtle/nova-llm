@@ -94,7 +94,7 @@ Nova looks like a chat app. `nova_ui_preview.png` shows each of these.
 - **Lookups:** capitals (`capital of japan`) and elements (`symbol for gold`).
 - **Fun:** jokes, `fun fact`, `quiz`, `riddle`, `poem about rain` and `story about a dragon`.
   Poems and stories come from templates, not from the network. Typing a command such as `help` during a quiz or riddle cancels it.
-- **Info:** `about` shows the model card (including memory in use), `brains` compares the brains, and `help` lists commands.
+- **Info:** `about` shows the model card (including memory in use), `brains` compares the brains, `help` lists commands, and `version` shows the version number.
 
 ### The menu key
 

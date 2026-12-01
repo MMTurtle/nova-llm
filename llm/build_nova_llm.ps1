@@ -141,6 +141,7 @@ if ($Persona) {
   $personaLua = "do`n" + ([IO.File]::ReadAllText("$here\personas\_lib.lua") -replace "`r", "") + "end`ndo`n" + ([IO.File]::ReadAllText($pf) -replace "`r", "") + "end`n"
 }
 
+$version = ([IO.File]::ReadAllText("$root\VERSION")).Trim()
 $names = ($Brains | ForEach-Object { $display[$_] }) -join ', '
 $header = @"
 -- Nova LLM: neural language models for the TI-Nspire (CX II, CX and older models; CAS optional). Lua script app, no Ndless needed.
@@ -149,6 +150,7 @@ $header = @"
 -- The answers themselves are not stored in this file. Effort 2/3 use beam search.
 -- Tools: the calculator's CAS for math (or Nova's own math engine without one), lookup tables, templates for poems/stories.
 platform.apiLevel = "2.0"
+local NOVA_VERSION = "$version"
 
 "@
 if ($Persona) { $header = $header.Replace('platform.apiLevel', "-- Joke version: the $Persona persona (llm/personas/$Persona.lua).`nplatform.apiLevel") }

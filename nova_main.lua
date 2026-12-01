@@ -854,6 +854,7 @@ local function submit()
   -- commands
   if msg == "clear" then history = {} typing = nil return end
   if msg == "help" or msg == "?" or msg == "commands" then reply(HELP) return end
+  if msg == "version" then reply("Nova version " .. NOVA_VERSION .. ".") return end
   if msg == "quiz" or msg:find("quiz me") then
     quiz = pick(quizItems)
     reply("Quiz time: " .. quiz.q)
