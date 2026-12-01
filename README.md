@@ -14,9 +14,9 @@ From oldest to newest:
 |---|---|---|
 | TinyLM | `tinylm.tns` (6 KB) | A character n-gram language model that trains on the calculator when it starts. Each reply is steered toward the training lines that share words with your question. |
 | Nova | `nova.tns` (36 KB) | A rule-based assistant. It matches your question to a knowledge base and does exact math with the calculator's CAS. It also converts units, looks up capitals and elements, and tells jokes, quizzes and riddles. No neural network. |
-| Nova LLM, Standard pack | `nova_llm.tns` (0.6 MB) | Nova with GRU language models: the Tiny, Small, Medium and Large brains. It has a chat-app screen and writes essays and lists. It handles follow-ups and does math. **Start here.** |
-| Nova LLM, Max pack | `nova_llm_max.tns` (2 MB) | The Standard pack plus the XL and XXL brains. |
-| Nova LLM, Lite pack | `nova_llm_lite.tns` (0.2 MB) | Just the Tiny and Small brains, for the older and slower TI-Nspire models. |
+| Nova LLM, Standard pack | `nova_llm.tns` (0.6 MB) | Nova with GRU language models: the Nova 2 Tiny, Small, Medium and Large brains. It has a chat-app screen and writes essays and lists. It handles follow-ups and does math. **Start here.** |
+| Nova LLM, Max pack | `nova_llm_max.tns` (2.7 MB) | Both model versions: Nova 2's four brains and all six Nova 1 brains, up to XXL. Pick one in the Model menu. |
+| Nova LLM, Lite pack | `nova_llm_lite.tns` (0.2 MB) | Just the Nova 2 Tiny and Small brains, for the older and slower TI-Nspire models. |
 | Joke versions | `jokes/*.tns` (140 KB each) | Eight Nova LLMs with personalities, each with its own trained brain. See below. |
 
 Each `.tns` has its Lua source next to it, with the same name.
@@ -38,6 +38,12 @@ Each `.tns` has its Lua source next to it, with the same name.
 - **OS version:** Nova uses Lua API level 2.0, so the calculator needs OS 3.2 or newer.
 - **Math without a CAS:** Nova brings its own engine, written in Lua. It handles derivatives, integrals (exact or numeric), limits, equations, factoring, expanding and arithmetic, exactly where it can (`x=(-1+√(5))/2`, `ln(2)`, `1/2`).
 - **Only the CX II CAS has been the target so far.** The other models are untested on real hardware.
+
+## Model versions
+
+Nova LLM's brains come in versions, like ChatGPT's models. **Nova 2** knows everything **Nova 1** does, plus 34 new topics: 19 school topics and 15 kinds of small talk.
+The Standard and Lite packs have Nova 2. The Max pack has both, and you pick one in the **Model** menu or by typing `model nova 1 medium`.
+[NOVA_LLM_GUIDE.md](NOVA_LLM_GUIDE.md#model-versions) has the details.
 
 ## Version numbers
 
@@ -118,7 +124,7 @@ Turn the calculator on and connect it to the computer with its USB cable. Then u
 2. Select the file and press **enter**.
    A loading card with a progress bar appears while the network's weights are unpacked. Wait for it; it takes longer on the older models.
 3. Type a question and press **enter**.
-   The **menu** key holds the options: Brain, Effort, Creativity and Chat. [NOVA_LLM_GUIDE.md](NOVA_LLM_GUIDE.md) explains the rest.
+   The **menu** key holds the options: Model, Effort, Creativity and Chat. [NOVA_LLM_GUIDE.md](NOVA_LLM_GUIDE.md) explains the rest.
 
 ### If something goes wrong
 
@@ -331,6 +337,8 @@ cd llm
 | `llm/brain_*.bin` | The trained brains in the packs, with their scores (`bench8_*.json`) and training logs (`train_*.log`). |
 | `WORDBANK.md` | The word bank: every topic Nova was trained on, with its question wordings, answers and follow-ups, plus the synonym and stop-word lists. |
 | `llm/data2.tsv`, `llm/data_short.tsv` | Training data: Nova's notes, with question wordings. `data_short_<name>.tsv` is a joke version's. Readable copy: `WORDBANK.md`. |
+| `llm/nova2_topics.tsv`, `llm/data3.tsv`, `llm/data3_short.tsv` | Nova 2: its new topics, and its training data (Nova 1's plus the new topics), made by `make_data3.py`. |
+| `llm/*.py`, `llm/*.sh` | Python and shell versions of the build, training and test tools, for Linux and macOS. |
 | `llm/*_test.lua`, `llm/ti_stub.lua` | Tests, and stand-ins for the TI-Nspire Lua API so the script runs on a PC. |
 
 ## License

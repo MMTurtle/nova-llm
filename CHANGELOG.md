@@ -6,6 +6,8 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+## 1.1.0 - 2026-12-01
+
 - **Nova 2 models.** New Tiny, Small, Medium and Large brains that know 34 more topics than Nova 1:
   19 school topics (friction, electricity, the heart, earthquakes, volcanoes, Napoleon, Abraham Lincoln, the Holocaust, metaphors, thesis statements, HTML and more)
   and 15 kinds of small talk (how old are you, who made you, I failed a test, can we be friends, lol and more).

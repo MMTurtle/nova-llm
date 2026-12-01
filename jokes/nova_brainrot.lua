@@ -5,7 +5,7 @@
 -- Tools: the calculator's CAS for math (or Nova's own math engine without one), lookup tables, templates for poems/stories.
 -- Joke version: the brainrot persona (llm/personas/brainrot.lua).
 platform.apiLevel = "2.0"
-local NOVA_VERSION = "1.0.0"
+local NOVA_VERSION = "1.1.0"
 do
 -- Helpers for Nova's joke personalities (llm/personas/*.lua).
 -- A persona's voice() rewrites Nova's lowercase notes in its own style. The same function makes the
@@ -299,6 +299,8 @@ local HASMORE = {
   ["what is coding"] = true,
   ["study tips"] = true,
   ["scientific notation"] = true,
+}
+local TOPIC_GEN = {
 }
 local kbText = [==[
 you: what is a derivative | derivatives | differentiation | what does a derivative mean
@@ -2591,7 +2593,8 @@ do
         for _ in pairs(s) do n = n + 1 end
         if n > 0 then vw[#vw + 1] = { s = s, n = n } end
       end
-      kb[#kb + 1] = { k = vars[1], q = qset, chat = inChat, vars = vars, kw = kw, kwn = kwn, vw = vw }
+      -- gen: the first model generation that learned this topic (TOPIC_GEN lists the newer ones)
+      kb[#kb + 1] = { k = vars[1], q = qset, chat = inChat, vars = vars, kw = kw, kwn = kwn, vw = vw, gen = TOPIC_GEN[vars[1]] or 1 }
       kIndex[vars[1]] = kb[#kb]
     end
   end
@@ -2633,6 +2636,8 @@ local function setVocab(list)
 end
 
 local brainIndex, brain = nil, nil
+-- the loaded brain's model generation (Nova 1, Nova 2, ...); it only knows topics up to it
+local function brainGen() return brain and brain.gen or 1 end
 local pendingBrain = DEFAULT_BRAIN
 local H = 0
 -- Weights are kept as 8-bit codes in strings, one byte per weight (code 128 = zero), in
@@ -2980,14 +2985,19 @@ local function setBrain(i)
   if gen then return end
   if i == brainIndex and netReady then reply("Already using the " .. brain.name .. " brain.", true) return end
   loadMsg = "Switched to the " .. BRAINS[i].name .. " brain. " .. brainLine(i)
+  -- another generation may not know the last topic, so "more" and "shorter" start fresh
+  if (BRAINS[i].gen or 1) ~= brainGen() then lastK = nil end
   loadBrain(i)
 end
 
+-- "medium" finds the newest Medium brain; "nova 1 medium" a given generation's
 local function findBrain(name)
+  local found = nil
   for i, b in ipairs(BRAINS) do
-    if b.name:lower() == name then return i end
+    local n = b.name:lower()
+    if n == name or (n:gsub("^nova %d+ ", "")) == name then found = i end
   end
-  return nil
+  return found
 end
 
 ---------------------------------------------------------------------
@@ -3226,7 +3236,7 @@ local function scoreTopics(weights)
   for i, e in ipairs(kb) do
     local s = 0
     for w, wt in pairs(weights) do
-      if e.q[w] then s = s + 2 * idf[w] * wt end
+      if e.q[w] and e.gen <= brainGen() then s = s + 2 * idf[w] * wt end
     end
     if s > best * 1.03 then best, ties = s, { i }
     elseif s >= best * 0.97 and s > 0 then ties[#ties + 1] = i end
@@ -3263,7 +3273,7 @@ local function retrieve(msg)
   -- 2. the exact wording of a topic
   for _, e in ipairs(kb) do
     for _, v in ipairs(e.vars) do
-      if v == m then return e.k end
+      if v == m and e.gen <= brainGen() then return e.k end
     end
   end
   -- 3. word matching (with follow-up context), then again with typo fixing
@@ -3303,7 +3313,7 @@ local function retrieve(msg)
   -- 4. a chat phrase inside a longer message ("hey, who are you?")
   local bestK, bestLen = nil, 0
   for _, e in ipairs(kb) do
-    if e.chat then
+    if e.chat and e.gen <= brainGen() then
       for _, v in ipairs(e.vars) do
         if #v >= 6 and #v > bestLen and m:find(v, 1, true) then bestK, bestLen = e.k, #v end
       end
@@ -3475,7 +3485,7 @@ local function submit()
   -- a command typed during a quiz or riddle cancels it instead of counting as the answer
   local command = msg == "help" or msg == "?" or msg == "commands" or msg == "about" or msg == "version" or msg == "brains"
     or msg == "clear" or msg == "model card" or msg == "score" or msg == "quiz" or msg:find("riddle")
-    or msg:find("^brain%s") or msg:find("^effort%s") or msg:find("^temp")
+    or msg:find("^brain%s") or msg:find("^model%s") or msg:find("^effort%s") or msg:find("^temp")
   if command then quiz, riddle = nil, nil end
 
   if quiz then
@@ -3516,7 +3526,7 @@ local function submit()
     reply("Available brains (switch with brain <name> or the menu key):\n" .. table.concat(lines, "\n"), true)
     return
   end
-  local bn_ = msg:match("^brain%s+(%a+)$") or msg:match("^use%s+(%a+)%s+brain$")
+  local bn_ = msg:match("^brain%s+([%a%d ]+)$") or msg:match("^model%s+([%a%d ]+)$") or msg:match("^use%s+([%a%d ]+)%s+brain$")
   if bn_ then
     local i = findBrain(bn_)
     if i then setBrain(i) else reply("I don't have a brain called " .. bn_ .. ". Type brains to see the list.", true) end
@@ -3604,7 +3614,7 @@ local function menuCb(_, item)
   platform.window:invalidate()
 end
 do
-  local brainMenu = { "Brain" }
+  local brainMenu = { "Model" }
   for i, b in ipairs(BRAINS) do
     local label = string.format("%s (%dk params)", b.name, math.floor(nparams(b) / 1000 + 0.5))
     menuActions[label] = function() setBrain(i) end
