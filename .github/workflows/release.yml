@@ -1,10 +1,16 @@
-# Publishes a GitHub release with every .tns file when a version tag (v1.2.3) is pushed.
+# Publishes a GitHub release with every .tns file for a version tag (v1.2.3).
+# Runs when the tag is pushed, or when a release is published on github.com
+# (Releases > Draft a new release > tag v1.2.3): either way it fills in the notes
+# from CHANGELOG.md and attaches the .tns files.
 name: Release
 on:
   push:
     tags: ['v*.*.*']
+  release:
+    types: [published]
 permissions:
   contents: write
+concurrency: release-${{ github.ref }}
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -17,4 +23,8 @@ jobs:
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" --title "Nova $GITHUB_REF_NAME" --notes-file notes.md *.tns jokes/*.tns
+        run: |
+          T="$GITHUB_REF_NAME"
+          gh release view "$T" >/dev/null 2>&1 || gh release create "$T" --title "Nova $T" --notes-file notes.md
+          gh release edit "$T" --title "Nova $T" --notes-file notes.md
+          gh release upload "$T" *.tns jokes/*.tns --clobber
