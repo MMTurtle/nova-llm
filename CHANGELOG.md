@@ -8,6 +8,7 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 - Each `.tns` file name now ends with its version, like `nova_llm_v1.1.0.tns`, so you can tell which version you downloaded.
 - Added `llm/lcas_test.sh`, to run the math engine tests on Linux and macOS.
+- Rule-based Nova now answers questions about the scientific method, ratios and proportions, types of angles, erosion, and mixtures and compounds.
 
 ## 1.1.0 - 2026-12-01
 
