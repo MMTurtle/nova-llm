@@ -70,6 +70,8 @@ you: how to add fractions | fractions | adding fractions | dividing fractions
 bot: To add fractions, get a common denominator, then add the numerators: 1/3 + 1/4 = 4/12 + 3/12 = 7/12. To multiply, multiply straight across. To divide, flip the second fraction and multiply.
 you: how do percentages work | percent | percentage
 bot: Percent means "per hundred". To find p% of a number, multiply by p/100: 15% of 80 = 0.15*80 = 12. To find percent change, use (new - old)/old * 100. Just ask me: 15% of 80
+you: what is a ratio | ratios | proportions | what is a proportion | ratios and proportions
+bot: A ratio compares two amounts, like 3 cats to 5 dogs, written 3:5 or 3/5. A proportion says two ratios are equal, like 2/4 = 3/6. ## To solve a proportion such as 2/5 = x/20, cross multiply: 5x = 40, so x = 8.
 you: order of operations | pemdas | bodmas
 bot: Order of operations (PEMDAS): Parentheses, Exponents, Multiplication and Division (left to right), then Addition and Subtraction (left to right).
 you: arithmetic sequence | arithmetic series
@@ -432,6 +434,14 @@ you: what is a noun | nouns | what is a verb | nouns and verbs
 bot: A noun names a person, place, thing or idea, like teacher, city or freedom. A verb shows an action or a state of being, like run, think or is.
 you: what is html | html | how do websites work | web pages
 bot: HTML is the language that structures web pages, using tags like p for a paragraph and a for a link. CSS styles the page, and JavaScript makes it interactive.
+you: what is the scientific method | scientific method | what is a hypothesis | hypothesis | steps of the scientific method
+bot: The scientific method is how scientists test ideas: ask a question, make a hypothesis (a testable prediction), run an experiment, record the data, and draw a conclusion. ## A fair test changes only one thing at a time (the independent variable), measures the result (the dependent variable), and keeps everything else the same (the controlled variables).
+you: types of angles | what is an acute angle | what is an obtuse angle | right angle | angles
+bot: Angle types: acute is less than 90 degrees, right is exactly 90, obtuse is between 90 and 180, straight is 180, and reflex is more than 180. ## Complementary angles add to 90 degrees, supplementary angles add to 180, and the angles in a triangle always add to 180.
+you: what is erosion | erosion | erosion and weathering | deposition
+bot: Weathering breaks rock into smaller pieces, and erosion carries those pieces away by water, wind, ice or gravity. Deposition is when the pieces are dropped somewhere new. ## Rivers carving canyons and waves wearing down cliffs are both erosion. Over millions of years these processes shape whole landscapes.
+you: mixtures and compounds | what is a mixture | element compound mixture | elements
+bot: An element is a pure substance made of one kind of atom, like oxygen. A compound is two or more elements chemically bonded in a fixed ratio, like water (H2O). A mixture is substances combined without bonding, like salad or salt water. ## Mixtures can be separated by physical means like filtering or evaporating, but compounds can only be split by chemical reactions.
 you: __chat__
 bot: __chat__
 you: hi | hello | hey | sup | yo | good morning | good evening | greetings
