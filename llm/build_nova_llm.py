@@ -255,7 +255,7 @@ def main():
     with open(out, 'w', encoding='utf-8', newline='') as f:
         f.write(out_all)
     print('lua: %s (%d KB), brains: %s, default: %s' % (os.path.relpath(out, ROOT), round(len(out_all) / 1024), ', '.join(names), names[brains.index(default)]))
-    subprocess.run([sys.executable, os.path.join(ROOT, 'lua2tns.py'), out, out[:-4] + '.tns'], check=True, stdout=subprocess.DEVNULL)
+    subprocess.run([sys.executable, os.path.join(ROOT, 'lua2tns.py'), '--build', out], check=True, stdout=subprocess.DEVNULL)
 
 
 if __name__ == '__main__':

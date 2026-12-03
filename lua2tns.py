@@ -3,9 +3,13 @@
 A Python port of lua2tns.ps1 (itself a port of the Lua path of Luna 2.1,
 github.com/ndless-nspire/Luna, MPL 1.1). Needs: pip install pycryptodome
 Usage: python3 lua2tns.py input.lua output.tns
+       python3 lua2tns.py --build file.lua ...     writes file_vX.Y.Z.tns (the version in VERSION)
+                                                   next to it and deletes its older versions
        python3 lua2tns.py --check [file.lua ...]   (default: every shipped .lua with a .tns)
+A shipped app is a .lua with a .tns next to it named after it and the version, like
+nova_llm.lua and nova_llm_v1.1.0.tns, so the downloaded file says which version it is.
 """
-import glob, json, os, struct, sys, zlib
+import glob, json, os, re, struct, sys, zlib
 from Crypto.Cipher import DES3
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -43,13 +47,45 @@ def convert(lua):
     return tizip([('Document.xml', B['default_processed_document_xml']),
                   ('Problem1.xml', encrypt_xml(build_problem(lua)))])
 
+def version():
+    with open(os.path.join(HERE, 'VERSION')) as f:
+        return f.read().strip()
+
+def tns_for(lua, ver=None):
+    """The .tns name for a script: nova_llm.lua -> nova_llm_v1.1.0.tns."""
+    return lua[:-4] + '_v' + (ver or version()) + '.tns'
+
+def built(lua):
+    """The .tns files already next to a script (any version, or none)."""
+    d, base = os.path.split(lua[:-4])
+    pat = re.compile(re.escape(base) + r'(_v\d+\.\d+\.\d+)?\.tns$')
+    return sorted(os.path.join(d, n) for n in os.listdir(d or '.') if pat.match(n))
+
+def shipped():
+    """Every shipped app: a .lua with a .tns next to it."""
+    return sorted(p for p in glob.glob(os.path.join(HERE, '**', '*.lua'), recursive=True) if built(p))
+
+def build(lua, ver=None):
+    out = tns_for(lua, ver)
+    tns = convert(open(lua, 'rb').read())
+    for old in built(lua):
+        if old != out:
+            os.remove(old)
+    open(out, 'wb').write(tns)
+    return out, len(tns)
+
 def main(a):
+    if a[:1] == ['--build'] and len(a) > 1:
+        for p in a[1:]:
+            out, n = build(p)
+            print(f'wrote {os.path.relpath(out)} ({n} bytes)')
+        return 0
     if a[:1] == ['--check']:
-        files = a[1:] or sorted(p for p in glob.glob(os.path.join(HERE, '**', '*.lua'), recursive=True)
-                                if os.path.exists(p[:-4] + '.tns'))
+        files = a[1:] or shipped()
         bad = 0
         for p in files:
-            ok = convert(open(p, 'rb').read()) == open(p[:-4] + '.tns', 'rb').read()
+            have = built(p)
+            ok = len(have) == 1 and have[0] == tns_for(p) and convert(open(p, 'rb').read()) == open(have[0], 'rb').read()
             bad += not ok
             print(('ok    ' if ok else 'DIFF  ') + os.path.relpath(p, HERE))
         print(f'{len(files) - bad}/{len(files)} identical')

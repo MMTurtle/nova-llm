@@ -2,8 +2,9 @@
 
 Usage: python3 release.py                 shows the current version
        python3 release.py patch|minor|major|X.Y.Z
-           sets the new version everywhere, rebuilds every .tns and dates the
-           changelog's "Unreleased" notes. Needs: pip install pycryptodome
+           sets the new version everywhere, rebuilds every .tns under its new
+           name (nova_llm_v1.2.0.tns), points the docs at the new names and dates
+           the changelog's "Unreleased" notes. Needs: pip install pycryptodome
 
 Version numbers are MAJOR.MINOR.PATCH:
   patch  fixes, nothing new for users           1.0.0 -> 1.0.1
@@ -14,7 +15,8 @@ The number lives in VERSION and in each app as NOVA_VERSION, which the
 After a push to main, GitHub publishes release vX.Y.Z with the .tns files and the
 changelog notes (.github/workflows/publish.yml).
 """
-import datetime, glob, os, re, subprocess, sys
+import datetime, os, re, sys
+import lua2tns
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SEMVER = re.compile(r'^(\d+)\.(\d+)\.(\d+)$')
@@ -26,13 +28,7 @@ def current():
         return f.read().strip()
 
 
-def apps():
-    """Every shipped app: a .lua with a .tns next to it."""
-    found = []
-    for lua in sorted(glob.glob(os.path.join(HERE, '**', '*.lua'), recursive=True)):
-        if os.path.exists(lua[:-4] + '.tns'):
-            found.append(lua)
-    return found
+DOCS = ('README.md', 'NOVA_LLM_GUIDE.md')
 
 
 def next_version(old, arg):
@@ -69,7 +65,7 @@ def main(argv):
     if not m or not m.group(1).strip():
         sys.exit('CHANGELOG.md has no notes under "## Unreleased"; write what changed first')
 
-    lua_files = apps()
+    lua_files = lua2tns.shipped()
     for lua in lua_files:
         with open(lua, encoding='utf-8', newline='') as f:
             src = f.read()
@@ -85,10 +81,19 @@ def main(argv):
     with open(path, 'w', encoding='utf-8') as f:
         f.write(log)
 
+    # the docs name each file with its version: point them at the new names
+    for doc in DOCS:
+        p = os.path.join(HERE, doc)
+        with open(p, encoding='utf-8') as f:
+            text = f.read()
+        with open(p, 'w', encoding='utf-8') as f:
+            f.write(text.replace('_v%s.tns' % old, '_v%s.tns' % new))
+
     for lua in lua_files:
-        subprocess.run([sys.executable, os.path.join(HERE, 'lua2tns.py'), lua, lua[:-4] + '.tns'], check=True)
+        out, _ = lua2tns.build(lua, new)
+        print('built', os.path.relpath(out, HERE))
     print('%s -> %s: %d apps rebuilt' % (old, new, len(lua_files)))
-    print('next: git commit -am "Release %s" && git push   (GitHub then publishes release v%s)' % (new, new))
+    print('next: git add -A && git commit -m "Release %s" && git push   (GitHub then publishes release v%s)' % (new, new))
 
 
 if __name__ == '__main__':

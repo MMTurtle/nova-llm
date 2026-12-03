@@ -22,5 +22,5 @@ header = ('-- Nova: a small offline assistant for the TI-Nspire CX II (CAS). Lua
 out = os.path.join(ROOT, 'nova.lua')
 with open(out, 'w', encoding='utf-8', newline='') as f:
     f.write(header + read('nova_kb.lua') + read('nova_main.lua'))
-subprocess.run([sys.executable, os.path.join(ROOT, 'lua2tns.py'), out, out[:-4] + '.tns'], check=True, stdout=subprocess.DEVNULL)
-print('built nova.lua and nova.tns')
+subprocess.run([sys.executable, os.path.join(ROOT, 'lua2tns.py'), '--build', out], check=True, stdout=subprocess.DEVNULL)
+print('built nova.lua and nova_v%s.tns' % version)
