@@ -161,4 +161,6 @@ New-Item -ItemType Directory -Force $dir | Out-Null
 $out = Join-Path $dir "$Name.lua"
 [IO.File]::WriteAllText($out, $all, (New-Object Text.UTF8Encoding $false))
 "lua: $(if ($OutDir) { "$OutDir\" })$Name.lua ($([math]::Round($all.Length / 1KB)) KB), brains: $names, default: $($display[$Default])"
-Push-Location $dir; try { & "$root\lua2tns.ps1" "$Name.lua" "$Name.tns" } finally { Pop-Location }
+# the .tns is named with the version (nova_llm_v1.1.0.tns); older versions of it are deleted
+Get-ChildItem $dir -Filter "$Name*.tns" | Where-Object { $_.Name -match "^$([regex]::Escape($Name))(_v\d+\.\d+\.\d+)?\.tns$" } | Remove-Item
+Push-Location $dir; try { & "$root\lua2tns.ps1" "$Name.lua" "$($Name)_v$version.tns" } finally { Pop-Location }

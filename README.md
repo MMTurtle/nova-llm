@@ -12,24 +12,24 @@ From oldest to newest:
 
 | Version | File | What it is |
 |---|---|---|
-| TinyLM | `tinylm.tns` (6 KB) | A character n-gram language model that trains on the calculator when it starts. Each reply is steered toward the training lines that share words with your question. |
-| Nova | `nova.tns` (36 KB) | A rule-based assistant. It matches your question to a knowledge base and does exact math with the calculator's CAS. It also converts units, looks up capitals and elements, and tells jokes, quizzes and riddles. No neural network. |
-| Nova LLM, Standard pack | `nova_llm.tns` (0.6 MB) | Nova with GRU language models: the Nova 2 Tiny, Small, Medium and Large brains. It has a chat-app screen and writes essays and lists. It handles follow-ups and does math. **Start here.** |
-| Nova LLM, Max pack | `nova_llm_max.tns` (2.7 MB) | Both model versions: Nova 2's four brains and all six Nova 1 brains, up to XXL. Pick one in the Model menu. |
-| Nova LLM, Lite pack | `nova_llm_lite.tns` (0.2 MB) | Just the Nova 2 Tiny and Small brains, for the older and slower TI-Nspire models. |
-| Joke versions | `jokes/*.tns` (140 KB each) | Eight Nova LLMs with personalities, each with its own trained brain. See below. |
+| TinyLM | `tinylm_v1.1.0.tns` (6 KB) | A character n-gram language model that trains on the calculator when it starts. Each reply is steered toward the training lines that share words with your question. |
+| Nova | `nova_v1.1.0.tns` (36 KB) | A rule-based assistant. It matches your question to a knowledge base and does exact math with the calculator's CAS. It also converts units, looks up capitals and elements, and tells jokes, quizzes and riddles. No neural network. |
+| Nova LLM, Standard pack | `nova_llm_v1.1.0.tns` (0.6 MB) | Nova with GRU language models: the Nova 2 Tiny, Small, Medium and Large brains. It has a chat-app screen and writes essays and lists. It handles follow-ups and does math. **Start here.** |
+| Nova LLM, Max pack | `nova_llm_max_v1.1.0.tns` (2.7 MB) | Both model versions: Nova 2's four brains and all six Nova 1 brains, up to XXL. Pick one in the Model menu. |
+| Nova LLM, Lite pack | `nova_llm_lite_v1.1.0.tns` (0.2 MB) | Just the Nova 2 Tiny and Small brains, for the older and slower TI-Nspire models. |
+| Joke versions | `jokes/*_v1.1.0.tns` (140 KB each) | Eight Nova LLMs with personalities, each with its own trained brain. See below. |
 
-Each `.tns` has its Lua source next to it, with the same name.
+Each file name ends with its version, like `nova_llm_v1.1.0.tns`, so you can see which version you have. Its Lua source is next to it, named without the version (`nova_llm.lua`).
 [NOVA_LLM_GUIDE.md](NOVA_LLM_GUIDE.md) explains how to use Nova LLM and how it works.
 
 ## Which file for my calculator?
 
 | Calculator | File | Math |
 |---|---|---|
-| TI-Nspire CX II CAS, CX II-T CAS | `nova_llm.tns` or `nova_llm_max.tns` | The calculator's CAS |
-| TI-Nspire CX II, CX II-T (no CAS) | `nova_llm.tns` | Nova's built-in math engine |
-| TI-Nspire CX, CX CAS (the first color models) | `nova_llm_lite.tns` | The CAS if there is one, otherwise Nova's engine |
-| TI-Nspire with Touchpad or Clickpad, CAS or not (grayscale screens) | `nova_llm_lite.tns` | The CAS if there is one, otherwise Nova's engine |
+| TI-Nspire CX II CAS, CX II-T CAS | `nova_llm_v1.1.0.tns` or `nova_llm_max_v1.1.0.tns` | The calculator's CAS |
+| TI-Nspire CX II, CX II-T (no CAS) | `nova_llm_v1.1.0.tns` | Nova's built-in math engine |
+| TI-Nspire CX, CX CAS (the first color models) | `nova_llm_lite_v1.1.0.tns` | The CAS if there is one, otherwise Nova's engine |
+| TI-Nspire with Touchpad or Clickpad, CAS or not (grayscale screens) | `nova_llm_lite_v1.1.0.tns` | The CAS if there is one, otherwise Nova's engine |
 
 - **Every file works on every model.** The table only suggests a size:
   the older models have slower processors and less memory, so the Lite pack suits them.
@@ -62,14 +62,14 @@ Nova's fixed replies get the same voice, like math results, lookups and poems.
 
 | File | Who | Sounds like |
 |---|---|---|
-| `jokes/nova_pirate.tns` | Captain Nova | "Avast! A derivative measures how fast a function be changin': it be the slope o' the graph at a point." |
-| `jokes/nova_caveman.tns` | Oog | "OOG EXPLAIN: DERIVATIVE MEASURES HOW FAST FUNCTION CHANGING: IT SLOPE OF GRAPH AT POINT." |
-| `jokes/nova_brainrot.tns` | Brainrot Nova | "No bc a derivative measures how fast a function is changing: it is the slope of the graph at a point. W knowledge." |
-| `jokes/nova_olde.tns` | Ye Olde Nova | "Forsooth, a derivative measureth how fast a function is changing: 'tis the slope of the graph at a point." |
-| `jokes/nova_sarcastic.tns` | Sarcastic Nova | "\*sigh\* a derivative measures how fast a function is changing: it is the slope of the graph at a point. Groundbreaking, I know." |
-| `jokes/nova_cat.tns` | Meowva | "Mew? Fine. A derivative measures how fast a function is changing: it is the slope of the graph at a point. \*naps\*" |
-| `jokes/nova_dramatic.tns` | Dramatic Nova | "And lo, a derivative measures how blindingly fast a function is changing: it is the slope of the graph at a point. \*faints\*" |
-| `jokes/nova_wrong.tns` | Wrong Nova | "Oh, I know this one! Apollo 11 landed on the Moon on July 20, 1969. I double-checked." |
+| `jokes/nova_pirate_v1.1.0.tns` | Captain Nova | "Avast! A derivative measures how fast a function be changin': it be the slope o' the graph at a point." |
+| `jokes/nova_caveman_v1.1.0.tns` | Oog | "OOG EXPLAIN: DERIVATIVE MEASURES HOW FAST FUNCTION CHANGING: IT SLOPE OF GRAPH AT POINT." |
+| `jokes/nova_brainrot_v1.1.0.tns` | Brainrot Nova | "No bc a derivative measures how fast a function is changing: it is the slope of the graph at a point. W knowledge." |
+| `jokes/nova_olde_v1.1.0.tns` | Ye Olde Nova | "Forsooth, a derivative measureth how fast a function is changing: 'tis the slope of the graph at a point." |
+| `jokes/nova_sarcastic_v1.1.0.tns` | Sarcastic Nova | "\*sigh\* a derivative measures how fast a function is changing: it is the slope of the graph at a point. Groundbreaking, I know." |
+| `jokes/nova_cat_v1.1.0.tns` | Meowva | "Mew? Fine. A derivative measures how fast a function is changing: it is the slope of the graph at a point. \*naps\*" |
+| `jokes/nova_dramatic_v1.1.0.tns` | Dramatic Nova | "And lo, a derivative measures how blindingly fast a function is changing: it is the slope of the graph at a point. \*faints\*" |
+| `jokes/nova_wrong_v1.1.0.tns` | Wrong Nova | "Oh, I know this one! Apollo 11 landed on the Moon on July 20, 1969. I double-checked." |
 
 - **Brains:** each joke version has one brain, a Small brain (128 hidden units) trained on the first sentence of each answer.
 - **Meowva:** tells real cat facts.
@@ -84,11 +84,12 @@ The calculator needs nothing else: Lua is built into its OS, so there is no Ndle
 
 ### 1. Download a file
 
-- **Pick a file** from [Which file for my calculator?](#which-file-for-my-calculator). On a CX II, start with `nova_llm.tns`.
+- **Pick a file** from [Which file for my calculator?](#which-file-for-my-calculator). On a CX II, start with `nova_llm_v1.1.0.tns`.
 - **Easiest:** open the [latest release](https://github.com/MMTurtle/nova-llm/releases/latest) and click the `.tns` file you want under **Assets**.
 - **One file:** on GitHub, click the file's name, then the **Download raw file** button (the arrow at the top right of the file).
 - **Everything:** click **Code**, then **Download ZIP**, and unzip it.
 - **Keep the `.tns` ending.** You can rename the file, as long as its name still ends in `.tns`.
+- **Updating:** a new version has a new file name, so it won't replace the old one on the calculator. Delete the old version's file to free the space.
   It's a calculator document: on a computer, only TI's software opens it.
 
 ### 2. Check the calculator's OS
@@ -262,7 +263,7 @@ The second line removes the engine copy that the tools made.
 ### TI's own software
 
 TI-Nspire CX CAS Student Software runs the `.tns` files with TI's own Lua and CAS, on Windows or Mac.
-It's on [education.ti.com](https://education.ti.com), with a free trial. Open `nova_llm.tns` in it and switch to the handheld view.
+It's on [education.ti.com](https://education.ti.com), with a free trial. Open `nova_llm_v1.1.0.tns` in it and switch to the handheld view.
 
 ## Building from source
 
@@ -325,9 +326,9 @@ cd llm
 | `*.tns`, `*.lua` | The calculator versions and their source. Nova's source is split into `nova_kb.lua` (knowledge base) and `nova_main.lua` (everything else). The Nova LLM build reuses both. |
 | `jokes/` | The joke versions. |
 | `lua2tns.ps1`, `luna-blobs.json` | Converts a Lua script to a `.tns` document. |
-| `lua2tns.py` | Python port of `lua2tns.ps1` (same blobs, Luna's license). `python3 lua2tns.py in.lua out.tns`; `--check` verifies every shipped `.lua` rebuilds its `.tns` byte for byte. Needs `pip install pycryptodome`. |
+| `lua2tns.py` | Python port of `lua2tns.ps1` (same blobs, Luna's license). `python3 lua2tns.py in.lua out.tns`; `--build app.lua` writes `app_vX.Y.Z.tns` with the version in `VERSION` and deletes the older ones; `--check` verifies every shipped `.lua` rebuilds its `.tns` byte for byte. Needs `pip install pycryptodome`. |
 | `VERSION`, `CHANGELOG.md` | The current version number, and what changed in each version. |
-| `release.py` | Sets a new version number everywhere and rebuilds every `.tns`. |
+| `release.py` | Sets a new version number everywhere, rebuilds every `.tns` under its new versioned name and updates the file names in the docs. |
 | `.github/workflows/publish.yml` | Publishes a GitHub release, with the `.tns` files, for each version in the changelog that doesn't have one yet. |
 | `.github/workflows/release.yml` | Attaches the `.tns` files and notes to a release made by hand on GitHub. |
 | `Nova on PC.cmd` | Opens Nova LLM in a window on a PC. |
