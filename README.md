@@ -313,6 +313,7 @@ cd llm
   python3 llm/build_nova.py          # rule-based Nova
   sh llm/run_lua_tests.sh nova_llm
   sh llm/lcas_test.sh                # tests the built-in math engine
+  sh llm/retrieval_eval.sh llm/retrieval_heldout.txt   # scores the question matcher
   ```
   New Nova 2 topics go in `llm/nova2_topics.tsv`. `python3 llm/make_wordbank.py` updates `WORDBANK.md`.
 - **A new version:** write what changed under `## Unreleased` in `CHANGELOG.md`, then run `python3 release.py patch` (fixes), `minor` (new features) or `major` (big changes).
