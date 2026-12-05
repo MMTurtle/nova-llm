@@ -16,6 +16,22 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 - Added `llm/lcas_test.sh`, to run the math engine tests on Linux and macOS.
 - Rule-based Nova now answers questions about the scientific method, ratios and proportions, types of angles, erosion, and mixtures and compounds.
 
+## 1.1.4 - 2026-12-03
+
+- Each `.tns` file name now ends with its version.
+
+## 1.1.3 - 2026-12-02
+
+- 10 more held-out test wordings (held-out score 78/92 before, 84/102 after).
+
+## 1.1.2 - 2026-12-01
+
+- For developers: `llm/lcas_test.sh` runs the math engine tests on Linux and macOS.
+
+## 1.1.1 - 2026-12-01
+
+- A GitHub release is published automatically for each new version.
+
 ## 1.1.0 - 2026-12-01
 
 - **Nova 2 models.** New Tiny, Small, Medium and Large brains that know 34 more topics than Nova 1:
@@ -26,6 +42,10 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 - The Standard and Lite packs now use Nova 2. The joke versions stay on Nova 1.
 - Rule-based Nova (`nova.tns`) knows the 34 new topics too.
 - For developers: Python versions of the build tools, so packs can be trained, built and tested on Linux and macOS as well as Windows.
+
+## 1.0.1 - 2026-12-01
+
+- The release workflow also runs when a release is published on GitHub.
 
 ## 1.0.0 - 2026-12-01
 
