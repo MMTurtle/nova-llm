@@ -4,7 +4,7 @@
 -- The answers themselves are not stored in this file. Effort 2/3 use beam search.
 -- Tools: the calculator's CAS for math (or Nova's own math engine without one), lookup tables, templates for poems/stories.
 platform.apiLevel = "2.0"
-local NOVA_VERSION = "1.2.0"
+local NOVA_VERSION = "1.2.1"
 local DEFAULT_BRAIN = 9
 local BRAINS = {
   { name = "Nova 1 Tiny", h = 96, epochs = 800, short = true, sizes = {17568,27648,288,5856,61}, acc = {99.5,99.9,100.0,100.0,100.0,100.0,99.5,99.9},
