@@ -5,7 +5,7 @@
 -- Tools: the calculator's CAS for math (or Nova's own math engine without one), lookup tables, templates for poems/stories.
 -- Joke version: the olde persona (llm/personas/olde.lua).
 platform.apiLevel = "2.0"
-local NOVA_VERSION = "1.2.1"
+local NOVA_VERSION = "1.2.2"
 do
 -- Helpers for Nova's joke personalities (llm/personas/*.lua).
 -- A persona's voice() rewrites Nova's lowercase notes in its own style. The same function makes the
