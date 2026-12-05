@@ -6,6 +6,10 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+## 1.2.1 - 2026-12-05
+
+- For developers: `llm/retrieval_eval.sh` scores the question matcher on Linux and macOS.
+
 ## 1.2.0 - 2026-12-04
 
 - Each `.tns` file name now ends with its version, like `nova_llm_v1.1.0.tns`, so you can tell which version you downloaded.

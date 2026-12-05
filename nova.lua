@@ -4,7 +4,7 @@
 -- looks up capitals and elements, writes template poems and stories, tells jokes and runs quizzes.
 -- Keys: type, [enter] send (or skip typing), [del] erase, up/down scroll, [esc] clear.
 platform.apiLevel = "2.0"
-local NOVA_VERSION = "1.2.0"
+local NOVA_VERSION = "1.2.1"
 -- knowledge base (format: "you: question | variant" then "bot: answer ## extra detail for 'more'")
 local kbText = [==[
 you: what is a derivative | derivatives | differentiation | what does a derivative mean
