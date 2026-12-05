@@ -6,6 +6,8 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+## 1.2.2 - 2026-12-05
+
 - Added `llm/joke_check.sh`, the Linux/macOS version of `joke_check.ps1`.
 
 ## 1.2.1 - 2026-12-05
