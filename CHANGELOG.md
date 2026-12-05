@@ -6,6 +6,8 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+- Added `llm/joke_check.sh`, the Linux/macOS version of `joke_check.ps1`.
+
 ## 1.2.1 - 2026-12-05
 
 - For developers: `llm/retrieval_eval.sh` scores the question matcher on Linux and macOS.
