@@ -1,0 +1,7 @@
+# Topics in nova_kb.lua for rule-based Nova only (no brain was trained on them).
+# build_nova_llm.py leaves them out of LLM packs; build_nova.py keeps them. One topic key per line.
+what is a ratio
+what is the scientific method
+types of angles
+what is erosion
+mixtures and compounds

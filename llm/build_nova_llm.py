@@ -212,8 +212,8 @@ def main():
     for line in read(os.path.join(HERE, 'nova2_topics.tsv')).split('\n'):
         if line and not line.startswith('#'):
             nova2.add(line.split('\t')[1].split('|')[0].strip().lower())
-    if max(gens) < 2:
-        kb = kb_without(kb, nova2)
+    kb_only = {l.strip().lower() for l in read(os.path.join(HERE, 'kb_only_topics.txt')).split('\n') if l.strip() and not l.startswith('#')}
+    kb = kb_without(kb, kb_only | (nova2 if max(gens) < 2 else set()))
     kbq = 'local kbText = [==[\n' + '\n'.join(q.lower() for q in re.findall(r'(?m)^you: [^\n]*', kb)) + '\n]==]\n'
 
     main_src = read(os.path.join(ROOT, 'nova_main.lua'))
