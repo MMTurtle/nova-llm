@@ -6,6 +6,8 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+- LLM builds skip rule-based-only topics (`llm/kb_only_topics.txt`); added `llm/build_jokes.sh`.
+
 ## 1.2.2 - 2026-12-05
 
 - Added `llm/joke_check.sh`, the Linux/macOS version of `joke_check.ps1`.
