@@ -12,24 +12,24 @@ From oldest to newest:
 
 | Version | File | What it is |
 |---|---|---|
-| TinyLM | `tinylm_v1.2.3.tns` (6 KB) | A character n-gram language model that trains on the calculator when it starts. Each reply is steered toward the training lines that share words with your question. |
-| Nova | `nova_v1.2.3.tns` (36 KB) | A rule-based assistant. It matches your question to a knowledge base and does exact math with the calculator's CAS. It also converts units, looks up capitals and elements, and tells jokes, quizzes and riddles. No neural network. |
-| Nova LLM, Standard pack | `nova_llm_v1.2.3.tns` (0.6 MB) | Nova with GRU language models: the Nova 2 Tiny, Small, Medium and Large brains. It has a chat-app screen and writes essays and lists. It handles follow-ups and does math. **Start here.** |
-| Nova LLM, Max pack | `nova_llm_max_v1.2.3.tns` (2.7 MB) | Both model versions: Nova 2's four brains and all six Nova 1 brains, up to XXL. Pick one in the Model menu. |
-| Nova LLM, Lite pack | `nova_llm_lite_v1.2.3.tns` (0.2 MB) | Just the Nova 2 Tiny and Small brains, for the older and slower TI-Nspire models. |
-| Joke versions | `jokes/*_v1.2.3.tns` (140 KB each) | Eight Nova LLMs with personalities, each with its own trained brain. See below. |
+| TinyLM | `tinylm_v1.2.4.tns` (6 KB) | A character n-gram language model that trains on the calculator when it starts. Each reply is steered toward the training lines that share words with your question. |
+| Nova | `nova_v1.2.4.tns` (36 KB) | A rule-based assistant. It matches your question to a knowledge base and does exact math with the calculator's CAS. It also converts units, looks up capitals and elements, and tells jokes, quizzes and riddles. No neural network. |
+| Nova LLM, Standard pack | `nova_llm_v1.2.4.tns` (0.6 MB) | Nova with GRU language models: the Nova 2 Tiny, Small, Medium and Large brains. It has a chat-app screen and writes essays and lists. It handles follow-ups and does math. **Start here.** |
+| Nova LLM, Max pack | `nova_llm_max_v1.2.4.tns` (2.7 MB) | Both model versions: Nova 2's four brains and all six Nova 1 brains, up to XXL. Pick one in the Model menu. |
+| Nova LLM, Lite pack | `nova_llm_lite_v1.2.4.tns` (0.2 MB) | Just the Nova 2 Tiny and Small brains, for the older and slower TI-Nspire models. |
+| Joke versions | `jokes/*_v1.2.4.tns` (140 KB each) | Eight Nova LLMs with personalities, each with its own trained brain. See below. |
 
-Each file name ends with its version, like `nova_llm_v1.2.3.tns`, so you can see which version you have. Its Lua source is next to it, named without the version (`nova_llm.lua`).
+Each file name ends with its version, like `nova_llm_v1.2.4.tns`, so you can see which version you have. Its Lua source is next to it, named without the version (`nova_llm.lua`).
 [NOVA_LLM_GUIDE.md](NOVA_LLM_GUIDE.md) explains how to use Nova LLM and how it works.
 
 ## Which file for my calculator?
 
 | Calculator | File | Math |
 |---|---|---|
-| TI-Nspire CX II CAS, CX II-T CAS | `nova_llm_v1.2.3.tns` or `nova_llm_max_v1.2.3.tns` | The calculator's CAS |
-| TI-Nspire CX II, CX II-T (no CAS) | `nova_llm_v1.2.3.tns` | Nova's built-in math engine |
-| TI-Nspire CX, CX CAS (the first color models) | `nova_llm_lite_v1.2.3.tns` | The CAS if there is one, otherwise Nova's engine |
-| TI-Nspire with Touchpad or Clickpad, CAS or not (grayscale screens) | `nova_llm_lite_v1.2.3.tns` | The CAS if there is one, otherwise Nova's engine |
+| TI-Nspire CX II CAS, CX II-T CAS | `nova_llm_v1.2.4.tns` or `nova_llm_max_v1.2.4.tns` | The calculator's CAS |
+| TI-Nspire CX II, CX II-T (no CAS) | `nova_llm_v1.2.4.tns` | Nova's built-in math engine |
+| TI-Nspire CX, CX CAS (the first color models) | `nova_llm_lite_v1.2.4.tns` | The CAS if there is one, otherwise Nova's engine |
+| TI-Nspire with Touchpad or Clickpad, CAS or not (grayscale screens) | `nova_llm_lite_v1.2.4.tns` | The CAS if there is one, otherwise Nova's engine |
 
 - **Every file works on every model.** The table only suggests a size:
   the older models have slower processors and less memory, so the Lite pack suits them.
@@ -62,14 +62,14 @@ Nova's fixed replies get the same voice, like math results, lookups and poems.
 
 | File | Who | Sounds like |
 |---|---|---|
-| `jokes/nova_pirate_v1.2.3.tns` | Captain Nova | "Avast! A derivative measures how fast a function be changin': it be the slope o' the graph at a point." |
-| `jokes/nova_caveman_v1.2.3.tns` | Oog | "OOG EXPLAIN: DERIVATIVE MEASURES HOW FAST FUNCTION CHANGING: IT SLOPE OF GRAPH AT POINT." |
-| `jokes/nova_brainrot_v1.2.3.tns` | Brainrot Nova | "No bc a derivative measures how fast a function is changing: it is the slope of the graph at a point. W knowledge." |
-| `jokes/nova_olde_v1.2.3.tns` | Ye Olde Nova | "Forsooth, a derivative measureth how fast a function is changing: 'tis the slope of the graph at a point." |
-| `jokes/nova_sarcastic_v1.2.3.tns` | Sarcastic Nova | "\*sigh\* a derivative measures how fast a function is changing: it is the slope of the graph at a point. Groundbreaking, I know." |
-| `jokes/nova_cat_v1.2.3.tns` | Meowva | "Mew? Fine. A derivative measures how fast a function is changing: it is the slope of the graph at a point. \*naps\*" |
-| `jokes/nova_dramatic_v1.2.3.tns` | Dramatic Nova | "And lo, a derivative measures how blindingly fast a function is changing: it is the slope of the graph at a point. \*faints\*" |
-| `jokes/nova_wrong_v1.2.3.tns` | Wrong Nova | "Oh, I know this one! Apollo 11 landed on the Moon on July 20, 1969. I double-checked." |
+| `jokes/nova_pirate_v1.2.4.tns` | Captain Nova | "Avast! A derivative measures how fast a function be changin': it be the slope o' the graph at a point." |
+| `jokes/nova_caveman_v1.2.4.tns` | Oog | "OOG EXPLAIN: DERIVATIVE MEASURES HOW FAST FUNCTION CHANGING: IT SLOPE OF GRAPH AT POINT." |
+| `jokes/nova_brainrot_v1.2.4.tns` | Brainrot Nova | "No bc a derivative measures how fast a function is changing: it is the slope of the graph at a point. W knowledge." |
+| `jokes/nova_olde_v1.2.4.tns` | Ye Olde Nova | "Forsooth, a derivative measureth how fast a function is changing: 'tis the slope of the graph at a point." |
+| `jokes/nova_sarcastic_v1.2.4.tns` | Sarcastic Nova | "\*sigh\* a derivative measures how fast a function is changing: it is the slope of the graph at a point. Groundbreaking, I know." |
+| `jokes/nova_cat_v1.2.4.tns` | Meowva | "Mew? Fine. A derivative measures how fast a function is changing: it is the slope of the graph at a point. \*naps\*" |
+| `jokes/nova_dramatic_v1.2.4.tns` | Dramatic Nova | "And lo, a derivative measures how blindingly fast a function is changing: it is the slope of the graph at a point. \*faints\*" |
+| `jokes/nova_wrong_v1.2.4.tns` | Wrong Nova | "Oh, I know this one! Apollo 11 landed on the Moon on July 20, 1969. I double-checked." |
 
 - **Brains:** each joke version has one brain, a Small brain (128 hidden units) trained on the first sentence of each answer.
 - **Meowva:** tells real cat facts.
@@ -84,7 +84,7 @@ The calculator needs nothing else: Lua is built into its OS, so there is no Ndle
 
 ### 1. Download a file
 
-- **Pick a file** from [Which file for my calculator?](#which-file-for-my-calculator). On a CX II, start with `nova_llm_v1.2.3.tns`.
+- **Pick a file** from [Which file for my calculator?](#which-file-for-my-calculator). On a CX II, start with `nova_llm_v1.2.4.tns`.
 - **Easiest:** open the [latest release](https://github.com/MMTurtle/nova-llm/releases/latest) and click the `.tns` file you want under **Assets**.
 - **One file:** on GitHub, click the file's name, then the **Download raw file** button (the arrow at the top right of the file).
 - **Everything:** click **Code**, then **Download ZIP**, and unzip it.
@@ -133,6 +133,7 @@ Turn the calculator on and connect it to the computer with its USB cable. Then u
 - **No documents at all:** the calculator may be in Press-to-Test mode, which hides every document.
   Leave Press-to-Test first. TI-Nspire CX II Connect has a button for it.
 - **The document won't open, or says the OS is too old:** update the OS (step 2).
+- **Stuck on the loading screen:** update to version 1.2.4 or newer, which fixed a freeze when a brain didn't fit in memory.
 - **Out of memory, or very slow:** use a smaller file. The Lite pack and the joke versions are the smallest.
   The Max pack (2 MB) is for the CX II.
 - **Memory is full:** delete old documents in My Documents, or keep fewer packs on the calculator at once.
@@ -263,7 +264,7 @@ The second line removes the engine copy that the tools made.
 ### TI's own software
 
 TI-Nspire CX CAS Student Software runs the `.tns` files with TI's own Lua and CAS, on Windows or Mac.
-It's on [education.ti.com](https://education.ti.com), with a free trial. Open `nova_llm_v1.2.3.tns` in it and switch to the handheld view.
+It's on [education.ti.com](https://education.ti.com), with a free trial. Open `nova_llm_v1.2.4.tns` in it and switch to the handheld view.
 
 ## Building from source
 
@@ -314,6 +315,7 @@ cd llm
   sh llm/build_jokes.sh              # every joke version (jokes/)
   sh llm/run_lua_tests.sh nova_llm
   sh llm/lcas_test.sh                # tests the built-in math engine
+  sh llm/lowmem_test.sh              # checks a pack never freezes when memory runs out (needs liblua5.1-0-dev)
   sh llm/joke_check.sh               # checks that jokes and facts come out intact
   sh llm/retrieval_eval.sh llm/retrieval_heldout.txt   # scores the question matcher
   ```

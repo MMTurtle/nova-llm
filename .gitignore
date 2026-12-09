@@ -7,3 +7,4 @@
 !llm/train_*.log
 llm/net8_*.lua
 llm/bench_*.json
+__pycache__/
