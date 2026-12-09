@@ -53,6 +53,9 @@ jobs:
             awk -v v="$v" '$0 ~ "^## "v" " {on=1; next} /^## / {on=0} on' CHANGELOG.md > "$dir/notes.md"
             latest=false; [ "$v" = "$current" ] && latest=true
             echo "publishing v$v from $sha"
-            gh release create "v$v" --target "$sha" --title "Nova v$v" --notes-file "$dir/notes.md" \
-              --latest="$latest" "$dir"/*.tns "$dir"/jokes/*.tns
+            # one version that can't be published must not hold back the newer ones
+            if ! gh release create "v$v" --target "$sha" --title "Nova v$v" --notes-file "$dir/notes.md" \
+              --latest="$latest" "$dir"/*.tns "$dir"/jokes/*.tns; then
+              echo "::warning::could not publish v$v (github-actions can't tag some older commits; set RELEASE_TOKEN)"
+            fi
           done
