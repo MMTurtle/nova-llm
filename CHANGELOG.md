@@ -6,6 +6,12 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+## 1.2.5 - 2026-12-09
+
+- **Fixed: Nova LLM pausing on the loading screen right after it opens** ([#1](https://github.com/MMTurtle/nova-llm/issues/1)).
+  On a real CX II the calculator can stop Nova's timer while the document is still opening, so loading stopped at a few percent until a model was picked from the menu.
+  Nova now restarts its timer whenever the screen is redrawn or the page becomes active, as long as it still has work to do.
+
 ## 1.2.4 - 2026-12-09
 
 - **Fixed: Nova LLM stuck on the loading screen on a real calculator** ([#1](https://github.com/MMTurtle/nova-llm/issues/1)).

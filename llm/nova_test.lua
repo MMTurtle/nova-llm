@@ -13,6 +13,17 @@ idle("startup")
 check(N.ready(), "default brain not ready after startup")
 print(string.format("startup: %s brain ready in %.2f s (PC), greeting: %s", N.brain().name, os.clock() - t, last():sub(1, 60)))
 
+-- 1a. the calculator stops the timer while the document opens (seen on a real CX II): the next
+-- event that reaches Nova (a repaint, or the page becoming active) must restart the loading
+for _, ev in ipairs({ "paint", "activate" }) do
+  N.loadBrain(CFG.default)
+  TIMER_ON = false   -- stopped by the calculator, not by Nova (a PC loads in one tick, so stop it before any)
+  if ev == "paint" then INVALID = true elseif on.activate then on.activate() end
+  idle("loading after the timer was stopped (" .. ev .. ")")
+  check(N.ready(), "loading stayed stuck after the timer was stopped and a " .. ev .. " event came")
+end
+print("timer-stop test: loading resumes after the calculator stops the timer")
+
 -- 1b. the chat screen: suggestion chips under the greeting, touchpad clicks, tab to pick a suggestion
 INVALID = true
 PUMP(5)

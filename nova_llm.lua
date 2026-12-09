@@ -4,7 +4,7 @@
 -- The answers themselves are not stored in this file. Effort 2/3 use beam search.
 -- Tools: the calculator's CAS for math (or Nova's own math engine without one), lookup tables, templates for poems/stories.
 platform.apiLevel = "2.0"
-local NOVA_VERSION = "1.2.4"
+local NOVA_VERSION = "1.2.5"
 local DEFAULT_BRAIN = 3
 local BRAINS = {
   { name = "Nova 2 Tiny", gen = 2, h = 96, epochs = 1283, short = true, sizes = {17568,27648,288,5856,61}, acc = {99.3,99.5,99.6,99.7,99.3,99.4,99.6,99.7},
@@ -4112,6 +4112,16 @@ function on.timer()
   end
 end
 
+-- The calculator can stop a script's timer by itself: on a real CX II it happens while the
+-- document is still opening, which left Nova on the loading screen until a menu choice
+-- started the timer again. So every event that reaches Nova restarts it while work is left.
+local function kick()
+  if pendingBrain or not netReady or gen or typing then timer.start(0.01) end
+end
+function on.activate() kick() platform.window:invalidate() end
+function on.getFocus() kick() platform.window:invalidate() end
+function on.resize() kick() platform.window:invalidate() end
+
 function on.charIn(ch)
   if typing or gen or not netReady then return end
   if #input < 160 then input = input .. ch end
@@ -4617,6 +4627,7 @@ end
 
 function on.paint(gc)
   painted = true
+  pcall(kick)
   local ok, err = pcall(paintBody, gc)
   if not ok then pcall(drawError, gc, err) end
 end
