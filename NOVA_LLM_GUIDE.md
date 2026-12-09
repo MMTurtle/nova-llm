@@ -8,11 +8,11 @@ The answers aren't stored anywhere in the file; the network has to produce them 
 
 | File | What it is | Size |
 |---|---|---|
-| `nova_llm_v1.2.3.tns` | **Standard pack:** the Nova 2 Tiny, Small, Medium and Large brains. Start with this one. | ~0.6 MB |
-| `nova_llm_max_v1.2.3.tns` | **Max pack:** both model versions: all six Nova 1 brains (Tiny to XXL) and the four Nova 2 brains. | ~2.7 MB |
-| `nova_llm_lite_v1.2.3.tns` | **Lite pack:** the Nova 2 Tiny and Small brains, for older, slower models. | ~0.2 MB |
-| `jokes/*_v1.2.3.tns` | **Joke versions:** eight Nova LLMs with personalities (see below). | ~0.15 MB each |
-| `nova_v1.2.3.tns` | The older Nova chatbot: rule-based, instant, no neural network. | 37 KB |
+| `nova_llm_v1.2.4.tns` | **Standard pack:** the Nova 2 Tiny, Small, Medium and Large brains. Start with this one. | ~0.6 MB |
+| `nova_llm_max_v1.2.4.tns` | **Max pack:** both model versions: all six Nova 1 brains (Tiny to XXL) and the four Nova 2 brains. | ~2.7 MB |
+| `nova_llm_lite_v1.2.4.tns` | **Lite pack:** the Nova 2 Tiny and Small brains, for older, slower models. | ~0.2 MB |
+| `jokes/*_v1.2.4.tns` | **Joke versions:** eight Nova LLMs with personalities (see below). | ~0.15 MB each |
+| `nova_v1.2.4.tns` | The older Nova chatbot: rule-based, instant, no neural network. | 37 KB |
 | `nova_ui_preview.png` | Pictures of Nova's screens, drawn by running the real script on a PC. | – |
 | `Nova on PC.cmd` | Opens Nova in a window on your PC, to try it before copying it to the calculator. | – |
 
@@ -20,10 +20,10 @@ The answers aren't stored anywhere in the file; the network has to produce them 
 
 | Calculator | File | Math |
 |---|---|---|
-| TI-Nspire CX II CAS, CX II-T CAS | `nova_llm_v1.2.3.tns` or `nova_llm_max_v1.2.3.tns` | The calculator's CAS |
-| TI-Nspire CX II, CX II-T (no CAS) | `nova_llm_v1.2.3.tns` | Nova's built-in math engine |
-| TI-Nspire CX, CX CAS (the first color models) | `nova_llm_lite_v1.2.3.tns` | The CAS if there is one, otherwise Nova's engine |
-| TI-Nspire with Touchpad or Clickpad (grayscale screens) | `nova_llm_lite_v1.2.3.tns` | The CAS if there is one, otherwise Nova's engine |
+| TI-Nspire CX II CAS, CX II-T CAS | `nova_llm_v1.2.4.tns` or `nova_llm_max_v1.2.4.tns` | The calculator's CAS |
+| TI-Nspire CX II, CX II-T (no CAS) | `nova_llm_v1.2.4.tns` | Nova's built-in math engine |
+| TI-Nspire CX, CX CAS (the first color models) | `nova_llm_lite_v1.2.4.tns` | The CAS if there is one, otherwise Nova's engine |
+| TI-Nspire with Touchpad or Clickpad (grayscale screens) | `nova_llm_lite_v1.2.4.tns` | The CAS if there is one, otherwise Nova's engine |
 
 - **Every file runs on every model.** The older models are slower and have less memory, so the Lite pack suits them.
 - **Grayscale screens:** Nova notices one and switches to a black-and-white theme.
@@ -58,7 +58,7 @@ It runs the same script as the `.tns` in a window the size of the calculator scr
 - **Plain Lua:** the `.lua` files call the calculator's API, so they only run in this window, not with `luajit nova_llm.lua`.
 
 **TI's own software:** TI-Nspire CX CAS Student Software runs `.tns` files with TI's real Lua and CAS, so math works there too.
-It's on education.ti.com, with a free trial. Open `nova_llm_v1.2.3.tns` in it and switch to the handheld view.
+It's on education.ti.com, with a free trial. Open `nova_llm_v1.2.4.tns` in it and switch to the handheld view.
 
 ## The screen
 
@@ -197,14 +197,14 @@ The `jokes` folder has eight joke versions of Nova LLM. Each has its own name, c
 
 | File | Who | What it's like |
 |---|---|---|
-| `nova_pirate_v1.2.3.tns` | Captain Nova | A pirate: "Avast! A derivative measures how fast a function be changin'..." |
-| `nova_caveman_v1.2.3.tns` | Oog | A caveman who talks in capitals and drops "a" and "the". |
-| `nova_brainrot_v1.2.3.tns` | Brainrot Nova | Internet slang: "ngl", "fr fr", "no cap". |
-| `nova_olde_v1.2.3.tns` | Ye Olde Nova | Shakespearean English: "Forsooth, a derivative measureth..." |
-| `nova_sarcastic_v1.2.3.tns` | Sarcastic Nova | Deeply unimpressed: "\*sigh\* ... Groundbreaking, I know." |
-| `nova_cat_v1.2.3.tns` | Meowva | A cat: puns, real cat facts, and naps. |
-| `nova_dramatic_v1.2.3.tns` | Dramatic Nova | Overacts everything: "And lo, ... \*faints\*" |
-| `nova_wrong_v1.2.3.tns` | Wrong Nova | Confidently wrong about everything, on purpose. |
+| `nova_pirate_v1.2.4.tns` | Captain Nova | A pirate: "Avast! A derivative measures how fast a function be changin'..." |
+| `nova_caveman_v1.2.4.tns` | Oog | A caveman who talks in capitals and drops "a" and "the". |
+| `nova_brainrot_v1.2.4.tns` | Brainrot Nova | Internet slang: "ngl", "fr fr", "no cap". |
+| `nova_olde_v1.2.4.tns` | Ye Olde Nova | Shakespearean English: "Forsooth, a derivative measureth..." |
+| `nova_sarcastic_v1.2.4.tns` | Sarcastic Nova | Deeply unimpressed: "\*sigh\* ... Groundbreaking, I know." |
+| `nova_cat_v1.2.4.tns` | Meowva | A cat: puns, real cat facts, and naps. |
+| `nova_dramatic_v1.2.4.tns` | Dramatic Nova | Overacts everything: "And lo, ... \*faints\*" |
+| `nova_wrong_v1.2.4.tns` | Wrong Nova | Confidently wrong about everything, on purpose. |
 
 - **The voice comes from the network.** Each joke version's brain was trained on Nova's notes rewritten in its voice,
   with its own jokes, greetings and "I don't know" answers.
@@ -220,7 +220,9 @@ The `jokes` folder has eight joke versions of Nova LLM. Each has its own name, c
 
 - **Loading seems stuck:** look at the status line under the bar. If the spinner and seconds keep changing, it's still working.
   If they've stopped, close the document without saving and write down the last memory number.
-- **A brain doesn't fit:** Nova frees the memory and switches to the next smaller brain, and tells you so in the chat.
+  Versions before 1.2.4 could freeze here when a brain didn't fit in memory, so update first.
+- **A brain doesn't fit:** Nova frees the memory, tries once more, then switches to the next smaller brain and tells you so in the chat.
+  If no brain fits, it says how much memory was in use. Close other documents and try again, or use the Lite pack.
 - **An error message on screen:** Nova shows errors instead of freezing. Note the message; it says exactly what failed.
 - **The Max pack won't open or runs out of memory:** use the Standard pack. It has the same Nova 2 brains with much less data.
   The Max pack grew from 2.1 MB to 2.7 MB when Nova 2 was added, and it has only been tested on a PC so far.

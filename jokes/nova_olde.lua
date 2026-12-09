@@ -5,7 +5,7 @@
 -- Tools: the calculator's CAS for math (or Nova's own math engine without one), lookup tables, templates for poems/stories.
 -- Joke version: the olde persona (llm/personas/olde.lua).
 platform.apiLevel = "2.0"
-local NOVA_VERSION = "1.2.3"
+local NOVA_VERSION = "1.2.4"
 do
 -- Helpers for Nova's joke personalities (llm/personas/*.lua).
 -- A persona's voice() rewrites Nova's lowercase notes in its own style. The same function makes the
@@ -2672,11 +2672,16 @@ local function brainBytes(b)
   return nparams(b) + (4 * #b.vocab + 3 * b.h) * 32
 end
 
+-- Frees the loaded brain. It lets go of the old weights and collects them before making the
+-- new empty tables: when memory has run out, even a new table can't be made until then, and
+-- making them first would fail on every try and leave the loading screen stuck.
 local function freeBrain()
-  PS, PSc, US, USc, OS, OSc = {}, {}, {}, {}, {}, {}
-  bz, br, bn, bo = {}, {}, {}, {}
+  PS, PSc, US, USc, OS, OSc = nil, nil, nil, nil, nil, nil
+  bz, br, bn, bo = nil, nil, nil, nil
   loader = nil
   collectgarbage("collect")
+  PS, PSc, US, USc, OS, OSc = {}, {}, {}, {}, {}, {}
+  bz, br, bn, bo = {}, {}, {}, {}
 end
 
 local byte, char = string.byte, string.char
@@ -2742,7 +2747,10 @@ local function makeLoader(b)
   end)
 end
 
+local loadRetried = false   -- a failed load is tried once more after a full clean-up of memory
+
 local function loadBrain(i)
+  if brainIndex ~= i then loadRetried = false end
   brainIndex, brain = i, BRAINS[i]
   H = brain.h
   setVocab(brain.vocab)
@@ -3657,6 +3665,9 @@ end
 -- events
 ---------------------------------------------------------------------
 function on.construction()
+  -- collect garbage sooner than Lua's default (when memory doubles), since the calculator has
+  -- far less memory than a PC and Lua 5.1 runs out instead of collecting first
+  collectgarbage("setpause", 120)
   math.randomseed(timer.getMilliSecCounter())
   timer.start(0.01)
 end
@@ -3676,12 +3687,26 @@ end
 local function loadFailed(err)
   local failed = brain and brain.name or "?"
   freeBrain()
-  if brainIndex and brainIndex > 1 then
-    loadMsg = "The " .. failed .. " brain didn't fit in memory (" .. tostring(err) .. "), so I switched to " .. BRAINS[brainIndex - 1].name .. "."
-    loadBrain(brainIndex - 1)
+  -- Lua 5.1 doesn't collect garbage before it reports running out of memory, so the first
+  -- failure may only mean garbage was in the way: after the full clean-up, try once more
+  if not loadRetried and brainIndex then
+    loadRetried = true
+    loadBrain(brainIndex)
+    loadRetried = true
+    return
+  end
+  local why = tostring(err) .. ", " .. math.floor(collectgarbage("count")) .. " KB in use"
+  -- the next smaller brain by size (in the Max pack, the one before Nova 2 Tiny is Nova 1 XXL)
+  local nxt, n0 = nil, brain and nparams(brain) or 0
+  for k, b in ipairs(BRAINS) do
+    if nparams(b) < n0 and (not nxt or nparams(b) >= nparams(BRAINS[nxt])) then nxt = k end
+  end
+  if nxt then
+    loadMsg = "The " .. failed .. " brain didn't fit in memory (" .. why .. "), so I switched to " .. BRAINS[nxt].name .. "."
+    loadBrain(nxt)
   else
     netReady = true
-    add("bot", "Error loading the network: " .. tostring(err))
+    add("bot", "Error loading the network (" .. why .. "). Close other documents to free memory, or try the Lite pack.")
   end
 end
 
@@ -3697,12 +3722,15 @@ local function timerBody()
     local i = pendingBrain
     pendingBrain = nil
     loadBrain(i)
+  elseif not netReady and not loader then
+    -- there wasn't even memory to start the loader
+    loadFailed("not enough memory")
   elseif not netReady then
     local ok, err = coroutine.resume(loader)
     if not ok then
       loadFailed(err)
     elseif coroutine.status(loader) == "dead" then
-      netReady = true
+      netReady, loadRetried = true, false
       loader = nil
       collectgarbage("collect")
       if loadMsg then
@@ -4250,14 +4278,15 @@ function on.mouseDown(x, y) uiClick(x, y) platform.window:invalidate() end
 function on.tabKey() uiTab(1) platform.window:invalidate() end
 function on.backtabKey() uiTab(-1) platform.window:invalidate() end
 
+-- made ahead of time: creating a function needs memory, and this has to work when there's none
+local function drawError(gc, err)
+  gc:setColorRGB(170, 0, 0)
+  gc:setFont("sansserif", "r", 9)
+  gc:drawString("Nova error: " .. tostring(err), 4, 30, "top")
+end
+
 function on.paint(gc)
   painted = true
   local ok, err = pcall(paintBody, gc)
-  if not ok then
-    pcall(function()
-      gc:setColorRGB(170, 0, 0)
-      gc:setFont("sansserif", "r", 9)
-      gc:drawString("Nova error: " .. tostring(err), 4, 30, "top")
-    end)
-  end
+  if not ok then pcall(drawError, gc, err) end
 end
