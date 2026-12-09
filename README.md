@@ -334,8 +334,7 @@ cd llm
 | `lua2tns.py` | Python port of `lua2tns.ps1` (same blobs, Luna's license). `python3 lua2tns.py in.lua out.tns`; `--build app.lua` writes `app_vX.Y.Z.tns` with the version in `VERSION` and deletes the older ones; `--check` verifies every shipped `.lua` rebuilds its `.tns` byte for byte. Needs `pip install pycryptodome`. |
 | `VERSION`, `CHANGELOG.md` | The current version number, and what changed in each version. |
 | `release.py` | Sets a new version number everywhere, rebuilds every `.tns` under its new versioned name and updates the file names in the docs. |
-| `.github/workflows/publish.yml` | Publishes a GitHub release, with the `.tns` files, for each version in the changelog that doesn't have one yet. |
-| `.github/workflows/release.yml` | Attaches the `.tns` files and notes to a release made by hand on GitHub. |
+| `.github/workflows/publish.yml` | Publishes a GitHub release, with the `.tns` files, for each version in the changelog that doesn't have one yet. With a `RELEASE_TOKEN` secret, releases are published by that token's owner. |
 | `Nova on PC.cmd` | Opens Nova LLM in a window on a PC. |
 | `llm/nova_llm_part.lua` | Nova LLM's network code, chat logic and screen drawing. |
 | `llm/lcas.lua` | The built-in math engine for calculators without a CAS. |
