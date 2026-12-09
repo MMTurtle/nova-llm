@@ -319,6 +319,7 @@ cd llm
   sh llm/lowmem_test.sh              # checks a pack never freezes when memory runs out (needs liblua5.1-0-dev)
   sh llm/joke_check.sh               # checks that jokes and facts come out intact
   sh llm/retrieval_eval.sh llm/retrieval_heldout.txt   # scores the question matcher
+  sh llm/bench8_all.sh              # benchmarks the brains in 8-bit format (needs mono)
   ```
   New Nova 2 topics go in `llm/nova2_topics.tsv`; topics for rule-based Nova only go in `llm/kb_only_topics.txt`. `python3 llm/make_wordbank.py` updates `WORDBANK.md`.
 - **A new version:** write what changed under `## Unreleased` in `CHANGELOG.md`, then run `python3 release.py patch` (fixes), `minor` (new features) or `major` (big changes).
@@ -357,4 +358,4 @@ MIT, see [LICENSE](LICENSE). The exceptions are `lua2tns.ps1` and `luna-blobs.js
 
 `lua2tns.ps1` and `luna-blobs.json` are a PowerShell port of the Lua converter in [Luna](https://github.com/ndless-nspire/Luna), which is under the Mozilla Public License 1.1.
 
-Last updated: 2026-12-08
+Last updated: 2026-12-10

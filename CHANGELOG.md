@@ -6,6 +6,8 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+- Added llm/bench8_all.sh, the Linux/macOS version of bench8_all.ps1.
+
 ## 1.2.5 - 2026-12-09
 
 - **Fixed: Nova LLM pausing on the loading screen right after it opens** ([#1](https://github.com/MMTurtle/nova-llm/issues/1)).
