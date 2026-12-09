@@ -6,6 +6,8 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+## 1.2.6 - 2026-12-09
+
 - Added llm/bench8_all.sh, the Linux/macOS version of bench8_all.ps1.
 
 ## 1.2.5 - 2026-12-09

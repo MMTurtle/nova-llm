@@ -8,7 +8,7 @@
 -- Commands: "temp 0.5" sets randomness (0.2 - 1.5), "clear" resets.
 
 platform.apiLevel = "2.0"
-local NOVA_VERSION = "1.2.5"
+local NOVA_VERSION = "1.2.6"
 
 local MAXCTX = 6      -- longest context the model looks at (chars)
 local TEMP = 0.7      -- sampling temperature
