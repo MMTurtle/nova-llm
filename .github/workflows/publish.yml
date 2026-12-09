@@ -27,7 +27,9 @@ jobs:
           GH_TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}
         run: |
           current=$(cat VERSION)
-          me=$(gh api user --jq .login 2>/dev/null || true)   # empty with github-actions' token
+          # the token's owner; empty with github-actions' token (which can't read /user)
+          me=$(gh api user --jq .login 2>/dev/null) || me=""
+          case "$me" in *[!A-Za-z0-9-]*) me="" ;; esac
           echo "publishing as: ${me:-github-actions}"
           # oldest first, so the newest version ends up as the latest release
           for v in $(grep -oE '^## [0-9]+\.[0-9]+\.[0-9]+' CHANGELOG.md | cut -c4- | tac); do
