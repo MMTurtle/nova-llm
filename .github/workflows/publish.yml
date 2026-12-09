@@ -52,10 +52,13 @@ jobs:
             git archive "$sha" -- '*.tns' | tar x -C "$dir"
             awk -v v="$v" '$0 ~ "^## "v" " {on=1; next} /^## / {on=0} on' CHANGELOG.md > "$dir/notes.md"
             latest=false; [ "$v" = "$current" ] && latest=true
-            echo "publishing v$v from $sha"
+            # github-actions can't tag a commit whose workflow files differ from this one's, so
+            # without RELEASE_TOKEN the current version is tagged here (same .tns files)
+            target=$sha; [ -z "$me" ] && [ "$v" = "$current" ] && target=$GITHUB_SHA
+            echo "publishing v$v from $sha (tagged at $target)"
             # one version that can't be published must not hold back the newer ones
-            if ! gh release create "v$v" --target "$sha" --title "Nova v$v" --notes-file "$dir/notes.md" \
+            if ! gh release create "v$v" --target "$target" --title "Nova v$v" --notes-file "$dir/notes.md" \
               --latest="$latest" "$dir"/*.tns "$dir"/jokes/*.tns; then
-              echo "::warning::could not publish v$v (github-actions can't tag some older commits; set RELEASE_TOKEN)"
+              echo "::warning::could not publish v$v (github-actions can't tag older commits; add the RELEASE_TOKEN secret)"
             fi
           done
