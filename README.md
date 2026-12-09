@@ -50,6 +50,7 @@ The Standard and Lite packs have Nova 2. The Max pack has both, and you pick one
 Nova has one version number for all the apps, like `1.0.0`.
 Type `version` in any app to see which one you have.
 [`CHANGELOG.md`](CHANGELOG.md) lists what changed in each version, and the [Releases](https://github.com/MMTurtle/nova-llm/releases) page has every version's `.tns` files.
+**Older versions** are also on the [`legacy` branch](https://github.com/MMTurtle/nova-llm/tree/legacy), one folder per version.
 
 ## Joke versions
 

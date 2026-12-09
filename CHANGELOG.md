@@ -2,7 +2,7 @@
 
 What changed in each version of Nova. Type `version` in any of the apps to see which one you have.
 Version numbers are MAJOR.MINOR.PATCH: a new PATCH number is fixes only, a new MINOR number adds features, and a new MAJOR number is a big change.
-Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/nova-llm/releases) page.
+Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/nova-llm/releases) page, and in its own folder on the [`legacy` branch](https://github.com/MMTurtle/nova-llm/tree/legacy).
 
 ## Unreleased
 
