@@ -6,6 +6,8 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+- Added nova.sh and llm/nova_cli.lua: chat with any Nova pack in a Linux/macOS terminal (needs luajit).
+
 ## 1.2.6 - 2026-12-09
 
 - Added llm/bench8_all.sh, the Linux/macOS version of bench8_all.ps1.

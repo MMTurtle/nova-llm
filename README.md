@@ -226,6 +226,7 @@ From the `llm` folder:
 ```
 The first takes a minute or two and ends with `ALL TESTS PASSED`. The second prints `lcas: 73 passed, 0 failed`.
 On Linux or macOS, run `sh llm/lcas_test.sh` from the main folder for the second (needs `luajit`).
+To chat with Nova in a Linux or macOS terminal, run `sh nova.sh` from the main folder (or `sh nova.sh nova_llm_lite`, `nova_llm_max`, or a joke version such as `nova_cat`; needs `luajit`). A blank line or `quit` exits.
 
 ### The Lua engine
 
@@ -358,4 +359,4 @@ MIT, see [LICENSE](LICENSE). The exceptions are `lua2tns.ps1` and `luna-blobs.js
 
 `lua2tns.ps1` and `luna-blobs.json` are a PowerShell port of the Lua converter in [Luna](https://github.com/ndless-nspire/Luna), which is under the Mozilla Public License 1.1.
 
-Last updated: 2026-12-10
+Last updated: 2026-12-11
