@@ -6,6 +6,8 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+## 1.2.8 - 2026-12-11
+
 - README: new "On Linux or macOS" section (install, `./nova.sh`, build and test scripts); the guide points to it.
 
 ## 1.2.7 - 2026-12-10
