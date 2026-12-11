@@ -6,6 +6,8 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+- README: new "On Linux or macOS" section (install, `./nova.sh`, build and test scripts); the guide points to it.
+
 ## 1.2.7 - 2026-12-10
 
 - Added nova.sh and llm/nova_cli.lua: chat with any Nova pack in a Linux/macOS terminal (needs luajit).

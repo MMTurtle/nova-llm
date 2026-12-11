@@ -156,7 +156,7 @@ On a PC they run in Nova's PC window, which stands in for the calculator's scree
 | LuaJIT 2.1 | Runs Nova's Lua script; it runs Lua 5.1, like the calculator | `winget install DEVCOM.LuaJIT` (step 2) |
 | This repository | Nova's files | `git clone` or **Download ZIP** (step 1) |
 
-The PC tools are Windows only. On a Mac, TI's own software can still run the `.tns` files (see the end of this section).
+The PC tools are Windows only; see [On Linux or macOS](#on-linux-or-macos) for the terminal version. On a Mac, TI's own software can still run the `.tns` files (see the end of this section).
 
 ### 1. Get the files
 
@@ -225,8 +225,36 @@ From the `llm` folder:
 .\lcas_test.ps1
 ```
 The first takes a minute or two and ends with `ALL TESTS PASSED`. The second prints `lcas: 73 passed, 0 failed`.
-On Linux or macOS, run `sh llm/lcas_test.sh` from the main folder for the second (needs `luajit`).
-To chat with Nova in a Linux or macOS terminal, run `sh nova.sh` from the main folder (or `sh nova.sh nova_llm_lite`, `nova_llm_max`, or a joke version such as `nova_cat`; needs `luajit`). A blank line or `quit` exits.
+
+### On Linux or macOS
+
+The PC window is Windows only, but you can chat with Nova in a terminal and build and test everything.
+
+Install the tools:
+```sh
+sudo apt-get install luajit python3 python3-pip mono-complete   # Debian/Ubuntu
+brew install luajit python mono                                 # macOS
+pip install pycryptodome
+```
+Mono is only needed for `bench8_all.sh`.
+
+To chat, run `./nova.sh` from the main folder, or `./nova.sh nova_llm_lite`, `nova_llm_max` or a joke version such as `nova_cat`.
+A blank line or `quit` exits. You can pipe in a question: `echo "what is 2+3" | ./nova.sh`.
+
+Build and test from the main folder (each script's first lines show its options):
+
+| Command | What it does |
+|---|---|
+| `python3 lua2tns.py in.lua out.tns` | Turns a Lua script into a `.tns` (`--check` checks every shipped `.tns`) |
+| `python3 llm/build_nova_llm.py -b tiny_s,small_s,medium,large -n nova_llm -d medium` | Builds a Nova LLM pack |
+| `python3 llm/build_nova.py` | Builds rule-based Nova |
+| `sh llm/build_jokes.sh [pirate cat ...]` | Builds the joke versions |
+| `sh llm/run_lua_tests.sh nova_llm` | Runs a pack's tests; ends with `ALL TESTS PASSED` |
+| `sh llm/run_persona_tests.sh pirate` | Runs a joke version's tests |
+| `sh llm/lcas_test.sh` | Tests the math engine |
+| `sh llm/retrieval_eval.sh` | Scores the topic matcher |
+| `sh llm/joke_check.sh` | Checks that jokes and fun facts come out intact |
+| `sh llm/bench8_all.sh` | Benchmarks every brain (needs mono) |
 
 ### The Lua engine
 

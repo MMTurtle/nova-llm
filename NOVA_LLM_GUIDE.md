@@ -44,6 +44,9 @@ The answers aren't stored anywhere in the file; the network has to produce them 
 The README's [Installing on a computer](README.md#installing-on-a-computer) has each step.
 It runs the same script as the `.tns` in a window the size of the calculator screen, enlarged.
 
+**Linux or macOS:** install LuaJIT (`apt-get install luajit` or `brew install luajit`), then run `./nova.sh` in the main folder to chat in the terminal.
+See [On Linux or macOS](README.md#on-linux-or-macos).
+
 - **Keys:** type and press **Enter**. **Esc** stops Nova or clears the chat, the **up** and **down** arrows scroll, and **Tab** picks a suggestion.
   Clicking works like the touchpad, **Ctrl+V** pastes, and **Ctrl+C** copies Nova's last answer.
 - **Menus:** the menu bar holds the calculator's menu key options (Model, Effort, Creativity, Chat).
