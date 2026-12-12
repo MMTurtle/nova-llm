@@ -9,6 +9,10 @@ Type `version` in any of the apps to see which one you have.
 
 | Version | Date | Highlights |
 |---|---|---|
+| [v1.3.0](v1.3.0/) | 2026-12-12 | TinyLM is now TinyNova, and it's smarter |
+| [v1.2.8](v1.2.8/) | 2026-12-11 | README: new "On Linux or macOS" section (install, `./nova.sh`, build and test scripts); the guide points... |
+| [v1.2.7](v1.2.7/) | 2026-12-10 | Added nova.sh and llm/nova_cli.lua: chat with any Nova pack in a Linux/macOS terminal (needs luajit). |
+| [v1.2.6](v1.2.6/) | 2026-12-09 | Added llm/bench8_all.sh, the Linux/macOS version of bench8_all.ps1. |
 | [v1.2.5](v1.2.5/) | 2026-12-09 | Fixed: Nova LLM pausing on the loading screen right after it opens (#1). |
 | [v1.2.4](v1.2.4/) | 2026-12-09 | Fixed: Nova LLM stuck on the loading screen on a real calculator (#1). |
 | [v1.2.3](v1.2.3/) | 2026-12-07 | LLM builds skip rule-based-only topics (`llm/kb_only_topics.txt`); added `llm/build_jokes.sh`. |
