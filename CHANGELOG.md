@@ -6,6 +6,8 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+## 1.3.1 - 2026-12-12
+
 - Added `llm/make_persona_data.sh` and `llm/train_personas.sh`, Linux/macOS versions of the persona data and training scripts.
 
 ## 1.3.0 - 2026-12-12
