@@ -254,6 +254,7 @@ Build and test from the main folder (each script's first lines show its options)
 | `sh llm/lcas_test.sh` | Tests the math engine |
 | `sh llm/retrieval_eval.sh` | Scores the topic matcher |
 | `sh llm/joke_check.sh` | Checks that jokes and fun facts come out intact |
+| `python3 llm/preview.py [--pack nova_llm] [--out DIR]` | Draws the screen to PNG files (needs Pillow); `python3 llm/preview_test.py` tests it |
 | `sh llm/bench8_all.sh` | Benchmarks every brain (needs mono) |
 | `sh llm/make_persona_data.sh [pirate cat ...]` | Writes the joke versions' training data |
 | `sh llm/train_personas.sh [--dry-run] [pirate ...]` | Trains the joke versions' brains (needs mono) |
@@ -390,4 +391,4 @@ MIT, see [LICENSE](LICENSE). The exceptions are `lua2tns.ps1` and `luna-blobs.js
 
 `lua2tns.ps1` and `luna-blobs.json` are a PowerShell port of the Lua converter in [Luna](https://github.com/ndless-nspire/Luna), which is under the Mozilla Public License 1.1.
 
-Last updated: 2026-12-13
+Last updated: 2026-12-14
