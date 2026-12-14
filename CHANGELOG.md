@@ -6,6 +6,8 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+## 1.3.3 - 2026-12-14
+
 - README: `train_v2.sh` trains the Nova 2 brains from scratch, not from the Nova 1 brains.
 
 ## 1.3.2 - 2026-12-13
