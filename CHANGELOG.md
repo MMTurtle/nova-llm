@@ -6,6 +6,8 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+- README: `train_v2.sh` trains the Nova 2 brains from scratch, not from the Nova 1 brains.
+
 ## 1.3.2 - 2026-12-13
 
 - Added `llm/preview.py` (and `preview_test.py`), a Linux/macOS version of `preview.ps1` that draws the screen to PNGs with Pillow.

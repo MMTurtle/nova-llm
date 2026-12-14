@@ -342,7 +342,7 @@ cd llm
   ```sh
   mcs -optimize+ -unsafe -out:llm/gru.exe llm/gru.cs
   python3 llm/make_data3.py          # Nova 2's data: data3.tsv, data3_short.tsv, and the new topics in nova_kb.lua
-  sh llm/train_v2.sh                 # trains the Nova 2 brains, starting from the Nova 1 brains
+  sh llm/train_v2.sh                 # trains the Nova 2 brains from scratch on data3
   python3 llm/build_nova_llm.py -b tiny_s_v2,small_s_v2,medium_v2,large_v2 -n nova_llm -d medium_v2
   python3 llm/build_nova.py          # rule-based Nova
   sh llm/build_jokes.sh              # every joke version (jokes/)
