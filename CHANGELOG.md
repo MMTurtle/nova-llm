@@ -6,6 +6,8 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+- Fixed the build commands in the README and in build_nova_llm.py/.ps1: the Standard, Lite and Max packs use Nova 2 brains, and the old examples built Nova 1 packs (or used brain names that don't exist).
+
 ## 1.3.3 - 2026-12-14
 
 - README: `train_v2.sh` trains the Nova 2 brains from scratch, not from the Nova 1 brains.

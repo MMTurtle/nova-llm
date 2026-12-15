@@ -1,5 +1,5 @@
 # Builds a Nova LLM pack (.lua + .tns) containing one or more trained brains.
-# Usage: .\build_nova_llm.ps1 -Brains tiny,small,medium,large -Name nova_llm -Default medium
+# Usage: .\build_nova_llm.ps1 -Brains tiny_s,small_s,medium,large -Name nova_llm -Default medium
 #        .\build_nova_llm.ps1 -Brains pirate -Name nova_pirate -Persona pirate -OutDir jokes
 # -Persona builds in a joke personality from llm\personas (its name, colors and voice); its brain is
 # trained by train_personas.ps1. -OutDir is a folder under the repository root for the .lua and .tns.

@@ -246,7 +246,7 @@ Build and test from the main folder (each script's first lines show its options)
 | Command | What it does |
 |---|---|
 | `python3 lua2tns.py in.lua out.tns` | Turns a Lua script into a `.tns` (`--check` checks every shipped `.tns`) |
-| `python3 llm/build_nova_llm.py -b tiny_s,small_s,medium,large -n nova_llm -d medium` | Builds a Nova LLM pack |
+| `python3 llm/build_nova_llm.py -b tiny_s_v2,small_s_v2,medium_v2,large_v2 -n nova_llm -d medium_v2` | Builds a Nova LLM pack (this is the Standard pack) |
 | `python3 llm/build_nova.py` | Builds rule-based Nova |
 | `sh llm/build_jokes.sh [pirate cat ...]` | Builds the joke versions |
 | `sh llm/run_lua_tests.sh nova_llm` | Runs a pack's tests; ends with `ALL TESTS PASSED` |
@@ -317,6 +317,7 @@ cd llm
 
 - **`build_tools.ps1`** compiles `gru.exe` (the trainer), `luarun.exe` (runs the script on a PC for tests) and `nova_pc.exe` (the PC window).
 - **`build_nova_llm.ps1`** packs the trained brains into a `.lua` file and converts it to a `.tns`.
+  It only knows Nova 1 brains, so the commands above build Nova 1 packs. The released Standard, Lite and Max packs have Nova 2 brains and are built with `llm/build_nova_llm.py` (see below).
   `-Persona` builds in a joke personality from `llm/personas`, and `-OutDir` picks the output folder.
 - **Retraining:**
   - `train_short.ps1` trains the Tiny and Small brains on the first sentence of each answer (`data_short.tsv`).
@@ -391,4 +392,4 @@ MIT, see [LICENSE](LICENSE). The exceptions are `lua2tns.ps1` and `luna-blobs.js
 
 `lua2tns.ps1` and `luna-blobs.json` are a PowerShell port of the Lua converter in [Luna](https://github.com/ndless-nspire/Luna), which is under the Mozilla Public License 1.1.
 
-Last updated: 2026-12-14
+Last updated: 2026-12-16

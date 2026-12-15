@@ -4,7 +4,9 @@ A Python port of build_nova_llm.ps1 that runs on any computer with Python, plus
 model generations ("Nova 1", "Nova 2", ...).
 
 Usage (from the main folder):
-  python3 llm/build_nova_llm.py -b tiny_s,small_s,medium,large -n nova_llm -d medium
+  python3 llm/build_nova_llm.py -b tiny_s_v2,small_s_v2,medium_v2,large_v2 -n nova_llm -d medium_v2
+  python3 llm/build_nova_llm.py -b tiny_s_v2,small_s_v2 -n nova_llm_lite -d tiny_s_v2
+  python3 llm/build_nova_llm.py -b tiny_s,small_s,medium,large,xl,xxl,tiny_s_v2,small_s_v2,medium_v2,large_v2 -n nova_llm_max -d medium_v2
   python3 llm/build_nova_llm.py -b pirate -n nova_pirate -p pirate -o jokes
 
 A brain id ending in _v2 (brain_medium_v2.bin) is a Nova 2 brain, trained on
