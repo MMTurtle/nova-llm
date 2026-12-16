@@ -1,6 +1,6 @@
 -- Helpers for Nova's joke personalities (llm/personas/*.lua).
 -- A persona's voice() rewrites Nova's lowercase notes in its own style. The same function makes the
--- persona's training data on the PC (make_persona_data.lua) and restyles Nova's fixed replies on the
+-- persona's training data on the PC (not published) and restyles Nova's fixed replies on the
 -- calculator (math results, lookups, poems), so the network and the rest of the app sound alike.
 -- Everything here is deterministic: the same text always comes out the same way.
 VL = {}
