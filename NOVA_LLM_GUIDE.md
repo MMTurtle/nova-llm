@@ -116,7 +116,6 @@ Nova's brains come in versions, like ChatGPT's models:
 
 - **Nova 1** (Tiny, Small, Medium, Large, XL, XXL) learned 213 topics.
 - **Nova 2** (Tiny, Small, Medium, Large) learned the same topics plus 34 new ones: 19 school topics, like friction, the heart, earthquakes, Napoleon and metaphors, and 15 kinds of small talk, like "how old are you", "I failed a test" and "can we be friends".
-  [WORDBANK.md](WORDBANK.md) marks the new topics.
 - **Which pack has which:** Standard and Lite have Nova 2. Max has both, so you can compare them: ask Nova 1 Medium "who was napoleon" and it says it doesn't know, while Nova 2 Medium answers.
 - **Switching:** pick a brain in the **Model** menu, or type `model nova 1 medium`. `model medium` picks the newest Medium.
   A brain only answers the topics its version learned.

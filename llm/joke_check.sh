@@ -6,6 +6,10 @@
 R=$(cd "$(dirname "$0")/.." && pwd)
 PACK=${1:-nova_llm}; PACK=${PACK%.lua}; N=${2:-40}; BR=${3:-1, 2, 3, 4}
 V=false; [ "${4:-0}" = 1 ] && V=true
+# the training data is not published: without it, skip (the owner runs this with the private data)
+for f in "$R/llm/data2.tsv" "$R/llm/data_short.tsv"; do
+  [ -f "$f" ] || { echo "training data not present, skipping ($f missing)"; exit 0; }
+done
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 # test-only hook: exposes a few of the script's locals to the driver (not in the shipped file)
 { cat "$R/$PACK.lua"; printf '\n__NOVA = { history = function() return history end, brain = function() return brain end, loadBrain = loadBrain, startGen = startGen }\n'; } > "$T/pack.lua"

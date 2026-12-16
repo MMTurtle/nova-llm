@@ -2,7 +2,7 @@
 # Usage: .\build_nova_llm.ps1 -Brains tiny_s,small_s,medium,large -Name nova_llm -Default medium
 #        .\build_nova_llm.ps1 -Brains pirate -Name nova_pirate -Persona pirate -OutDir jokes
 # -Persona builds in a joke personality from llm\personas (its name, colors and voice); its brain is
-# trained by train_personas.ps1. -OutDir is a folder under the repository root for the .lua and .tns.
+# trained on the private training data (not published). -OutDir is a folder under the repository root for the .lua and .tns.
 param([Parameter(Mandatory)][string[]]$Brains, [Parameter(Mandatory)][string]$Name, [string]$Default,
       [string]$Persona, [string]$OutDir)
 $ErrorActionPreference = 'Stop'
@@ -15,6 +15,8 @@ $display = @{ tiny = 'Tiny'; small = 'Small'; tiny_s = 'Tiny'; small_s = 'Small'
 # persona brains are Small brains (128 hidden units) fine-tuned on the persona's short answers
 foreach ($b in $Brains) { if (-not $display.ContainsKey($b) -and (Test-Path "$here\personas\$b.lua")) { $display[$b] = 'Small' } }
 $ci = [Globalization.CultureInfo]::InvariantCulture
+# facts the build needs from the (unpublished) training data: HASMORE topics and epoch counts
+$meta = [IO.File]::ReadAllText("$here\build_meta.json") | ConvertFrom-Json
 
 # ---- brains ----
 $entries = @(); $vocabLine = $null
@@ -39,7 +41,7 @@ foreach ($b in $Brains) {
   if (-not $j.bc) { throw "$bench has no self-check result" }
   $acc = (@($j.b1[0], $j.b1[1], $j.b2[0], $j.b2[1], $j.b4[0], $j.b4[1], $j.bc[0], $j.bc[1]) | ForEach-Object { ([double]$_).ToString('0.0', $ci) }) -join ','
   $epochs = 0
-  if (Test-Path "$here\train_$b.log") { $epochs = @(Select-String -Path "$here\train_$b.log" -Pattern '^epoch ').Count }
+  if ($meta.epochs.PSObject.Properties[$b]) { $epochs = [int]$meta.epochs.$b }
   $short = if ($b.EndsWith('_s') -or (Test-Path "$here\personas\$b.lua")) { 'true' } else { 'false' }
   # scales: 6 per line so no source line gets huge
   $ssLines = (($ss -split ',') | ForEach-Object -Begin { $k = 0 } -Process { $k++; if ($k % 6 -eq 0) { "$_,`n     " } else { "$_," } }) -join ''
@@ -51,7 +53,8 @@ if ($defIdx -lt 1) { throw "default brain $Default not in pack" }
 $brainsLua = "local DEFAULT_BRAIN = $defIdx`nlocal BRAINS = {`n" + ($entries -join "`n") + "`n}`n"
 
 # ---- which topics have a 'tell me more' answer ----
-$more = Get-Content "$here\data2.tsv" | ForEach-Object { ($_ -split "`t")[0] } | Where-Object { $_.EndsWith(' +') } | ForEach-Object { $_.Substring(0, $_.Length - 2) }
+# (from build_meta.json; the training data itself is not published)
+$more = $meta.hasmore_gen1
 $hasMore = "local HASMORE = {`n" + (($more | ForEach-Object { "  [""$_""] = true," }) -join "`n") + "`n}`n"
 
 # ---- questions-only topic index (the answers are NOT shipped; the networks write them) ----

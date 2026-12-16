@@ -3,8 +3,6 @@
 # written while training, benchmarking and building
 *.done
 *.log
-# training logs of the brains in the packs and joke versions
-!llm/train_*.log
 llm/net8_*.lua
 llm/bench_*.json
 __pycache__/

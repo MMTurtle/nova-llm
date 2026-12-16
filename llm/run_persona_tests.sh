@@ -7,6 +7,8 @@ if [ -z "$P" ] || [ ! -f "$R/jokes/nova_$P.lua" ]; then
   echo "usage: sh llm/run_persona_tests.sh <persona> [stride]   personas: $(ls "$R"/jokes/*.lua | sed 's|.*/nova_||; s|\.lua$||' | tr '\n' ' ')"
   exit 2
 fi
+# the training data is not published: without it, skip (the owner runs this with the private data)
+[ -f "$R/llm/data_short_$P.tsv" ] || { echo "training data not present, skipping (llm/data_short_$P.tsv missing)"; exit 0; }
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 { cat "$R/jokes/nova_$P.lua"; printf '\n__NOVA = { history = function() return history end, ready = function() return netReady end, brain = function() return brain end, BRAINS = BRAINS, loadBrain = loadBrain, startGen = startGen }\n'; } > "$T/pack_test.lua"
 cat > "$T/cfg.lua" <<CFG

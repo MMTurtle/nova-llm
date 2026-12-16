@@ -249,15 +249,15 @@ Build and test from the main folder (each script's first lines show its options)
 | `python3 llm/build_nova_llm.py -b tiny_s_v2,small_s_v2,medium_v2,large_v2 -n nova_llm -d medium_v2` | Builds a Nova LLM pack (this is the Standard pack) |
 | `python3 llm/build_nova.py` | Builds rule-based Nova |
 | `sh llm/build_jokes.sh [pirate cat ...]` | Builds the joke versions |
-| `sh llm/run_lua_tests.sh nova_llm` | Runs a pack's tests; ends with `ALL TESTS PASSED` |
-| `sh llm/run_persona_tests.sh pirate` | Runs a joke version's tests |
+| `sh llm/run_lua_tests.sh nova_llm` | Runs a pack's tests; ends with `ALL TESTS PASSED` (needs the training data, so it skips without it) |
+| `sh llm/run_persona_tests.sh pirate` | Runs a joke version's tests (skips without the training data) |
 | `sh llm/lcas_test.sh` | Tests the math engine |
 | `sh llm/retrieval_eval.sh` | Scores the topic matcher |
-| `sh llm/joke_check.sh` | Checks that jokes and fun facts come out intact |
+| `sh llm/joke_check.sh` | Checks that jokes and fun facts come out intact (skips without the training data) |
 | `python3 llm/preview.py [--pack nova_llm] [--out DIR]` | Draws the screen to PNG files (needs Pillow); `python3 llm/preview_test.py` tests it |
-| `sh llm/bench8_all.sh` | Benchmarks every brain (needs mono) |
-| `sh llm/make_persona_data.sh [pirate cat ...]` | Writes the joke versions' training data |
-| `sh llm/train_personas.sh [--dry-run] [pirate ...]` | Trains the joke versions' brains (needs mono) |
+| `sh llm/bench8_all.sh` | Benchmarks every brain (needs mono and the training data) |
+
+The training data and the training scripts are not published. The builds don't need them: the few facts they take from the data (which topics have a "tell me more" answer, Nova 2's new topics, each brain's epoch count) are in `llm/build_meta.json`, which `python3 llm/make_build_meta.py` writes when the data is present. The tests that need the data say `training data not present, skipping`.
 
 ### The Lua engine
 
@@ -319,43 +319,31 @@ cd llm
 - **`build_nova_llm.ps1`** packs the trained brains into a `.lua` file and converts it to a `.tns`.
   It only knows Nova 1 brains, so the commands above build Nova 1 packs. The released Standard, Lite and Max packs have Nova 2 brains and are built with `llm/build_nova_llm.py` (see below).
   `-Persona` builds in a joke personality from `llm/personas`, and `-OutDir` picks the output folder.
-- **Retraining:**
-  - `train_short.ps1` trains the Tiny and Small brains on the first sentence of each answer (`data_short.tsv`).
-  - `train_all.ps1` trains the bigger brains on the full answers (`data2.tsv`).
-  - Then `bench8_all.ps1` measures each brain with 8-bit weights. The build reads those scores from `bench8_*.json`.
-- **A new joke version:**
-  1. Add a persona file to `llm/personas`, like `pirate.lua`.
-     It has the name, colors, voice rules, jokes and greetings.
-  2. Run `make_persona_data.ps1` to rewrite Nova's notes in that voice (`data_short_<name>.tsv`).
-  3. Run `train_personas.ps1`, which fine-tunes the Small brain on them and benchmarks it.
-     If the brain still misses answers, train it again starting from itself at a lower learning rate,
-     like `gru.exe train2 data_short_<name>.tsv brain_<name>.bin 128 180 0.002 brain_<name>.bin`.
-     Several joke brains got a second or third round; it's logged at the end of `train_<name>.log`.
-  4. Build with `-Persona`, or build every joke version with `build_jokes.ps1`.
-  5. Test with `run_persona_tests.ps1 -Persona <name>`. `jokes_preview.ps1` redraws `jokes_preview.png`.
+- **Training:** the brains were trained on a PC with `gru.exe` on Nova's notes. The training data and training scripts are not published; `bench8_all.ps1` (which needs the data) measured each brain with 8-bit weights, and the build reads those scores from `bench8_*.json`.
+- **Joke versions:** each has a persona file in `llm/personas`, like `pirate.lua` (name, colors, voice rules, jokes and greetings), and a Small brain fine-tuned on Nova's notes rewritten in that voice.
+  Build with `-Persona`, or build every joke version with `build_jokes.ps1`.
+  Test with `run_persona_tests.ps1 -Persona <name>` (needs the training data). `jokes_preview.ps1` redraws `jokes_preview.png`.
 - **Other checks:**
   - `lcas_test.ps1` tests the built-in math engine.
   - `preview.ps1` draws the screen to PNG files.
-  - `joke_check.ps1` checks that jokes and facts come out intact.
+  - `joke_check.ps1` checks that jokes and facts come out intact (needs the training data).
   - `retrieval_eval.ps1` scores the question matcher.
 - **On Linux or macOS (or Windows with Python):** Python versions of the main tools need Python 3, `pip install pycryptodome`, Mono (`mcs` and `mono`) for the trainer and LuaJIT for the tests.
   From the main folder:
   ```sh
   mcs -optimize+ -unsafe -out:llm/gru.exe llm/gru.cs
-  python3 llm/make_data3.py          # Nova 2's data: data3.tsv, data3_short.tsv, and the new topics in nova_kb.lua
-  sh llm/train_v2.sh                 # trains the Nova 2 brains from scratch on data3
   python3 llm/build_nova_llm.py -b tiny_s_v2,small_s_v2,medium_v2,large_v2 -n nova_llm -d medium_v2
   python3 llm/build_nova.py          # rule-based Nova
   sh llm/build_jokes.sh              # every joke version (jokes/)
-  sh llm/run_lua_tests.sh nova_llm
+  sh llm/run_lua_tests.sh nova_llm   # skips without the training data
   sh llm/lcas_test.sh                # tests the built-in math engine
   sh llm/lowmem_test.sh              # checks a pack never freezes when memory runs out (needs liblua5.1-0-dev)
   sh llm/tinynova_test.sh            # tests TinyNova's answers, arithmetic and startup
   sh llm/joke_check.sh               # checks that jokes and facts come out intact
   sh llm/retrieval_eval.sh llm/retrieval_heldout.txt   # scores the question matcher
-  sh llm/bench8_all.sh              # benchmarks the brains in 8-bit format (needs mono)
+  sh llm/bench8_all.sh              # benchmarks the brains in 8-bit format (needs mono and the training data)
   ```
-  New Nova 2 topics go in `llm/nova2_topics.tsv`; topics for rule-based Nova only go in `llm/kb_only_topics.txt`. `python3 llm/make_wordbank.py` updates `WORDBANK.md`.
+  New Nova 2 topics go in `llm/nova2_topics.tsv`; topics for rule-based Nova only go in `llm/kb_only_topics.txt`.
 - **A new version:** write what changed under `## Unreleased` in `CHANGELOG.md`, then run `python3 release.py patch` (fixes), `minor` (new features) or `major` (big changes).
   It sets the number in `VERSION` and every app, rebuilds every `.tns`, and dates the changelog.
   Commit and push to `main`: GitHub then publishes the release (like `v1.0.1`) with the changelog notes and every `.tns` file attached (`.github/workflows/publish.yml`).
@@ -377,11 +365,10 @@ cd llm
 | `llm/personas/` | The joke personalities: voice rules, jokes, greetings and colors. |
 | `llm/gru.cs` | Trains, benchmarks and exports the GRU networks. |
 | `llm/luaengine.cs` | Finds the Lua engine (LuaJIT, or Garry's Mod's) for the PC window and the tests. |
-| `llm/brain_*.bin` | The trained brains in the packs, with their scores (`bench8_*.json`) and training logs (`train_*.log`). |
-| `WORDBANK.md` | The word bank: every topic Nova was trained on, with its question wordings, answers and follow-ups, plus the synonym and stop-word lists. |
-| `llm/data2.tsv`, `llm/data_short.tsv` | Training data: Nova's notes, with question wordings. `data_short_<name>.tsv` is a joke version's. Readable copy: `WORDBANK.md`. |
-| `llm/nova2_topics.tsv`, `llm/data3.tsv`, `llm/data3_short.tsv` | Nova 2: its new topics, and its training data (Nova 1's plus the new topics), made by `make_data3.py`. |
-| `llm/*.py`, `llm/*.sh` | Python and shell versions of the build, training and test tools, for Linux and macOS. |
+| `llm/brain_*.bin` | The trained brains in the packs, with their scores (`bench8_*.json`). |
+| `llm/build_meta.json` | What the builds need from the training data (not published): "tell me more" topics, Nova 2's new topics and epoch counts. Written by `llm/make_build_meta.py`. |
+| `llm/nova2_topics.tsv` | Nova 2's new topics. |
+| `llm/*.py`, `llm/*.sh` | Python and shell versions of the build and test tools, for Linux and macOS. |
 | `llm/*_test.lua`, `llm/ti_stub.lua` | Tests, and stand-ins for the TI-Nspire Lua API so the script runs on a PC. |
 
 ## License

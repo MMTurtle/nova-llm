@@ -6,6 +6,10 @@
 R=$(cd "$(dirname "$0")/.." && pwd)
 PACK=${1:-nova_llm}; PACK=${PACK%.lua}; ST=${2:-4}
 FULL=${3:-$R/llm/data2.tsv}; SHORT=${4:-$R/llm/data_short.tsv}
+# the training data is not published: without it, skip (the owner runs this with the private data)
+for f in "$FULL" "$SHORT" "$R/llm/data3.tsv" "$R/llm/data3_short.tsv"; do
+  [ -f "$f" ] || { echo "training data not present, skipping ($f missing)"; exit 0; }
+done
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 DEF=$(grep -m1 -o 'local DEFAULT_BRAIN = [0-9]*' "$R/$PACK.lua" | grep -o '[0-9]*$')
 # test-only hook: exposes a few of the script's locals to the driver (not in the shipped file)

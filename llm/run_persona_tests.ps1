@@ -4,6 +4,8 @@ param([Parameter(Mandatory)][string]$Persona, [int]$Stride = 3,
       [string]$LuaDir = 'auto')
 $ErrorActionPreference = 'Stop'
 $here = $PSScriptRoot; $root = Split-Path $here -Parent
+# the training data is not published: without it, skip (the owner runs this with the private data)
+foreach ($f in @("$here\data_short_$Persona.tsv")) { if (-not (Test-Path $f)) { "training data not present, skipping ($f missing)"; exit 0 } }
 $tmp = Join-Path $env:TEMP 'nova_persona_test'; New-Item -ItemType Directory -Force $tmp | Out-Null
 $src = [IO.File]::ReadAllText("$root\jokes\nova_$Persona.lua")
 $hook = "`n__NOVA = { history = function() return history end, ready = function() return netReady end, brain = function() return brain end, BRAINS = BRAINS, loadBrain = loadBrain, startGen = startGen }`n"

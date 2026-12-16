@@ -5,6 +5,8 @@ param([string]$Pack = 'nova_llm', [int]$Stride = 4, [switch]$Verbose, [switch]$N
       [string]$TmpDir = (Join-Path $env:TEMP 'nova_lua_test'))
 $ErrorActionPreference = 'Stop'
 $here = $PSScriptRoot; $root = Split-Path $here -Parent
+# the training data is not published: without it, skip (the owner runs this with the private data)
+foreach ($f in @("$here\data2.tsv", "$here\data_short.tsv")) { if (-not (Test-Path $f)) { "training data not present, skipping ($f missing)"; exit 0 } }
 $tmp = $TmpDir; New-Item -ItemType Directory -Force $tmp | Out-Null
 $src = [IO.File]::ReadAllText("$root\$Pack.lua")
 $default = [regex]::Match($src, 'local DEFAULT_BRAIN = (\d+)').Groups[1].Value

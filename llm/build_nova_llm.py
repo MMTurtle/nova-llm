@@ -12,7 +12,9 @@ Usage (from the main folder):
 A brain id ending in _v2 (brain_medium_v2.bin) is a Nova 2 brain, trained on
 data3.tsv; other ids are Nova 1, trained on data2.tsv. Topics that only Nova 2
 learned (llm/nova2_topics.tsv) are in a pack's topic index only if the pack has a
-Nova 2 brain, and Nova 1 brains never pick them.
+Nova 2 brain, and Nova 1 brains never pick them. The training data is not published:
+the few facts the build needs from it (HASMORE topics, Nova 2 topics, epoch counts)
+are in llm/build_meta.json.
 Needs: gru.exe (from build_tools.ps1, or: mcs -optimize+ -unsafe -out:llm/gru.exe
 llm/gru.cs; run with mono off Windows) and pip install pycryptodome.
 """
@@ -20,6 +22,7 @@ import argparse, json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+META = json.loads(open(os.path.join(HERE, 'build_meta.json'), encoding='utf-8').read())
 DISPLAY = {'tiny': 'Tiny', 'small': 'Small', 'tiny_s': 'Tiny', 'small_s': 'Small', 'medium': 'Medium',
            'large': 'Large', 'xl': 'XL', 'xxl': 'XXL'}
 
@@ -73,10 +76,7 @@ def brain_entry(bid, gru, persona_names, many_gens):
         sys.exit(bench + ' has no self-check result')
     acc = ','.join('%.1f' % float(x) for x in (j['b1'][0], j['b1'][1], j['b2'][0], j['b2'][1],
                                                j['b4'][0], j['b4'][1], j['bc'][0], j['bc'][1]))
-    log = os.path.join(HERE, 'train_%s.log' % bid)
-    epochs = 0
-    if os.path.exists(log):
-        epochs = sum(1 for line in read(log).split('\n') if line.startswith('epoch '))
+    epochs = META['epochs'].get(bid, 0)
     short = 'true' if base.endswith('_s') or persona else 'false'
     ss_lines = ''.join(v + (',\n     ' if k % 6 == 0 else ',') for k, v in enumerate(ss.split(','), 1))
     name = 'Small' if persona else DISPLAY[base]
@@ -86,10 +86,6 @@ def brain_entry(bid, gru, persona_names, many_gens):
     return ('  { name = "%s",%s h = %s, epochs = %d, short = %s, sizes = {%s}, acc = {%s},\n'
             '    vocab = {%s},\n    bs = {%s},\n    ss = {%s},\n    w = [==[%s]==],\n    b = [==[%s]==] },'
             % (name, gen_field, h, epochs, short, sizes, acc, voc, bscales, ss_lines, w, bw)), name, gen
-
-
-def tsv_keys(path):
-    return [line.split('\t')[0] for line in read(path).split('\n') if line.strip()]
 
 
 def section_start(src, title):
@@ -196,15 +192,9 @@ def main():
     brains_lua = 'local DEFAULT_BRAIN = %d\nlocal BRAINS = {\n%s\n}\n' % (brains.index(default) + 1, '\n'.join(entries))
 
     # topics by generation: Nova 2 learned data3.tsv, which is data2.tsv plus its new topics
-    data = [os.path.join(HERE, 'data2.tsv')]
-    new_topics = []
-    if max(gens) >= 2:
-        data.append(os.path.join(HERE, 'data3.tsv'))
-        old = set(tsv_keys(data[0]))
-        new_topics = [k for k in dict.fromkeys(tsv_keys(data[1])) if k not in old and not k.endswith(' +')]
-    more = []
-    for d in data:
-        more += [k[:-2] for k in tsv_keys(d) if k.endswith(' +') and k[:-2] not in more]
+    # (from llm/build_meta.json; the training data itself is not published)
+    more = META['hasmore_gen2'] if max(gens) >= 2 else META['hasmore_gen1']
+    new_topics = META['topic_gen2'] if max(gens) >= 2 else []
     has_more = 'local HASMORE = {\n' + '\n'.join('  ["%s"] = true,' % k for k in more) + '\n}\n'
     topic_gen = 'local TOPIC_GEN = {\n' + ''.join('  ["%s"] = 2,\n' % k for k in new_topics) + '}\n'
 
