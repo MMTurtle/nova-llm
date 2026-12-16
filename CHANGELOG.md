@@ -6,7 +6,10 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+## 1.3.6 - 2026-12-16
+
 - The joke versions' code comment no longer points to make_persona_data.lua, which is not published.
+
 ## 1.3.5 - 2026-12-16
 
 - The training data and training scripts are no longer published; the apps and brains are unchanged.
