@@ -6,6 +6,8 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+## 1.3.5 - 2026-12-16
+
 - The training data and training scripts are no longer published; the apps and brains are unchanged.
 
 ## 1.3.4 - 2026-12-15
