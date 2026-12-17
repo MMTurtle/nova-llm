@@ -178,7 +178,15 @@ local function expect(text, patterns, what)
   check(ok, what .. " (got: " .. got:sub(1, 70) .. ")")
 end
 local IDK = { "not sure", "outside what i learned", "i don't know" }   -- Nova picks one at random
-if PC.id then IDK[#IDK + 1] = "notes" IDK[#IDK + 1] = "no idea" end   -- joke packs say it in character
+-- joke packs say it in character: accept the start of any of the pack's own "none" replies
+local function addNone(t, depth)
+  for k, v in pairs(t) do
+    if k == "none" and type(v) == "table" then
+      for _, line in ipairs(v) do if type(line) == "string" then IDK[#IDK + 1] = line:lower():sub(1, 20) end end
+    elseif type(v) == "table" and depth < 3 then addNone(v, depth + 1) end
+  end
+end
+addNone(PC, 0)
 expect("who was rosa parks", "civil rights", "rosa parks -> civil rights")
 expect("asdkjh qwe", IDK, "gibberish -> don't know, not the last topic")
 expect("tell me about quokkas", IDK, "unknown question -> don't know")
