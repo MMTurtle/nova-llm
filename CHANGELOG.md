@@ -6,6 +6,8 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+- `llm/run_lua_tests.sh` and `.ps1` now run every check that does not need the private training data (loading, every brain, fixed questions, chat, UI) instead of skipping.
+
 ## 1.3.6 - 2026-12-16
 
 - The joke versions' code comment no longer points to make_persona_data.lua, which is not published.

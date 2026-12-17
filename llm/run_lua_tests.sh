@@ -6,9 +6,10 @@
 R=$(cd "$(dirname "$0")/.." && pwd)
 PACK=${1:-nova_llm}; PACK=${PACK%.lua}; ST=${2:-4}
 FULL=${3:-$R/llm/data2.tsv}; SHORT=${4:-$R/llm/data_short.tsv}
-# the training data is not published: without it, skip (the owner runs this with the private data)
+# the training data is not published: without it, only the checks against training answers are skipped
+NODATA=false
 for f in "$FULL" "$SHORT" "$R/llm/data3.tsv" "$R/llm/data3_short.tsv"; do
-  [ -f "$f" ] || { echo "training data not present, skipping ($f missing)"; exit 0; }
+  [ -f "$f" ] || { echo "training data not present ($f missing): skipping the checks against training answers"; NODATA=true; break; }
 done
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 DEF=$(grep -m1 -o 'local DEFAULT_BRAIN = [0-9]*' "$R/$PACK.lua" | grep -o '[0-9]*$')
@@ -17,7 +18,7 @@ DEF=$(grep -m1 -o 'local DEFAULT_BRAIN = [0-9]*' "$R/$PACK.lua" | grep -o '[0-9]
 cat > "$T/cfg.lua" <<CFG
 __print = function(s) io.write(s, "\n") io.flush() end
 __readfile = function(p) local f = assert(io.open(p, "rb")) local s = f:read("*a") f:close() return s end
-CFG = { full = [[$FULL]], short = [[$SHORT]], full2 = [[$R/llm/data3.tsv]], short2 = [[$R/llm/data3_short.tsv]], heldout = [[$R/llm/retrieval_heldout.txt]], lm = false, stride = $ST, verbose = false, default = $DEF }
+CFG = { full = [[$FULL]], short = [[$SHORT]], full2 = [[$R/llm/data3.tsv]], short2 = [[$R/llm/data3_short.tsv]], heldout = [[$R/llm/retrieval_heldout.txt]], lm = false, stride = $ST, verbose = false, default = $DEF, nodata = $NODATA }
 CFG
 printf 'for _, f in ipairs({...}) do dofile(f) end\n' > "$T/run.lua"
 cd "$R" && luajit "$T/run.lua" "$R/llm/ti_stub.lua" "$T/cfg.lua" "$T/pack_test.lua" "$R/llm/nova_test.lua"

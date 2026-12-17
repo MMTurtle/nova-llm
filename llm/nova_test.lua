@@ -28,7 +28,8 @@ print("timer-stop test: loading resumes after the calculator stops the timer")
 INVALID = true
 PUMP(5)
 check(DRAWN_AT["tell me a joke"] ~= nil, "suggestion chips not drawn under the greeting")
-check(DRAWN_AT["Ask Nova anything..."] ~= nil, "input placeholder not drawn")
+local PC = PERSONA or {}   -- a joke pack (persona) has its own placeholder and chips
+check(DRAWN_AT[PC.placeholder or "Ask Nova anything..."] ~= nil, "input placeholder not drawn")
 local chip = DRAWN_AT["tell me a joke"]
 if chip then
   on.mouseDown(chip.x + 3, chip.y + 3)
@@ -38,8 +39,10 @@ if chip then
   print("  clicked chip 'tell me a joke' -> " .. last():sub(1, 80))
 end
 -- jokes and facts must come out intact (sampled for variety, but never garbled)
-local known = {}
-for _, path in ipairs({ CFG.full, CFG.short }) do
+-- without the training data (not published) a reply only has to be non-empty and not an error
+local function sane(s) return s ~= "" and not s:find("^Error") and not s:find("^Nova error") end
+local known = setmetatable({}, CFG.nodata and { __index = function(_, s) return sane(s) or nil end } or nil)
+for _, path in ipairs(CFG.nodata and {} or { CFG.full, CFG.short }) do
   for line in __readfile(path):gmatch("[^\n]+") do
     local k, _, a = line:match("^([^\t]*)\t([^\t]*)\t([^\t\r]*)")
     if k == "joke" or k == "fact" then known[a:lower()] = true end
@@ -59,7 +62,12 @@ on.tabKey()
 on.tabKey()
 on.enterKey()
 idle("tab suggestion")
-check(last() == "Gravity is the attraction between masses.", "tab, tab, enter did not ask 'gravity in one sentence' (got: " .. last():sub(1, 60) .. ")")
+if PC.chips then
+  local h = N.history()
+  check(h[#h - 1] and h[#h - 1].text == PC.chips[2] and sane(last()), "tab, tab, enter did not ask '" .. PC.chips[2] .. "'")
+else
+  check(last() == "Gravity is the attraction between masses.", "tab, tab, enter did not ask 'gravity in one sentence' (got: " .. last():sub(1, 60) .. ")")
+end
 print("  tab, tab, enter -> " .. last())
 for ch in ("abc"):gmatch(".") do on.charIn(ch) end
 on.tabKey()
@@ -83,6 +91,19 @@ local function rows(path)
   end
   return out
 end
+if CFG.nodata then
+  print("training data not present: skipping the exact-answer checks, asking fixed questions instead")
+  FIXED_QS = { "2+3", "version", "what is photosynthesis", "who was rosa parks", "what is gravity" }
+  local f = io.open(CFG.heldout, "rb")
+  if f then
+    local n = 0
+    for line in f:lines() do
+      local q = line:match("^(.-)%s*=>")
+      if q and n < 5 then n = n + 1 FIXED_QS[#FIXED_QS + 1] = q end
+    end
+    f:close()
+  end
+end
 for i, b in ipairs(N.BRAINS) do
   collectgarbage("collect")
   local before = collectgarbage("count")
@@ -93,6 +114,19 @@ for i, b in ipairs(N.BRAINS) do
   collectgarbage("collect")
   local loadedKB = collectgarbage("count")   -- total Lua memory in use with this brain loaded
   -- a Nova 2 brain (gen 2) learned data3: Nova 1's notes plus the new topics
+  if CFG.nodata then
+    local ok, n = 0, 0
+    for _, q in ipairs(FIXED_QS) do
+      TYPE(q)
+      idle("answering " .. q)
+      n = n + 1
+      if sane(last()) then ok = ok + 1 else print("    bad reply to '" .. q .. "': " .. last():sub(1, 90)) end
+    end
+    print(string.format("%-6s h=%-3d load %.2f s, %d KB Lua memory in use, fixed questions: %d/%d non-empty replies",
+      b.name, b.h, loadTime, loadedKB, ok, n))
+    check(ok == n, b.name .. " gave bad replies")
+    goto nextbrain
+  end
   local g2 = (b.gen or 1) >= 2 and CFG.full2
   local list = rows(b.short and (g2 and CFG.short2 or CFG.short) or (g2 and CFG.full2 or CFG.full))
   local exact, n, chars = 0, 0, 0
@@ -110,6 +144,7 @@ for i, b in ipairs(N.BRAINS) do
   print(string.format("%-6s h=%-3d load %.2f s, %d KB Lua memory in use, effort 1: %d/%d exact (%.0f chars/s on PC)",
     b.name, b.h, loadTime, loadedKB, exact, n, chars / math.max(0.001, os.clock() - t2)))
   check(exact >= n - 1, b.name .. " got only " .. exact .. "/" .. n)
+  ::nextbrain::
 end
 
 -- 3. the whole chat path through the keyboard, on the default brain
@@ -143,6 +178,7 @@ local function expect(text, patterns, what)
   check(ok, what .. " (got: " .. got:sub(1, 70) .. ")")
 end
 local IDK = { "not sure", "outside what i learned", "i don't know" }   -- Nova picks one at random
+if PC.id then IDK[#IDK + 1] = "notes" IDK[#IDK + 1] = "no idea" end   -- joke packs say it in character
 expect("who was rosa parks", "civil rights", "rosa parks -> civil rights")
 expect("asdkjh qwe", IDK, "gibberish -> don't know, not the last topic")
 expect("tell me about quokkas", IDK, "unknown question -> don't know")
@@ -155,7 +191,7 @@ expect("quiz", "quiz time", "quiz starts")
 expect("about", "model card", "about during a quiz shows the model card")
 
 -- 3c. language-model behaviour (brains trained on the instruction data): reading new wordings, styles
-if CFG.lm then
+if CFG.lm and not CFG.nodata then
   N.loadBrain(CFG.default)
   idle("reload default")
   print("language-model tests on " .. N.brain().name .. ":")
