@@ -6,6 +6,8 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+## 1.3.8 - 2026-12-19
+
 - `release.py` dates releases and README's "Last updated" line by the Australia/Sydney date (`NOVA_RELEASE_NOW` fakes the clock).
 
 ## 1.3.7 - 2026-12-17

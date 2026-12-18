@@ -10,7 +10,7 @@
 -- Commands: "temp 0.5" sets randomness (0.2 - 1.5), "clear" resets.
 
 platform.apiLevel = "2.0"
-local NOVA_VERSION = "1.3.7"
+local NOVA_VERSION = "1.3.8"
 
 local MAXCTX = 6      -- longest context the general model looks at (chars)
 local FOCUSCTX = 24   -- the focus model holds only one or two answers, so it can look further back
