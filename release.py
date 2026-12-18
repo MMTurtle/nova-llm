@@ -23,6 +23,20 @@ SEMVER = re.compile(r'^(\d+)\.(\d+)\.(\d+)$')
 LINE = re.compile(r'^local NOVA_VERSION = "[^"]*"$', re.M)
 
 
+def today():
+    """Release date as Australia/Sydney sees it (the README's "Last updated" uses the same).
+    NOVA_RELEASE_NOW=<ISO UTC time> fakes the clock for testing."""
+    now = os.environ.get('NOVA_RELEASE_NOW')
+    now = (datetime.datetime.fromisoformat(now).replace(tzinfo=datetime.timezone.utc) if now
+           else datetime.datetime.now(datetime.timezone.utc))
+    try:
+        from zoneinfo import ZoneInfo
+        return now.astimezone(ZoneInfo('Australia/Sydney')).date().isoformat()
+    except Exception:
+        print('warning: no Australia/Sydney time zone data; dating the release in UTC', file=sys.stderr)
+        return now.date().isoformat()
+
+
 def current():
     with open(os.path.join(HERE, 'VERSION')) as f:
         return f.read().strip()
@@ -76,8 +90,8 @@ def main(argv):
     with open(os.path.join(HERE, 'VERSION'), 'w') as f:
         f.write(new + '\n')
 
-    today = datetime.date.today().isoformat()
-    log = log.replace('## Unreleased\n', '## Unreleased\n\n## %s - %s\n' % (new, today), 1)
+    date = today()
+    log = log.replace('## Unreleased\n', '## Unreleased\n\n## %s - %s\n' % (new, date), 1)
     with open(path, 'w', encoding='utf-8') as f:
         f.write(log)
 
@@ -87,7 +101,10 @@ def main(argv):
         with open(p, encoding='utf-8') as f:
             text = f.read()
         with open(p, 'w', encoding='utf-8') as f:
-            f.write(text.replace('_v%s.tns' % old, '_v%s.tns' % new))
+            text = text.replace('_v%s.tns' % old, '_v%s.tns' % new)
+            if doc == 'README.md':
+                text = re.sub(r'^Last updated: \d{4}-\d{2}-\d{2}$', 'Last updated: ' + date, text, flags=re.M)
+            f.write(text)
 
     for lua in lua_files:
         out, _ = lua2tns.build(lua, new)

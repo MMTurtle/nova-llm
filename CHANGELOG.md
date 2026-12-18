@@ -6,6 +6,8 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+- `release.py` dates releases and README's "Last updated" line by the Australia/Sydney date (`NOVA_RELEASE_NOW` fakes the clock).
+
 ## 1.3.7 - 2026-12-17
 
 - `llm/run_lua_tests.sh` and `.ps1` now run every check that does not need the private training data (loading, every brain, fixed questions, chat, UI) instead of skipping.
