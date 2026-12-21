@@ -2322,6 +2322,13 @@ local function mathTool(s)
   s = s:gsub("[%?]+$", "")
   s = s:gsub("^please%s+", ""):gsub("^can you%s+", ""):gsub("^could you%s+", "")
   s = trim(s)
+  -- "1,200" is one number; commas inside brackets separate arguments, so those stay
+  s = s:gsub("%b()", function(b) return (b:gsub(",", "\1")) end)
+  s = s:gsub("%b{}", function(b) return (b:gsub(",", "\1")) end)
+  s = s:gsub("%f[%d%.,]%d%d?%d?,[%d,]*%d", function(num)
+    if num:gsub("^%d+", ""):gsub(",%d%d%d", "") == "" then return (num:gsub(",", "")) end
+  end)
+  s = s:gsub("\1", ",")
 
   -- percentages
   local p, of = s:match("([%d%.]+)%s*%%%s*of%s*([%d%.]+)")

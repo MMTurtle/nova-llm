@@ -6,6 +6,8 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+- Math and unit conversions read numbers with thousands separators: `15% of 1,200` is 180, not "15% of 1 is 0.15".
+
 ## 1.3.9 - 2026-12-22
 
 - Tests: Wrong Nova only has to give sane replies in the answer-correctness chat checks, since it swaps answers on purpose.

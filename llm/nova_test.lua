@@ -190,6 +190,8 @@ local function addNone(t, depth)
   end
 end
 addNone(PC, 0)
+expect("what is 15% of 1,200", "180", "thousands separator in a percentage", true)
+expect("convert 1,000 m to km", "1 km", "thousands separator in a unit conversion", true)
 expect("who was rosa parks", "civil rights", "rosa parks -> civil rights", true)
 expect("asdkjh qwe", IDK, "gibberish -> don't know, not the last topic")
 expect("tell me about quokkas", IDK, "unknown question -> don't know")
