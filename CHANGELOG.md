@@ -6,6 +6,8 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+- Tests: Wrong Nova only has to give sane replies in the answer-correctness chat checks, since it swaps answers on purpose.
+
 ## 1.3.8 - 2026-12-19
 
 - `release.py` dates releases and README's "Last updated" line by the Australia/Sydney date (`NOVA_RELEASE_NOW` fakes the clock).

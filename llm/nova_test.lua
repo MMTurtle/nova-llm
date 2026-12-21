@@ -169,9 +169,12 @@ check(not last():find("problem"), "chat ended with an error message")
 N.loadBrain(CFG.default)
 idle("reload default")
 print("follow-up tests on " .. N.brain().name .. ":")
-local function expect(text, patterns, what)
+-- a pack that swaps answers between topics on purpose (Wrong Nova's remap) can't pass answer
+-- checks: for those (topic = true) it only has to give a sane reply
+local function expect(text, patterns, what, topic)
   say(text)
   local got = last():lower()
+  if topic and PC.remap then check(sane(last()), what .. ": bad reply (got: " .. got:sub(1, 70) .. ")") return end
   if type(patterns) == "string" then patterns = { patterns } end
   local ok = false
   for _, p in ipairs(patterns) do if got:find(p, 1, true) then ok = true end end
@@ -187,12 +190,12 @@ local function addNone(t, depth)
   end
 end
 addNone(PC, 0)
-expect("who was rosa parks", "civil rights", "rosa parks -> civil rights")
+expect("who was rosa parks", "civil rights", "rosa parks -> civil rights", true)
 expect("asdkjh qwe", IDK, "gibberish -> don't know, not the last topic")
 expect("tell me about quokkas", IDK, "unknown question -> don't know")
-expect("what is a cell", "cell", "new one-word question -> its own topic")
-expect("what was world war 2", "1939", "world war 2")
-expect("when did it end", "1945", "pronoun follow-up keeps the topic")
+expect("what is a cell", "cell", "new one-word question -> its own topic", true)
+expect("what was world war 2", "1939", "world war 2", true)
+expect("when did it end", "1945", "pronoun follow-up keeps the topic", true)
 expect("riddle", "riddle", "riddle starts")
 expect("help", "neural language model", "help during a riddle shows help")
 expect("quiz", "quiz time", "quiz starts")
