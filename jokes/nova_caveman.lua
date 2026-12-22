@@ -2305,12 +2305,19 @@ end
 
 local function convertUnits(s)
   s = s:gsub("^convert%s+", ""):gsub("degrees%s+", ""):gsub("degree%s+", "")
+  s = s:gsub("^what is%s+", ""):gsub("^what's%s+", ""):gsub("^whats%s+", ""):gsub("^how much is%s+", "")
   local n, u1, u2 = s:match("^([%-]?[%d%.]+)%s*(%a+)%s+to%s+(%a+)$")
   if not n then n, u1, u2 = s:match("^([%-]?[%d%.]+)%s*(%a+)%s+in%s+(%a+)$") end
   if not n then n, u1, u2 = s:match("^([%-]?[%d%.]+)%s*(%a+)%s+into%s+(%a+)$") end
   if not n then
-    local a, num, b = s:match("^how many%s+(%a+)%s+in%s+(%S+)%s+(%a+)$")
+    -- "how many m in 2 km", "how many m are (there) in 2 km", "how many m is 2 km"
+    local a, rest = s:match("^how many%s+(%a+)%s+(.+)$")
+    local num, b
     if a then
+      rest = rest:gsub("^are there in%s+", "in "):gsub("^are in%s+", "in "):gsub("^is%s+", "in ")
+      num, b = rest:match("^in%s+(%S+)%s+(%a+)$")
+    end
+    if num then
       if num == "a" or num == "an" or num == "one" then num = "1" end
       n, u1, u2 = num, b, a
     end

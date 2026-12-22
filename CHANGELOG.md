@@ -6,6 +6,8 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+- Unit conversions answer `what is 5 km in miles`, `how many km is 5 miles` and `how many grams are there in 2 kg`.
+
 ## 1.3.10 - 2026-12-22
 
 - Math and unit conversions read numbers with thousands separators: `15% of 1,200` is 180, not "15% of 1 is 0.15".
