@@ -6,6 +6,8 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+- Math answers fractions of a number: `what is half of 80`, `3/4 of 120`, `a third of 90`.
+
 ## 1.3.11 - 2026-12-23
 
 - Unit conversions answer `what is 5 km in miles`, `how many km is 5 miles` and `how many grams are there in 2 kg`.

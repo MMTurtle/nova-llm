@@ -2375,6 +2375,22 @@ local function mathTool(s)
     return p .. "% of " .. of .. " is " .. fmt(tonumber(p) * tonumber(of) / 100) .. "."
   end
 
+  -- fractions of a number: "half of 80", "what is 3/4 of 120"
+  local fq = s
+  for _, pre in ipairs({ "what is ", "what's ", "whats ", "calculate ", "how much is " }) do
+    if fq:sub(1, #pre) == pre then fq = trim(fq:sub(#pre + 1)) break end
+  end
+  local part, whole = fq:match("^(.-)%s+of%s+(%d*%.?%d+)$")
+  if part then
+    local named = { half = "1/2", ["a half"] = "1/2", ["one half"] = "1/2", ["a third"] = "1/3",
+      ["one third"] = "1/3", ["two thirds"] = "2/3", ["a quarter"] = "1/4", ["one quarter"] = "1/4",
+      ["three quarters"] = "3/4" }
+    local top, bot = (named[part] or part):match("^(%d+)%s*/%s*(%d+)$")
+    if top and tonumber(bot) ~= 0 then
+      return capFirst(part) .. " of " .. whole .. " is " .. fmt(tonumber(whole) * tonumber(top) / tonumber(bot)) .. "."
+    end
+  end
+
   -- unit conversions
   local conv = convertUnits(s)
   if conv then return conv end
