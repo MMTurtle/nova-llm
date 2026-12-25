@@ -1099,9 +1099,11 @@ local function mathTool(s)
   for _, pre in ipairs({ "what is", "what's", "whats", "calculate", "compute", "evaluate", "how much is", "find" }) do
     if body:sub(1, #pre + 1) == pre .. " " then body = trim(body:sub(#pre + 2)) break end
   end
+  body = body:gsub("^the square root", "square root")
   local tryExpr = trim(prepExpr(body))
   if looksLikeMath(body:gsub("plus", "+"):gsub("minus", "-"):gsub("times", "*"):gsub("divided by", "/")
       :gsub("multiplied by", "*"):gsub("squared", "^2"):gsub("cubed", "^3"):gsub("to the power of", "^")
+      :gsub("square root of%s*([%d%.]+)", "sqrt(%1)"):gsub("sqrt%s+([%d%.]+)", "sqrt(%1)")
       :gsub("square root of", "sqrt"):gsub("over", "/"), true) then
     local r = cas(tryExpr)
     if r then return body .. " = " .. withApprox(tryExpr, r) end
