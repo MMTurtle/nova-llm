@@ -6,6 +6,8 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+## 1.3.13 - 2026-12-26
+
 - Math answers square roots asked in words: `square root of 81`, `what is the square root of 144`, `sqrt 2`.
 
 ## 1.3.12 - 2026-12-25
