@@ -6,6 +6,8 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+## 1.3.12 - 2026-12-25
+
 - Math answers fractions of a number: `what is half of 80`, `3/4 of 120`, `a third of 90`.
 
 ## 1.3.11 - 2026-12-23
