@@ -2242,6 +2242,7 @@ local function prepExpr(e)
   e = e:gsub("%s+squared", "^2")
   e = e:gsub("%s+cubed", "^3")
   e = e:gsub("square root of%s*", "sqrt ")
+  e = e:gsub("cube root of%s*(%-?[%d%.%^]+)", "(%1)^(1/3)")
   e = e:gsub("sqrt%s+([%w%.%^]+)", "sqrt(%1)")
   e = trim(e)
   e = e:gsub("sqrt%(", "\226\136\154(")                    -- square root sign
@@ -2489,12 +2490,13 @@ local function mathTool(s)
   for _, pre in ipairs({ "what is", "what's", "whats", "calculate", "compute", "evaluate", "how much is", "find" }) do
     if body:sub(1, #pre + 1) == pre .. " " then body = trim(body:sub(#pre + 2)) break end
   end
-  body = body:gsub("^the square root", "square root")
+  body = body:gsub("^the square root", "square root"):gsub("^the cube root", "cube root")
   local tryExpr = trim(prepExpr(body))
   if looksLikeMath(body:gsub("plus", "+"):gsub("minus", "-"):gsub("times", "*"):gsub("divided by", "/")
       :gsub("multiplied by", "*"):gsub("squared", "^2"):gsub("cubed", "^3"):gsub("to the power of", "^")
       :gsub("square root of%s*([%d%.]+)", "sqrt(%1)"):gsub("sqrt%s+([%d%.]+)", "sqrt(%1)")
-      :gsub("square root of", "sqrt"):gsub("over", "/"), true) then
+      :gsub("square root of", "sqrt"):gsub("over", "/")
+      :gsub("cube root of%s*(%-?[%d%.%^]+)", "(%1)^(1/3)"), true) then
     local r = cas(tryExpr)
     if r then return body .. " = " .. withApprox(tryExpr, r) end
     return NO_CAS
