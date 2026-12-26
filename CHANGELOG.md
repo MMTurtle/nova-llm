@@ -6,6 +6,8 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+## 1.3.14 - 2026-12-27
+
 - Math answers cube roots asked in words: `cube root of 27`, `what is the cube root of -8`.
 
 ## 1.3.13 - 2026-12-26
