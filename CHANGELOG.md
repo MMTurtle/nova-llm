@@ -6,6 +6,8 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+## 1.3.15 - 2026-12-30
+
 - Math answers `square of 12` and `what is the cube of -3`.
 
 ## 1.3.14 - 2026-12-27
