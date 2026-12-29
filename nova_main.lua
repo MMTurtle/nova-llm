@@ -589,6 +589,14 @@ local function mathTool(s)
     if body:sub(1, #pre + 1) == pre .. " " then body = trim(body:sub(#pre + 2)) break end
   end
   body = body:gsub("^the square root", "square root"):gsub("^the cube root", "cube root")
+  -- "square of 12" and "cube of 3" on their own: one number only, so a sum is never misread
+  local pw, num = body:gsub("^the ", ""):match("^(%a+) of (%-?%d*%.?%d+)$")
+  if pw == "square" or pw == "cube" then
+    local e = "(" .. num .. ")^" .. (pw == "square" and 2 or 3)
+    local r = cas(e)
+    if r then return pw .. " of " .. num .. " = " .. withApprox(e, r) end
+    return NO_CAS
+  end
   local tryExpr = trim(prepExpr(body))
   if looksLikeMath(body:gsub("plus", "+"):gsub("minus", "-"):gsub("times", "*"):gsub("divided by", "/")
       :gsub("multiplied by", "*"):gsub("squared", "^2"):gsub("cubed", "^3"):gsub("to the power of", "^")
