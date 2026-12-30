@@ -2509,6 +2509,18 @@ local function mathTool(s)
     if r then return pw .. " of " .. num .. " = " .. withApprox(e, r) end
     return NO_CAS
   end
+  -- "add 5 and 7", "subtract 3 from 10": exactly two numbers, in the order the calculation needs
+  for _, c in ipairs({ { "add", "and", "+" }, { "add", "to", "+" }, { "sum of", "and", "+" },
+      { "subtract", "from", "-" }, { "multiply", "by", "*" }, { "product of", "and", "*" }, { "divide", "by", "/" } }) do
+    local a, b = body:gsub("^the ", ""):match("^" .. c[1] .. " (%-?%d*%.?%d+) " .. c[2] .. " (%-?%d*%.?%d+)$")
+    if a then
+      if c[3] == "-" then a, b = b, a end
+      local e = "(" .. a .. ")" .. c[3] .. "(" .. b .. ")"
+      local r = cas(e)
+      if r then return body .. " = " .. withApprox(e, r) end
+      return NO_CAS
+    end
+  end
   local tryExpr = trim(prepExpr(body))
   if looksLikeMath(body:gsub("plus", "+"):gsub("minus", "-"):gsub("times", "*"):gsub("divided by", "/")
       :gsub("multiplied by", "*"):gsub("squared", "^2"):gsub("cubed", "^3"):gsub("to the power of", "^")

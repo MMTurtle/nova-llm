@@ -6,6 +6,8 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+- Math answers two-number sums asked in words: `add 5 and 7`, `subtract 3 from 10`, `multiply 6 by 7`, `divide 10 by 4`.
+
 ## 1.3.15 - 2026-12-30
 
 - Math answers `square of 12` and `what is the cube of -3`.
