@@ -6,6 +6,8 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+- Math answers multiplication written with `x`: `what is 3 x 4`, `12 x 12`.
+
 ## 1.3.16 - 2026-12-31
 
 - Math answers two-number sums asked in words: `add 5 and 7`, `subtract 3 from 10`, `multiply 6 by 7`, `divide 10 by 4`.

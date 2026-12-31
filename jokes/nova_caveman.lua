@@ -2520,8 +2520,11 @@ local function mathTool(s)
       return NO_CAS
     end
   end
-  local tryExpr = trim(prepExpr(body))
-  if looksLikeMath(body:gsub("plus", "+"):gsub("minus", "-"):gsub("times", "*"):gsub("divided by", "/")
+  -- "3 x 4": an x between numbers means times, unless another x is left over (then it is algebra)
+  local timesX = body:gsub("([%d%.%)])%s*x%s*%f[%d%.%(]", "%1*")
+  if timesX:find("%f[%a]x%f[%A]") then timesX = body end
+  local tryExpr = trim(prepExpr(timesX))
+  if looksLikeMath(timesX:gsub("plus", "+"):gsub("minus", "-"):gsub("times", "*"):gsub("divided by", "/")
       :gsub("multiplied by", "*"):gsub("squared", "^2"):gsub("cubed", "^3"):gsub("to the power of", "^")
       :gsub("square root of%s*([%d%.]+)", "sqrt(%1)"):gsub("sqrt%s+([%d%.]+)", "sqrt(%1)")
       :gsub("square root of", "sqrt"):gsub("over", "/")
