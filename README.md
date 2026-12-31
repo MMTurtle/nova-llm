@@ -42,7 +42,7 @@ Each file name ends with its version, like `nova_llm_v1.4.0.tns`, so you can see
 ## Model versions
 
 Nova LLM's brains come in versions, like ChatGPT's models. **Nova 2** knows everything **Nova 1** does, plus 34 new topics: 19 school topics and 15 kinds of small talk.
-The Standard and Lite packs have Nova 2. The Max pack has both, and you pick one in the **Model** menu or by typing `model nova 1 medium`.
+The Standard and Lite packs and the joke versions have Nova 2. The Max pack has both, and you pick one in the **Model** menu or by typing `model nova 1 medium`.
 [NOVA_LLM_GUIDE.md](NOVA_LLM_GUIDE.md#model-versions) has the details.
 
 ## Version numbers
@@ -72,10 +72,10 @@ Nova's fixed replies get the same voice, like math results, lookups and poems.
 | `jokes/nova_dramatic_v1.4.0.tns` | Dramatic Nova | "And lo, a derivative measures how blindingly fast a function is changing: it is the slope of the graph at a point. \*faints\*" |
 | `jokes/nova_wrong_v1.4.0.tns` | Wrong Nova | "Oh, I know this one! Apollo 11 landed on the Moon on July 20, 1969. I double-checked." |
 
-- **Brains:** each joke version has one brain, a Small brain (128 hidden units) trained on the first sentence of each answer.
+- **Brains:** each joke version has one brain, a Nova 2 Small brain (128 hidden units) trained on the first sentence of each answer.
 - **Meowva:** tells real cat facts.
 - **Wrong Nova:** wrong on purpose. Every school topic gets the answer to a different topic, and math results come out off by one.
-  Its greeting says so. Advice and safety topics (stress, sleep, online safety) stay correct.
+  Its greeting says so. Advice and safety topics (stress, failing a test, sleep, online safety) stay correct.
   Don't use it for homework.
 
 ## Installing on the calculator
@@ -310,7 +310,6 @@ cd llm
 .\build_nova_llm.ps1 -Brains tiny_s,small_s,medium,large -Name nova_llm -Default medium
 .\build_nova_llm.ps1 -Brains tiny_s,small_s,medium,large,xl,xxl -Name nova_llm_max -Default medium
 .\build_nova_llm.ps1 -Brains tiny_s,small_s -Name nova_llm_lite -Default tiny_s
-.\build_nova_llm.ps1 -Brains pirate -Name nova_pirate -Persona pirate -OutDir jokes
 .\run_lua_tests.ps1 -Pack nova_llm
 .\lcas_test.ps1
 ```
@@ -318,10 +317,10 @@ cd llm
 - **`build_tools.ps1`** compiles `gru.exe` (the trainer), `luarun.exe` (runs the script on a PC for tests) and `nova_pc.exe` (the PC window).
 - **`build_nova_llm.ps1`** packs the trained brains into a `.lua` file and converts it to a `.tns`.
   It only knows Nova 1 brains, so the commands above build Nova 1 packs. The released Standard, Lite and Max packs have Nova 2 brains and are built with `llm/build_nova_llm.py` (see below).
-  `-Persona` builds in a joke personality from `llm/personas`, and `-OutDir` picks the output folder.
+  It can't build the joke versions, which have Nova 2 brains. `-Persona` builds in a joke personality from `llm/personas`, and `-OutDir` picks the output folder.
 - **Training:** the brains were trained on a PC with `gru.exe` on Nova's notes. The training data and training scripts are not published; `bench8_all.ps1` (which needs the data) measured each brain with 8-bit weights, and the build reads those scores from `bench8_*.json`.
-- **Joke versions:** each has a persona file in `llm/personas`, like `pirate.lua` (name, colors, voice rules, jokes and greetings), and a Small brain fine-tuned on Nova's notes rewritten in that voice.
-  Build with `-Persona`, or build every joke version with `build_jokes.ps1`.
+- **Joke versions:** each has a persona file in `llm/personas`, like `pirate.lua` (name, colors, voice rules, jokes and greetings), and a Nova 2 Small brain fine-tuned on Nova's notes rewritten in that voice.
+  Build every joke version with `build_jokes.ps1` (it uses `llm/build_nova_llm.py`).
   Test with `run_persona_tests.ps1 -Persona <name>` (needs the training data). `jokes_preview.ps1` redraws `jokes_preview.png`.
 - **Other checks:**
   - `lcas_test.ps1` tests the built-in math engine.

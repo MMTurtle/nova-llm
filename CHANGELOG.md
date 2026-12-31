@@ -6,6 +6,8 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+- The eight joke versions now have Nova 2 brains, so they know the 34 newer topics: 19 school topics and 15 kinds of small talk.
+
 ## 1.4.0 - 2026-12-31
 
 ![Nova 1.4](https://raw.githubusercontent.com/MMTurtle/nova-llm/main/docs/nova-1.4.png)
