@@ -6,6 +6,17 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+## 1.4.0 - 2026-12-31
+
+![Nova 1.4](https://raw.githubusercontent.com/MMTurtle/nova-llm/main/docs/nova-1.4.png)
+
+What's new on the calculator since 1.3.0:
+
+- Numbers with commas work: `15% of 1,200`.
+- Unit questions work: `what is 5 km in miles`.
+- Fractions of numbers: `3/4 of 120`, `half of 80`.
+- Roots, squares and cubes in words: `square root of 81`, `cube of -3`.
+- Sums in words: `add 5 and 7`, `divide 10 by 4`.
 - Math answers multiplication written with `x`: `what is 3 x 4`, `12 x 12`.
 
 ## 1.3.16 - 2026-12-31
