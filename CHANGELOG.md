@@ -6,6 +6,8 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+- Powers written as `2 raised to 8` or `3 to the 4th power` are now worked out.
+
 ## 1.4.2 - 2027-01-01
 
 - A sum typed with `=` at the end, such as `2+2 =`, is now worked out.
