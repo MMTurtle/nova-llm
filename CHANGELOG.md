@@ -6,6 +6,8 @@ Each version's `.tns` files are on the [Releases](https://github.com/MMTurtle/no
 
 ## Unreleased
 
+- A sum typed with `=` at the end, such as `2+2 =`, is now worked out.
+
 ## 1.4.1 - 2027-01-01
 
 - The eight joke versions now have Nova 2 brains, so they know the 34 newer topics: 19 school topics and 15 kinds of small talk.

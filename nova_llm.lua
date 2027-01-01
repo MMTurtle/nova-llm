@@ -2674,7 +2674,7 @@ end
 local NO_CAS = "I couldn't compute that. Check the expression (use * for multiplication and parentheses for functions, like sin(x)), or try it in a Calculator page."
 
 local function mathTool(s)
-  s = s:gsub("[%?]+$", "")
+  s = s:gsub("[%s=%?]+$", "")  -- "2+2 =" and "2+2=?" ask for 2+2
   s = s:gsub("^please%s+", ""):gsub("^can you%s+", ""):gsub("^could you%s+", "")
   s = trim(s)
   -- "1,200" is one number; commas inside brackets separate arguments, so those stay
