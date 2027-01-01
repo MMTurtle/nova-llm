@@ -2,7 +2,7 @@
 -- Every school topic is answered with the notes of a topic from the other half of the list, so a
 -- derivative might get the answer about oceans. Advice and safety topics stay correct.
 local SERIOUS = { ["i am stressed"] = 1, ["i am sad"] = 1, ["online safety"] = 1, sleep = 1, ["healthy habits"] = 1,
-  motivation = 1, ["study tips"] = 1, ["time management"] = 1 }
+  motivation = 1, ["study tips"] = 1, ["time management"] = 1, ["i failed a test"] = 1 }
 local PRE = { "easy. ", "oh, i know this one! ", "obviously, ", "everyone knows this: ", "100% sure: ", "simple. " }
 local SUF = { " trust me.", " i'm never wrong.", " source: me.", " i double-checked.", " look it up. actually, don't.", "" }
 

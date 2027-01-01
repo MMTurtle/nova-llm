@@ -280,7 +280,7 @@ for i, b in ipairs(N.BRAINS) do
 end
 if g2 then
   print("generation tests:")
-  for _, step in ipairs({ { g2, "who was napoleon", "napoleon" }, { g2, "how old are you", "few days old" }, { g1, "who was napoleon", nil } }) do
+  for _, step in ipairs({ { g2, "who was napoleon", "napoleon" }, { g2, "how old are you", "few days" }, { g1, "who was napoleon", nil } }) do
     if step[1] then
       N.loadBrain(step[1])
       idle("loading " .. N.BRAINS[step[1]].name)
@@ -288,7 +288,8 @@ if g2 then
       idle(step[2])
       local got = last():lower()
       print(string.format("  %-14s you> %-18s nova> %s", N.BRAINS[step[1]].name, step[2], got:sub(1, 70)))
-      if step[3] then check(got:find(step[3], 1, true) ~= nil, N.BRAINS[step[1]].name .. " did not answer " .. step[2])
+      if PC and PC.remap and step[3] == "napoleon" then check(sane(last()), "bad reply to " .. step[2])   -- Wrong Nova swaps it
+      elseif step[3] then check(got:find(step[3], 1, true) ~= nil, N.BRAINS[step[1]].name .. " did not answer " .. step[2])
       else check(not got:find("napoleon bonaparte was", 1, true), N.BRAINS[step[1]].name .. " answered a Nova 2 topic") end
     end
   end

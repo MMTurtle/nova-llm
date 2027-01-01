@@ -119,7 +119,7 @@ Nova's brains come in versions, like ChatGPT's models:
 - **Which pack has which:** Standard and Lite have Nova 2. Max has both, so you can compare them: ask Nova 1 Medium "who was napoleon" and it says it doesn't know, while Nova 2 Medium answers.
 - **Switching:** pick a brain in the **Model** menu, or type `model nova 1 medium`. `model medium` picks the newest Medium.
   A brain only answers the topics its version learned.
-- The joke versions are built on Nova 1.
+- The joke versions have Nova 2 Small brains, so they know the new topics too.
 
 ## The brains
 
@@ -212,10 +212,10 @@ The `jokes` folder has eight joke versions of Nova LLM. Each has its own name, c
   with its own jokes, greetings and "I don't know" answers.
 - **Fixed replies get the voice too:** math results, lookups, quizzes and poems.
   Help, settings and the model card keep their plain wording.
-- **Brains:** each joke version has one Small brain (128 hidden units), trained on short answers.
-  It knows the same topics as Nova, and the math works the same way.
+- **Brains:** each joke version has one Nova 2 Small brain (128 hidden units), trained on short answers.
+  It knows the same topics as Nova 2, and the math works the same way.
 - **Wrong Nova:** every school topic gets the answer to a different topic, and numbers in math results come out off by one.
-  Its greeting warns you. Advice and safety topics, like stress, sleep and online safety, stay correct.
+  Its greeting warns you. Advice and safety topics, like stress, failing a test, sleep and online safety, stay correct.
   Don't use it for homework.
 
 ## Troubleshooting
